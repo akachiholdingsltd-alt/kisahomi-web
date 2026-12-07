@@ -45,6 +45,12 @@ interface CodexItem {
   img_match?: string;
 }
 
+interface HoveredSite {
+  name: string;
+  role: string;
+  manager: string;
+}
+
 type ViewMode = '3d' | '2d' | 'table';
 
 const COUNTY_CENTERS: Record<string, { lng: number; lat: number; zoom: number; label: string }> = {
@@ -147,14 +153,6 @@ function computeCoords(item: CodexItem): [number, number] {
   return [lng, lat];
 }
 
-function escapeHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
 export default function CodexAtlasClient() {
   const [items, setItems] = useState<CodexItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -165,6 +163,8 @@ export default function CodexAtlasClient() {
   const [showSites, setShowSites] = useState(true);
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<CodexItem | null>(null);
+  const [hoveredSpecies, setHoveredSpecies] = useState<CodexItem | null>(null);
+  const [hoveredSite, setHoveredSite] = useState<HoveredSite | null>(null);
   const [page, setPage] = useState(1);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -276,7 +276,7 @@ export default function CodexAtlasClient() {
     };
   }, [showSites]);
 
-  // Initialize MapLibre Realistic Satellite + 3D Terrain Map with Mouseover Image Cards
+  // Initialize MapLibre Realistic Satellite + 3D Terrain Map
   useEffect(() => {
     if (loading || mode === 'table' || !mapContainerRef.current) return;
     if (mapRef.current) return;
@@ -342,13 +342,6 @@ export default function CodexAtlasClient() {
 
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
-    const hoverPopup = new maplibregl.Popup({
-      closeButton: false,
-      closeOnClick: false,
-      offset: 14,
-      maxWidth: '340px',
-    });
-
     map.on('load', () => {
       if (mode === '3d') {
         map.setTerrain({ source: 'terrainDem', exaggeration: 1.8 });
@@ -405,7 +398,7 @@ export default function CodexAtlasClient() {
         filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-color': ['get', 'color'],
-          'circle-radius': 7,
+          'circle-radius': 7.5,
           'circle-stroke-width': 1.8,
           'circle-stroke-color': '#ffffff',
         },
@@ -439,67 +432,37 @@ export default function CodexAtlasClient() {
         },
       });
 
-      // Mouseover Hover Card with Species Photo + Short Description
+      // Mouseover updates clean docked Preview Card (never clipped by map edges or footer!)
       map.on('mouseenter', 'species-points', (e) => {
         map.getCanvas().style.cursor = 'pointer';
         const feat = e.features?.[0];
         if (!feat) return;
         const found = itemsByIdRef.current.get(Number(feat.properties?.id));
-        if (!found) return;
-        const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
-        const imgSrc = proxiedImage(found.img);
-        const fullDesc = found.d || found.t || found.ec || found.b || '';
-        const aliasHtml = found.al && found.al.length
-          ? ` <span style="font-family:sans-serif;font-size:10px;font-weight:500;color:#4d6157">(${escapeHtml(found.al.join(', '))})</span>`
-          : '';
-
-        hoverPopup
-          .setLngLat(geom.coordinates)
-          .setHTML(
-            `<div style="font-family:sans-serif;width:308px;border-radius:10px">
-              <div style="width:100%;height:170px;background:#f7f3e9;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box">
-                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(found.l)}" style="max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:6px" />
-              </div>
-              <div style="padding:8px 2px 2px">
-                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#3b7241">${escapeHtml(found.c)} &bull; ${escapeHtml(found.p)}</div>
-                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}${aliasHtml}</div>
-                <div style="font-size:11px;font-style:italic;color:#4d6157">${escapeHtml(found.s)}</div>
-                <div style="font-size:11px;line-height:1.45;color:#17261f;margin-top:6px;max-height:150px;overflow-y:auto;padding-right:4px">${escapeHtml(fullDesc)}</div>
-                <div style="font-size:10px;font-weight:700;color:#2779a5;margin-top:6px">Click dot for full dossier &rarr;</div>
-              </div>
-            </div>`
-          )
-          .addTo(map);
+        if (found) {
+          setHoveredSite(null);
+          setHoveredSpecies(found);
+        }
       });
 
       map.on('mouseleave', 'species-points', () => {
         map.getCanvas().style.cursor = '';
-        hoverPopup.remove();
       });
 
-      // Mouseover Hover Card for KISAHOMI Active Farm Sites
       map.on('mouseenter', 'kisahomi-sites-dot', (e) => {
         map.getCanvas().style.cursor = 'pointer';
         const feat = e.features?.[0];
         if (!feat) return;
         const props = feat.properties;
-        const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
-        hoverPopup
-          .setLngLat(geom.coordinates)
-          .setHTML(
-            `<div style="font-family:sans-serif;padding:4px 2px;max-width:230px">
-              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#c89b32">KISAHOMI Active Site</div>
-              <strong style="color:#133f2f;font-size:13px">${escapeHtml(String(props.name || ''))}</strong>
-              <p style="margin:4px 0 2px;font-size:11px;color:#3b7241;font-weight:600">Lead: ${escapeHtml(String(props.manager || ''))}</p>
-              <p style="margin:0;font-size:11px;color:#4d6157">${escapeHtml(String(props.role || ''))}</p>
-            </div>`
-          )
-          .addTo(map);
+        setHoveredSpecies(null);
+        setHoveredSite({
+          name: String(props.name || ''),
+          manager: String(props.manager || ''),
+          role: String(props.role || ''),
+        });
       });
 
       map.on('mouseleave', 'kisahomi-sites-dot', () => {
         map.getCanvas().style.cursor = '';
-        hoverPopup.remove();
       });
 
       map.on('mouseenter', 'clusters', () => {
@@ -533,7 +496,6 @@ export default function CodexAtlasClient() {
     mapRef.current = map;
 
     return () => {
-      hoverPopup.remove();
       map.remove();
       mapRef.current = null;
     };
@@ -615,8 +577,8 @@ export default function CodexAtlasClient() {
             Luoland Heritage Codex — Realistic 3D &amp; 2D Nyanza Atlas
           </h1>
           <p className="mt-1 text-sm text-kisahomi-muted">
-            Hover over any pinned species on the satellite map to preview its open-source photo and
-            description, or click for the full botanical &amp; ecological dossier.
+            Hover over any pinned species on the satellite map to view its uncropped photo and full
+            description in the preview card, or click to open the complete dossier.
           </p>
         </div>
 
@@ -740,7 +702,7 @@ export default function CodexAtlasClient() {
       {/* Main Viewport */}
       {loading ? (
         <div className="mt-6 flex h-[540px] items-center justify-center rounded-3xl border border-kisahomi-forest/15 bg-white text-sm text-kisahomi-muted">
-          Loading 1,087 species &amp; open-source photography...
+          Loading verified species &amp; open-source photography...
         </div>
       ) : mode === 'table' ? (
         <div className="mt-6 overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white shadow-sm">
@@ -763,14 +725,14 @@ export default function CodexAtlasClient() {
                       <SafeMediaImage
                         src={proxiedImage(item.img)}
                         alt={item.l}
-                        className="h-14 w-16 rounded-lg object-contain bg-[#f7f3e9] p-0.5 border border-kisahomi-forest/10"
+                        className="h-14 w-16 rounded-lg border border-kisahomi-forest/10 bg-[#f7f3e9] object-contain p-0.5"
                       />
                     </td>
                     <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">
                       {item.l}
                       {item.al && item.al.length > 0 && (
                         <span className="block text-[11px] font-normal text-kisahomi-leaf">
-                          Also: {item.al.join(", ")}
+                          Also: {item.al.join(', ')}
                         </span>
                       )}
                       <span className="block font-mono text-[10px] font-normal text-kisahomi-muted">
@@ -833,29 +795,107 @@ export default function CodexAtlasClient() {
           </div>
         </div>
       ) : (
-        <div className="relative mt-6 overflow-hidden rounded-3xl border border-kisahomi-forest/20 shadow-lg">
-          <div ref={mapContainerRef} className="h-[580px] w-full bg-[#0c241b]" />
+        <div className="mt-6 space-y-3">
+          {/* Map Container with Docked Top-Left Hover Preview Card (Zero Clipping, Zero Overlap) */}
+          <div className="relative overflow-hidden rounded-3xl border border-kisahomi-forest/20 shadow-lg">
+            <div ref={mapContainerRef} className="h-[600px] w-full bg-[#0c241b]" />
 
-          <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl bg-kisahomi-forest/90 px-4 py-3 text-xs text-kisahomi-cream shadow-lg backdrop-blur">
-            <p className="font-bold uppercase tracking-wider text-kisahomi-gold">
-              {mode === '3d' ? '3D Satellite Terrain Active' : '2D Satellite Map Active'}
-            </p>
-            <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+            {/* Docked Species Hover Card */}
+            {hoveredSpecies && (
+              <div className="absolute left-4 top-4 z-30 flex max-h-[560px] w-80 max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-2xl border border-kisahomi-forest/20 bg-white/98 shadow-2xl backdrop-blur">
+                <div className="relative flex h-44 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-2.5">
+                  <SafeMediaImage
+                    src={proxiedImage(hoveredSpecies.img)}
+                    alt={hoveredSpecies.l}
+                    className="max-h-full max-w-full rounded-lg object-contain"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setHoveredSpecies(null)}
+                    aria-label="Close preview"
+                    className="absolute right-2 top-2 rounded-full bg-kisahomi-forest/80 p-1 text-white hover:bg-kisahomi-forest"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <div className="flex-1 overflow-y-auto p-4">
+                  <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-leaf">
+                    {hoveredSpecies.c} &bull; {hoveredSpecies.p}
+                  </p>
+                  <h3 className="mt-0.5 font-serif text-base font-bold text-kisahomi-forest">
+                    {hoveredSpecies.l}
+                  </h3>
+                  <p className="text-xs italic text-kisahomi-muted">{hoveredSpecies.s}</p>
+                  {hoveredSpecies.al && hoveredSpecies.al.length > 0 && (
+                    <p className="mt-0.5 text-[11px] font-medium text-kisahomi-leaf">
+                      Also: {hoveredSpecies.al.join(', ')}
+                    </p>
+                  )}
+                  <p className="mt-2.5 text-xs leading-relaxed text-kisahomi-ink">
+                    {hoveredSpecies.d || hoveredSpecies.t || hoveredSpecies.ec || hoveredSpecies.b}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(hoveredSpecies)}
+                    className="mt-3 text-xs font-bold text-kisahomi-lake hover:text-kisahomi-forest"
+                  >
+                    Open Full Dossier &rarr;
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Docked KISAHOMI Site Hover Card */}
+            {hoveredSite && !hoveredSpecies && (
+              <div className="absolute left-4 top-4 z-30 w-72 rounded-2xl border border-kisahomi-gold/50 bg-white/98 p-4 shadow-2xl backdrop-blur">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-gold">
+                      KISAHOMI Active Site
+                    </p>
+                    <h3 className="mt-0.5 font-serif text-base font-bold text-kisahomi-forest">
+                      {hoveredSite.name}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setHoveredSite(null)}
+                    aria-label="Close site preview"
+                    className="rounded-full p-1 text-kisahomi-muted hover:bg-kisahomi-sand"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+                <p className="mt-2 text-xs font-semibold text-kisahomi-leaf">
+                  Lead: {hoveredSite.manager}
+                </p>
+                <p className="mt-1 text-xs leading-relaxed text-kisahomi-muted">
+                  {hoveredSite.role}
+                </p>
+              </div>
+            )}
+          </div>
+
+          {/* Clean Legend Bar Below the Map (Never Covers Map or Popups) */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-kisahomi-forest px-5 py-3 text-xs text-kisahomi-cream shadow-xs">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+              <span className="font-bold uppercase tracking-wider text-kisahomi-gold">
+                {mode === '3d' ? '3D Satellite Terrain Active' : '2D Satellite Map Active'}
+              </span>
               {Object.entries(KINGDOM_COLORS).map(([k, color]) => (
-                <span key={k} className="inline-flex items-center gap-1 text-[11px]">
+                <span key={k} className="inline-flex items-center gap-1.5 text-[11px]">
                   <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />
                   {k}
                 </span>
               ))}
-              <span className="inline-flex items-center gap-1 text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-[11px]">
                 <span className="h-2.5 w-2.5 rounded-full border-2 border-yellow-400 bg-kisahomi-forest" />
                 KISAHOMI Sites
               </span>
             </div>
-            <p className="mt-1.5 text-[10px] text-kisahomi-cream/75">
-              Zoom in or click clusters &bull; Hover over any dot for photo &amp; description &bull;
-              Click for full dossier
-            </p>
+            <span className="text-[11px] text-kisahomi-cream/80">
+              Click clusters to zoom &bull; Hover dots to preview &bull; Click dot for full dossier
+            </span>
           </div>
         </div>
       )}
@@ -893,9 +933,7 @@ export default function CodexAtlasClient() {
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">
               {selected.img_src && (
-                <p className="text-[11px] text-kisahomi-muted">
-                  Photo credit: {selected.img_src}
-                </p>
+                <p className="text-[11px] text-kisahomi-muted">Photo credit: {selected.img_src}</p>
               )}
 
               <div className="flex flex-wrap gap-2">

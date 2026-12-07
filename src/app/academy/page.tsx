@@ -60,11 +60,11 @@ export default async function AcademyPage() {
               Interactive 3D &amp; 2D Satellite Atlas
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold">
-              Luoland Heritage Codex — 1,087 Living Species of Nyanza
+              Luoland Heritage Codex — 708 Photo-Verified Species of Nyanza
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-cream/85">
               Fly across real satellite terrain of Siaya, Kisumu, Homa Bay, Migori, and Lake
-              Victoria. Search 664 Flora, 292 Birds, 70 Mammals, 24 Fish, 22 Snakes, and 15
+              Victoria. Search 357 Flora, 266 Birds, 48 Mammals, 13 Fish, 13 Snakes, and 11
               Reptiles by Dholuo name, scientific taxonomy, habitat, and traditional agronomic use.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -80,15 +80,15 @@ export default async function AcademyPage() {
 
           <div className="grid grid-cols-3 gap-3 text-center lg:col-span-5">
             <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs">
-              <p className="font-serif text-2xl font-bold text-kisahomi-gold">664</p>
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">357</p>
               <p className="text-xs text-kisahomi-cream/80">Flora</p>
             </div>
             <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs">
-              <p className="font-serif text-2xl font-bold text-kisahomi-gold">292</p>
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">266</p>
               <p className="text-xs text-kisahomi-cream/80">Birds</p>
             </div>
             <div className="rounded-2xl bg-white/10 p-4 backdrop-blur-xs">
-              <p className="font-serif text-2xl font-bold text-kisahomi-gold">131</p>
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">85</p>
               <p className="text-xs text-kisahomi-cream/80">Mammals, Fish &amp; Reptiles</p>
             </div>
           </div>
