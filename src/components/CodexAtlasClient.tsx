@@ -582,7 +582,7 @@ export default function CodexAtlasClient() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-2xl border border-kisahomi-forest/15 bg-white p-1 shadow-xs">
+        <div className="inline-flex rounded-2xl border border-kisahomi-forest/15 bg-white p-1 shadow-sm">
           {(
             [
               { id: '3d', label: '3D Satellite', icon: Globe },
@@ -611,7 +611,7 @@ export default function CodexAtlasClient() {
       </div>
 
       {/* Controls */}
-      <div className="mt-6 space-y-3 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 shadow-xs">
+      <div className="mt-6 space-y-3 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 shadow-sm">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-kisahomi-muted" />
@@ -739,10 +739,10 @@ export default function CodexAtlasClient() {
                         #{item.i}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 italic text-kisahomi-ink">{item.s}</td>
+                    <td className="px-4 py-2.5 italic text-[#111f18]">{item.s}</td>
                     <td className="px-4 py-2.5">
                       <span
-                        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-kisahomi-ink"
+                        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold text-[#111f18]"
                         style={{ backgroundColor: `${KINGDOM_COLORS[item.c] || '#22c55e'}25` }}
                       >
                         <span
@@ -802,7 +802,7 @@ export default function CodexAtlasClient() {
 
             {/* Docked Species Hover Card */}
             {hoveredSpecies && (
-              <div className="absolute left-4 top-4 z-30 flex max-h-[560px] w-80 max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-2xl border border-kisahomi-forest/20 bg-white/98 shadow-2xl backdrop-blur">
+              <div className="absolute left-4 top-4 z-30 flex max-h-[560px] w-80 max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-2xl border border-kisahomi-forest/20 bg-white shadow-2xl backdrop-blur">
                 <div className="relative flex h-44 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-2.5">
                   <SafeMediaImage
                     src={proxiedImage(hoveredSpecies.img)}
@@ -831,7 +831,7 @@ export default function CodexAtlasClient() {
                       Also known as: {hoveredSpecies.nk.join(', ')}
                     </p>
                   )}
-                  <p className="mt-2.5 text-xs leading-relaxed text-kisahomi-ink">
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#111f18]">
                     {hoveredSpecies.d || hoveredSpecies.t || hoveredSpecies.ec || hoveredSpecies.b}
                   </p>
                   <button
@@ -847,7 +847,7 @@ export default function CodexAtlasClient() {
 
             {/* Docked KISAHOMI Site Hover Card */}
             {hoveredSite && !hoveredSpecies && (
-              <div className="absolute left-4 top-4 z-30 w-72 rounded-2xl border border-kisahomi-gold/50 bg-white/98 p-4 shadow-2xl backdrop-blur">
+              <div className="absolute left-4 top-4 z-30 w-72 rounded-2xl border border-kisahomi-gold/50 bg-white p-4 shadow-2xl backdrop-blur">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-gold">
@@ -877,7 +877,7 @@ export default function CodexAtlasClient() {
           </div>
 
           {/* Clean Legend Bar Below the Map (Never Covers Map or Popups) */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-kisahomi-forest px-5 py-3 text-xs text-kisahomi-cream shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-kisahomi-forest px-5 py-3 text-xs text-kisahomi-cream shadow-sm">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
               <span className="font-bold uppercase tracking-wider text-kisahomi-gold">
                 {mode === '3d' ? '3D Satellite Terrain Active' : '2D Satellite Map Active'}
@@ -902,7 +902,7 @@ export default function CodexAtlasClient() {
 
       {/* Species Dossier Slide-Over Drawer */}
       {selected && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-sm">
           <div className="flex h-full w-full max-w-lg flex-col bg-kisahomi-cream shadow-2xl">
             <div className="relative flex h-64 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-3">
               <SafeMediaImage
@@ -919,7 +919,7 @@ export default function CodexAtlasClient() {
               </button>
             </div>
             <div className="shrink-0 bg-kisahomi-forest px-5 py-4 text-kisahomi-cream">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-[#111f18]">
                 Codex #{selected.i} &bull; {selected.c}
               </span>
               <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.en}</h2>
@@ -937,12 +937,12 @@ export default function CodexAtlasClient() {
               )}
 
               <div className="flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-kisahomi-forest shadow-xs">
+                <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-kisahomi-forest shadow-sm">
                   <MapPin className="h-3.5 w-3.5 text-kisahomi-leaf" />
                   {(selected.cs || [selected.p]).join(', ')}
                 </span>
                 {selected.b && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-kisahomi-lake shadow-xs">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-kisahomi-lake shadow-sm">
                     <Sprout className="h-3.5 w-3.5" />
                     {selected.b}
                   </span>
@@ -950,65 +950,65 @@ export default function CodexAtlasClient() {
               </div>
 
               {selected.d && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Botanical / Ecological Description
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.d}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.d}</p>
                 </div>
               )}
 
               {selected.t && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Traditional Use &amp; Local Heritage
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.t}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.t}</p>
                 </div>
               )}
 
               {selected.ag && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Agronomic &amp; Cultivation Guide
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.ag}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.ag}</p>
                 </div>
               )}
 
               {selected.ph && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Phytochemical Profile
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.ph}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.ph}</p>
                 </div>
               )}
 
               {selected.ec && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Ecological Role
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.ec}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.ec}</p>
                 </div>
               )}
 
               {selected.sd && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Seed &amp; Propagation Notes
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.sd}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.sd}</p>
                 </div>
               )}
 
               {selected.mk && (
-                <div className="rounded-2xl bg-white p-4 shadow-xs">
+                <div className="rounded-2xl bg-white p-4 shadow-sm">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
                     Market Intelligence
                   </h3>
-                  <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.mk}</p>
+                  <p className="mt-1.5 leading-relaxed text-[#111f18]">{selected.mk}</p>
                 </div>
               )}
 
