@@ -60,12 +60,12 @@ export default async function AcademyPage() {
               Interactive 3D &amp; 2D Satellite Atlas
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold">
-              Luoland Heritage Codex — 708 Photo-Verified Species of Nyanza
+              Nyanza Biodiversity Codex — 708 Photo-Verified Species
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-cream/85">
               Fly across real satellite terrain of Siaya, Kisumu, Homa Bay, Migori, and Lake
               Victoria. Search 357 Flora, 266 Birds, 48 Mammals, 13 Fish, 13 Snakes, and 11
-              Reptiles by Dholuo name, scientific taxonomy, habitat, and traditional agronomic use.
+              Reptiles by English common name, known nicknames, scientific taxonomy, habitat, and agronomic use.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link

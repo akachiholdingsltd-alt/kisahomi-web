@@ -24,8 +24,8 @@ import {
 interface CodexItem {
   i: number;
   c: string;
-  l: string;
-  al?: string[];
+  en: string;
+  nk?: string[];
   s: string;
   u: string;
   p: string;
@@ -215,8 +215,8 @@ export default function CodexAtlasClient() {
       if (biome !== 'All' && item.b !== biome) return false;
       if (q) {
         return (
-          item.l.toLowerCase().includes(q) ||
-          (item.al || []).some((a) => a.toLowerCase().includes(q)) ||
+          item.en.toLowerCase().includes(q) ||
+          (item.nk || []).some((a) => a.toLowerCase().includes(q)) ||
           item.s.toLowerCase().includes(q) ||
           (item.u || '').toLowerCase().includes(q) ||
           (item.t || '').toLowerCase().includes(q) ||
@@ -240,7 +240,7 @@ export default function CodexAtlasClient() {
           type: 'Feature' as const,
           properties: {
             id: item.i,
-            luo: item.l,
+            common: item.en,
             sci: item.s,
             kingdom: item.c,
             county: item.p,
@@ -619,7 +619,7 @@ export default function CodexAtlasClient() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search Dholuo name, scientific name, use, crop..."
+              placeholder="Search English name, nickname, scientific name, or use..."
               className="w-full rounded-xl border border-kisahomi-forest/20 py-2 pl-9 pr-3 text-sm outline-none focus:border-kisahomi-forest"
             />
           </div>
@@ -711,7 +711,7 @@ export default function CodexAtlasClient() {
               <thead className="bg-kisahomi-sand/70 text-xs font-semibold uppercase tracking-wider text-kisahomi-forest">
                 <tr>
                   <th className="px-4 py-3">Photo</th>
-                  <th className="px-4 py-3">Dholuo Name</th>
+                  <th className="px-4 py-3">Common Name &amp; Nicknames</th>
                   <th className="px-4 py-3">Scientific Name</th>
                   <th className="px-4 py-3">Kingdom</th>
                   <th className="px-4 py-3">County &amp; Habitat</th>
@@ -724,15 +724,15 @@ export default function CodexAtlasClient() {
                     <td className="px-4 py-2">
                       <SafeMediaImage
                         src={proxiedImage(item.img)}
-                        alt={item.l}
+                        alt={item.en}
                         className="h-14 w-16 rounded-lg border border-kisahomi-forest/10 bg-[#f7f3e9] object-contain p-0.5"
                       />
                     </td>
                     <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">
-                      {item.l}
-                      {item.al && item.al.length > 0 && (
+                      {item.en}
+                      {item.nk && item.nk.length > 0 && (
                         <span className="block text-[11px] font-normal text-kisahomi-leaf">
-                          Also: {item.al.join(', ')}
+                          Nicknames: {item.nk.join(', ')}
                         </span>
                       )}
                       <span className="block font-mono text-[10px] font-normal text-kisahomi-muted">
@@ -806,7 +806,7 @@ export default function CodexAtlasClient() {
                 <div className="relative flex h-44 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-2.5">
                   <SafeMediaImage
                     src={proxiedImage(hoveredSpecies.img)}
-                    alt={hoveredSpecies.l}
+                    alt={hoveredSpecies.en}
                     className="max-h-full max-w-full rounded-lg object-contain"
                   />
                   <button
@@ -823,12 +823,12 @@ export default function CodexAtlasClient() {
                     {hoveredSpecies.c} &bull; {hoveredSpecies.p}
                   </p>
                   <h3 className="mt-0.5 font-serif text-base font-bold text-kisahomi-forest">
-                    {hoveredSpecies.l}
+                    {hoveredSpecies.en}
                   </h3>
                   <p className="text-xs italic text-kisahomi-muted">{hoveredSpecies.s}</p>
-                  {hoveredSpecies.al && hoveredSpecies.al.length > 0 && (
+                  {hoveredSpecies.nk && hoveredSpecies.nk.length > 0 && (
                     <p className="mt-0.5 text-[11px] font-medium text-kisahomi-leaf">
-                      Also: {hoveredSpecies.al.join(', ')}
+                      Also known as: {hoveredSpecies.nk.join(', ')}
                     </p>
                   )}
                   <p className="mt-2.5 text-xs leading-relaxed text-kisahomi-ink">
@@ -907,7 +907,7 @@ export default function CodexAtlasClient() {
             <div className="relative flex h-64 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-3">
               <SafeMediaImage
                 src={proxiedImage(selected.img)}
-                alt={selected.l}
+                alt={selected.en}
                 className="max-h-full max-w-full rounded-xl object-contain"
               />
               <button
@@ -922,11 +922,11 @@ export default function CodexAtlasClient() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-ink">
                 Codex #{selected.i} &bull; {selected.c}
               </span>
-              <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.l}</h2>
+              <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.en}</h2>
               <p className="text-sm italic text-kisahomi-cream/90">{selected.s}</p>
-              {selected.al && selected.al.length > 0 && (
+              {selected.nk && selected.nk.length > 0 && (
                 <p className="mt-0.5 text-xs text-kisahomi-gold">
-                  Other Dholuo names: {selected.al.join(', ')}
+                  Known nicknames: {selected.nk.join(', ')}
                 </p>
               )}
             </div>
@@ -961,7 +961,7 @@ export default function CodexAtlasClient() {
               {selected.t && (
                 <div className="rounded-2xl bg-white p-4 shadow-xs">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
-                    Traditional Luo Use &amp; Heritage
+                    Traditional Use &amp; Local Heritage
                   </h3>
                   <p className="mt-1.5 leading-relaxed text-kisahomi-ink">{selected.t}</p>
                 </div>
