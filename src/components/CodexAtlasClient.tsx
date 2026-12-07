@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+import { proxiedImage } from '@/lib/shop-media';
+import SafeMediaImage from '@/components/SafeMediaImage';
 import {
   Globe,
   Map as MapIcon,
@@ -21,22 +23,25 @@ import {
 
 interface CodexItem {
   i: number;
-  c: string; // Flora, Birds, Mammals, Fish, Snakes, Reptiles
-  l: string; // Luo name
-  s: string; // Scientific name
-  u: string; // Family / subtitle
-  p: string; // Primary county
-  cs: string[]; // Counties
-  b: string; // Biome
+  c: string;
+  l: string;
+  s: string;
+  u: string;
+  p: string;
+  cs: string[];
+  b: string;
   jx: number;
   jz: number;
-  d: string; // Description
-  t: string; // Traditional use
-  ph: string; // Phytochemical profile
-  ag: string; // Agronomic guide
-  mk: string; // Market intelligence
-  ec: string; // Ecological role
-  sd: string; // Seed propagation
+  d: string;
+  t: string;
+  ph: string;
+  ag: string;
+  mk: string;
+  ec: string;
+  sd: string;
+  img?: string;
+  img_src?: string;
+  img_match?: string;
 }
 
 type ViewMode = '3d' | '2d' | 'table';
@@ -141,6 +146,14 @@ function computeCoords(item: CodexItem): [number, number] {
   return [lng, lat];
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
 export default function CodexAtlasClient() {
   const [items, setItems] = useState<CodexItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -216,7 +229,6 @@ export default function CodexAtlasClient() {
     setPage(1);
   }, [kingdom, county, biome, search]);
 
-  // Build GeoJSON for species pins
   const speciesGeoJson = useMemo(() => {
     return {
       type: 'FeatureCollection' as const,
@@ -262,9 +274,9 @@ export default function CodexAtlasClient() {
     };
   }, [showSites]);
 
-  // Initialize MapLibre Realistic Satellite + 3D Terrain Map
+  // Initialize MapLibre Realistic Satellite + 3D Terrain Map with Mouseover Image Cards
   useEffect(() => {
-    if (mode === 'table' || !mapContainerRef.current) return;
+    if (loading || mode === 'table' || !mapContainerRef.current) return;
     if (mapRef.current) return;
 
     const map = new maplibregl.Map({
@@ -328,6 +340,13 @@ export default function CodexAtlasClient() {
 
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
 
+    const hoverPopup = new maplibregl.Popup({
+      closeButton: false,
+      closeOnClick: false,
+      offset: 14,
+      maxWidth: '280px',
+    });
+
     map.on('load', () => {
       if (mode === '3d') {
         map.setTerrain({ source: 'terrainDem', exaggeration: 1.8 });
@@ -384,13 +403,12 @@ export default function CodexAtlasClient() {
         filter: ['!', ['has', 'point_count']],
         paint: {
           'circle-color': ['get', 'color'],
-          'circle-radius': 6.5,
+          'circle-radius': 7,
           'circle-stroke-width': 1.8,
           'circle-stroke-color': '#ffffff',
         },
       });
 
-      // KISAHOMI active farm sites layer
       map.addSource('kisahomi-sites', {
         type: 'geojson',
         data: sitesGeoJson,
@@ -419,6 +437,72 @@ export default function CodexAtlasClient() {
         },
       });
 
+      // Mouseover Hover Card with Species Photo + Short Description
+      map.on('mouseenter', 'species-points', (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        const feat = e.features?.[0];
+        if (!feat) return;
+        const found = itemsByIdRef.current.get(Number(feat.properties?.id));
+        if (!found) return;
+        const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
+        const imgSrc = proxiedImage(found.img);
+        const snippetRaw = found.d || found.t || found.ec || found.b || '';
+        const snippet = snippetRaw.length > 125 ? `${snippetRaw.slice(0, 125)}...` : snippetRaw;
+
+        hoverPopup
+          .setLngLat(geom.coordinates)
+          .setHTML(
+            `<div style="font-family:sans-serif;width:248px;overflow:hidden;border-radius:10px">
+              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(found.l)}" style="width:100%;height:122px;object-fit:cover;border-radius:8px;display:block;background:#efe7d6" />
+              <div style="padding:7px 2px 2px">
+                <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#3b7241">${escapeHtml(found.c)} &bull; ${escapeHtml(found.p)}</div>
+                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}</div>
+                <div style="font-size:11px;font-style:italic;color:#4d6157">${escapeHtml(found.s)}</div>
+                <p style="font-size:11px;line-height:1.35;color:#17261f;margin:5px 0 0">${escapeHtml(snippet)}</p>
+                <div style="font-size:10px;font-weight:700;color:#2779a5;margin-top:5px">Click dot for full dossier &rarr;</div>
+              </div>
+            </div>`
+          )
+          .addTo(map);
+      });
+
+      map.on('mouseleave', 'species-points', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
+      });
+
+      // Mouseover Hover Card for KISAHOMI Active Farm Sites
+      map.on('mouseenter', 'kisahomi-sites-dot', (e) => {
+        map.getCanvas().style.cursor = 'pointer';
+        const feat = e.features?.[0];
+        if (!feat) return;
+        const props = feat.properties;
+        const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
+        hoverPopup
+          .setLngLat(geom.coordinates)
+          .setHTML(
+            `<div style="font-family:sans-serif;padding:4px 2px;max-width:230px">
+              <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#c89b32">KISAHOMI Active Site</div>
+              <strong style="color:#133f2f;font-size:13px">${escapeHtml(String(props.name || ''))}</strong>
+              <p style="margin:4px 0 2px;font-size:11px;color:#3b7241;font-weight:600">Lead: ${escapeHtml(String(props.manager || ''))}</p>
+              <p style="margin:0;font-size:11px;color:#4d6157">${escapeHtml(String(props.role || ''))}</p>
+            </div>`
+          )
+          .addTo(map);
+      });
+
+      map.on('mouseleave', 'kisahomi-sites-dot', () => {
+        map.getCanvas().style.cursor = '';
+        hoverPopup.remove();
+      });
+
+      map.on('mouseenter', 'clusters', () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', 'clusters', () => {
+        map.getCanvas().style.cursor = '';
+      });
+
       map.on('click', 'clusters', async (e) => {
         const features = map.queryRenderedFeatures(e.point, { layers: ['clusters'] });
         const clusterId = features[0]?.properties?.cluster_id;
@@ -427,8 +511,8 @@ export default function CodexAtlasClient() {
         const zoom = await source.getClusterExpansionZoom(clusterId);
         const geom = features[0].geometry as { type: 'Point'; coordinates: [number, number] };
         map.easeTo({
-          center: geom.coordinates as [number, number],
-          zoom: zoom + 0.5,
+          center: geom.coordinates,
+          zoom: zoom + 0.6,
         });
       });
 
@@ -438,44 +522,18 @@ export default function CodexAtlasClient() {
         const found = itemsByIdRef.current.get(Number(props.id));
         if (found) setSelected(found);
       });
-
-      map.on('click', 'kisahomi-sites-dot', (e) => {
-        const feat = e.features?.[0];
-        if (!feat) return;
-        const props = feat.properties;
-        const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
-        new maplibregl.Popup({ offset: 14 })
-          .setLngLat(geom.coordinates as [number, number])
-          .setHTML(
-            `<div style="font-family:sans-serif;padding:4px 2px;max-width:220px">
-              <strong style="color:#133f2f;font-size:13px">${props.name}</strong>
-              <p style="margin:4px 0 2px;font-size:11px;color:#3b7241;font-weight:600">Lead: ${props.manager}</p>
-              <p style="margin:0;font-size:11px;color:#4d6157">${props.role}</p>
-            </div>`
-          )
-          .addTo(map);
-      });
-
-      ['clusters', 'species-points', 'kisahomi-sites-dot'].forEach((layerId) => {
-        map.on('mouseenter', layerId, () => {
-          map.getCanvas().style.cursor = 'pointer';
-        });
-        map.on('mouseleave', layerId, () => {
-          map.getCanvas().style.cursor = '';
-        });
-      });
     });
 
     mapRef.current = map;
 
     return () => {
+      hoverPopup.remove();
       map.remove();
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, mode === 'table']);
 
-  // Smoothly toggle 3D terrain pitch vs 2D top-down satellite
   useEffect(() => {
     const map = mapRef.current;
     if (!map || mode === 'table') return;
@@ -490,7 +548,6 @@ export default function CodexAtlasClient() {
     }
   }, [mode]);
 
-  // Sync filtered GeoJSON onto live map
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -539,7 +596,6 @@ export default function CodexAtlasClient() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      {/* Header */}
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
         <div>
           <Link
@@ -553,12 +609,11 @@ export default function CodexAtlasClient() {
             Luoland Heritage Codex — Realistic 3D &amp; 2D Nyanza Atlas
           </h1>
           <p className="mt-1 text-sm text-kisahomi-muted">
-            Explore {items.length.toLocaleString()} documented Lake Victoria Basin species and active
-            KISAHOMI regenerative farm sites over real satellite terrain.
+            Hover over any pinned species on the satellite map to preview its open-source photo and
+            description, or click for the full botanical &amp; ecological dossier.
           </p>
         </div>
 
-        {/* Tri-Mode Switcher */}
         <div className="inline-flex rounded-2xl border border-kisahomi-forest/15 bg-white p-1 shadow-xs">
           {(
             [
@@ -587,7 +642,7 @@ export default function CodexAtlasClient() {
         </div>
       </div>
 
-      {/* Controls Bar */}
+      {/* Controls */}
       <div className="mt-6 space-y-3 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 shadow-xs">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-5">
@@ -640,7 +695,6 @@ export default function CodexAtlasClient() {
           </select>
         </div>
 
-        {/* Camera Quick-Fly + Layer Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-kisahomi-forest/10 pt-3">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-kisahomi-muted">
@@ -680,7 +734,7 @@ export default function CodexAtlasClient() {
       {/* Main Viewport */}
       {loading ? (
         <div className="mt-6 flex h-[540px] items-center justify-center rounded-3xl border border-kisahomi-forest/15 bg-white text-sm text-kisahomi-muted">
-          Loading 1,087 species from the Luoland Heritage Codex...
+          Loading 1,087 species &amp; open-source photography...
         </div>
       ) : mode === 'table' ? (
         <div className="mt-6 overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white shadow-sm">
@@ -688,20 +742,30 @@ export default function CodexAtlasClient() {
             <table className="min-w-full divide-y divide-kisahomi-forest/10 text-left text-sm">
               <thead className="bg-kisahomi-sand/70 text-xs font-semibold uppercase tracking-wider text-kisahomi-forest">
                 <tr>
-                  <th className="px-4 py-3">#</th>
+                  <th className="px-4 py-3">Photo</th>
                   <th className="px-4 py-3">Dholuo Name</th>
                   <th className="px-4 py-3">Scientific Name</th>
                   <th className="px-4 py-3">Kingdom</th>
-                  <th className="px-4 py-3">Primary County</th>
-                  <th className="px-4 py-3">Habitat</th>
+                  <th className="px-4 py-3">County &amp; Habitat</th>
                   <th className="px-4 py-3 text-right">Dossier</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-kisahomi-forest/10">
                 {pagedItems.map((item) => (
                   <tr key={item.i} className="hover:bg-kisahomi-cream/50">
-                    <td className="px-4 py-2.5 font-mono text-xs text-kisahomi-muted">{item.i}</td>
-                    <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">{item.l}</td>
+                    <td className="px-4 py-2">
+                      <SafeMediaImage
+                        src={proxiedImage(item.img)}
+                        alt={item.l}
+                        className="h-11 w-14 rounded-lg object-cover bg-kisahomi-sand"
+                      />
+                    </td>
+                    <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">
+                      {item.l}
+                      <span className="block font-mono text-[10px] font-normal text-kisahomi-muted">
+                        #{item.i}
+                      </span>
+                    </td>
                     <td className="px-4 py-2.5 italic text-kisahomi-ink">{item.s}</td>
                     <td className="px-4 py-2.5">
                       <span
@@ -715,8 +779,9 @@ export default function CodexAtlasClient() {
                         {item.c}
                       </span>
                     </td>
-                    <td className="px-4 py-2.5 text-xs text-kisahomi-muted">{item.p}</td>
-                    <td className="px-4 py-2.5 text-xs text-kisahomi-muted">{item.b}</td>
+                    <td className="px-4 py-2.5 text-xs text-kisahomi-muted">
+                      {item.p} &bull; {item.b}
+                    </td>
                     <td className="px-4 py-2.5 text-right">
                       <button
                         type="button"
@@ -760,7 +825,6 @@ export default function CodexAtlasClient() {
         <div className="relative mt-6 overflow-hidden rounded-3xl border border-kisahomi-forest/20 shadow-lg">
           <div ref={mapContainerRef} className="h-[580px] w-full bg-[#0c241b]" />
 
-          {/* Legend overlay */}
           <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl bg-kisahomi-forest/90 px-4 py-3 text-xs text-kisahomi-cream shadow-lg backdrop-blur">
             <p className="font-bold uppercase tracking-wider text-kisahomi-gold">
               {mode === '3d' ? '3D Satellite Terrain Active' : '2D Satellite Map Active'}
@@ -778,8 +842,8 @@ export default function CodexAtlasClient() {
               </span>
             </div>
             <p className="mt-1.5 text-[10px] text-kisahomi-cream/75">
-              Drag to pan &bull; Right-drag (or Ctrl+drag) to rotate/tilt &bull; Click any dot for
-              full species dossier
+              Zoom in or click clusters &bull; Hover over any dot for photo &amp; description &bull;
+              Click for full dossier
             </p>
           </div>
         </div>
@@ -789,27 +853,36 @@ export default function CodexAtlasClient() {
       {selected && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-lg flex-col bg-kisahomi-cream shadow-2xl">
-            <div className="flex items-start justify-between border-b border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/20 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-gold">
-                  Codex #{selected.i} &bull; {selected.c}
-                </span>
-                <h2 className="mt-2 font-serif text-2xl font-bold">{selected.l}</h2>
-                <p className="text-sm italic text-kisahomi-cream/85">{selected.s}</p>
-                {selected.u && (
-                  <p className="mt-0.5 text-xs text-kisahomi-cream/70">{selected.u}</p>
-                )}
-              </div>
+            <div className="relative h-56 w-full shrink-0 overflow-hidden bg-kisahomi-forest">
+              <SafeMediaImage
+                src={proxiedImage(selected.img)}
+                alt={selected.l}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest via-kisahomi-forest/40 to-transparent" />
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-1.5 text-kisahomi-cream/80 hover:bg-white/10"
+                className="absolute right-4 top-4 rounded-full bg-black/45 p-2 text-white hover:bg-black/70"
               >
                 <X className="h-5 w-5" />
               </button>
+              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-ink">
+                  Codex #{selected.i} &bull; {selected.c}
+                </span>
+                <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.l}</h2>
+                <p className="text-sm italic text-kisahomi-cream/90">{selected.s}</p>
+              </div>
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">
+              {selected.img_src && (
+                <p className="text-[11px] text-kisahomi-muted">
+                  Photo credit: {selected.img_src}
+                </p>
+              )}
+
               <div className="flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-1 text-xs font-semibold text-kisahomi-forest shadow-xs">
                   <MapPin className="h-3.5 w-3.5 text-kisahomi-leaf" />

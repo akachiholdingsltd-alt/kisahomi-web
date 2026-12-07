@@ -3,6 +3,8 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogProduct } from '@/lib/fallback-data';
+import { SHOP_PRODUCT_MEDIA, proxiedImage } from '@/lib/shop-media';
+import SafeMediaImage from '@/components/SafeMediaImage';
 import {
   ShoppingCart,
   ShieldCheck,
@@ -240,44 +242,62 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
         </div>
       </div>
 
-      {/* Product Grid */}
+      {/* Product Grid with Real Product & Farm Photography */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProducts.map((product) => {
           const { price, moq } = getTierPrice(product, tier);
+          const media = SHOP_PRODUCT_MEDIA[product.sku];
           return (
-            <div key={product.id} className="kisahomi-card flex flex-col justify-between p-6">
+            <div
+              key={product.id}
+              className="kisahomi-card flex flex-col justify-between overflow-hidden"
+            >
               <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-forest">
-                    {product.category}
-                  </span>
-                  {product.brix_badge_enabled && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-leaf">
-                      <ShieldCheck className="h-3 w-3" />
-                      Brix Verified
+                <div className="relative h-48 w-full overflow-hidden bg-kisahomi-sand/60">
+                  <SafeMediaImage
+                    src={media ? proxiedImage(media.url) : '/brand/kisahomi-logo.webp'}
+                    alt={product.name}
+                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                  <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-forest shadow-xs backdrop-blur-xs">
+                      {product.category}
+                    </span>
+                    {product.brix_badge_enabled && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-kisahomi-forest/90 px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-gold shadow-xs">
+                        <ShieldCheck className="h-3 w-3" />
+                        Brix Verified
+                      </span>
+                    )}
+                  </div>
+                  {media && (
+                    <span className="absolute bottom-1.5 right-2 rounded bg-black/45 px-1.5 py-0.5 text-[9px] text-white/85">
+                      {media.credit}
                     </span>
                   )}
                 </div>
 
-                <h2 className="mt-3 font-serif text-lg font-bold text-kisahomi-forest">
-                  {product.name}
-                </h2>
-                <p className="mt-1.5 text-sm leading-relaxed text-kisahomi-muted">
-                  {product.description}
-                </p>
+                <div className="p-5 pb-3">
+                  <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+                    {product.name}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-kisahomi-muted">
+                    {product.description}
+                  </p>
 
-                {product.batch_code && (
-                  <Link
-                    href={`/trace/${product.batch_code}`}
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-kisahomi-lake underline hover:text-kisahomi-forest"
-                  >
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    Inspect Soil &amp; Brix Passport ({product.batch_code})
-                  </Link>
-                )}
+                  {product.batch_code && (
+                    <Link
+                      href={`/trace/${product.batch_code}`}
+                      className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-kisahomi-lake underline hover:text-kisahomi-forest"
+                    >
+                      <ShieldCheck className="h-3.5 w-3.5" />
+                      Inspect Soil &amp; Brix Passport ({product.batch_code})
+                    </Link>
+                  )}
+                </div>
               </div>
 
-              <div className="mt-5 flex items-end justify-between border-t border-kisahomi-forest/10 pt-4">
+              <div className="mx-5 mb-5 mt-2 flex items-end justify-between border-t border-kisahomi-forest/10 pt-4">
                 <div>
                   <p className="font-serif text-xl font-bold text-kisahomi-forest">
                     KES {price.toLocaleString()}

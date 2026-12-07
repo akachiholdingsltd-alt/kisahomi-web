@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 
 const ALLOWED_HOSTS = new Set([
   'upload.wikimedia.org',
+  'thumb.wikimedia.org',
   'commons.wikimedia.org',
   'images.unsplash.com',
 ]);
