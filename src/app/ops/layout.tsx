@@ -11,6 +11,8 @@ import {
   Scale,
   FlaskConical,
   QrCode,
+  Boxes,
+  Wallet,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -21,6 +23,8 @@ const OPS_NAV = [
   { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },
   { href: '/ops/field', label: 'Field & Soil Lab', icon: FlaskConical },
   { href: '/ops/traceability', label: 'QR Traceability', icon: QrCode },
+  { href: '/ops/inventory', label: 'Inventory Ledger', icon: Boxes },
+  { href: '/ops/payouts', label: 'Farmer Payouts', icon: Wallet },
   { href: '/ops/inquiries', label: 'Inquiries & Bookings', icon: Inbox },
   { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
 ];
@@ -40,8 +44,8 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-kisahomi-cream">
-      {/* Pinned Full-Height Sidebar (always visible without scrolling) */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex">
+      {/* Pinned Full-Height Sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex print:hidden">
         <div>
           <Link href="/ops" className="flex items-center gap-3 pb-6">
             <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white p-3 shadow-sm">
@@ -65,7 +69,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
                     active
                       ? 'bg-kisahomi-gold font-semibold text-kisahomi-ink'
                       : 'text-kisahomi-cream/85 hover:bg-white/10'
@@ -100,7 +104,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-between border-b border-kisahomi-forest/10 bg-white px-4 py-3 md:hidden">
+        <header className="flex items-center justify-between border-b border-kisahomi-forest/10 bg-white px-4 py-3 md:hidden print:hidden">
           <Link href="/ops" className="font-serif text-base font-bold text-kisahomi-forest">
             KISAHOMI Ops
           </Link>
