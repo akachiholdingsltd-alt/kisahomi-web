@@ -13,6 +13,10 @@ import {
   QrCode,
   Boxes,
   Wallet,
+  Factory,
+  Bug,
+  Receipt,
+  Shield,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -22,11 +26,15 @@ const OPS_NAV = [
   { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
   { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },
   { href: '/ops/field', label: 'Field & Soil Lab', icon: FlaskConical },
+  { href: '/ops/processing', label: 'Ogero Processing', icon: Factory },
+  { href: '/ops/livestock', label: 'Livestock & Circular', icon: Bug },
   { href: '/ops/traceability', label: 'QR Traceability', icon: QrCode },
   { href: '/ops/inventory', label: 'Inventory Ledger', icon: Boxes },
   { href: '/ops/payouts', label: 'Farmer Payouts', icon: Wallet },
+  { href: '/ops/finance', label: 'Finance & Periods', icon: Receipt },
   { href: '/ops/inquiries', label: 'Inquiries & Bookings', icon: Inbox },
   { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
+  { href: '/ops/team', label: 'Team & Roles', icon: Shield },
 ];
 
 export default function OpsLayout({ children }: { children: React.ReactNode }) {
@@ -45,10 +53,10 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-kisahomi-cream">
       {/* Pinned Full-Height Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex print:hidden">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-4 text-kisahomi-cream md:flex print:hidden">
         <div>
-          <Link href="/ops" className="flex items-center gap-3 pb-6">
-            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white p-3 shadow-sm">
+          <Link href="/ops" className="flex items-center gap-3 pb-4">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-sm">
               <img
                 src="/brand/kisahomi-logo.webp"
                 alt="KISAHOMI"
@@ -57,11 +65,11 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             </span>
             <div>
               <p className="font-serif text-base font-bold tracking-wide">KISAHOMI Ops</p>
-              <p className="text-[11px] text-kisahomi-gold">Unified Operations Hub</p>
+              <p className="text-[11px] text-kisahomi-gold">Full Internal ERP</p>
             </div>
           </Link>
 
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {OPS_NAV.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -69,13 +77,13 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition ${
+                  className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-xs font-medium transition ${
                     active
-                      ? 'bg-kisahomi-gold font-semibold text-kisahomi-ink'
+                      ? 'bg-kisahomi-gold font-bold text-kisahomi-ink'
                       : 'text-kisahomi-cream/85 hover:bg-white/10'
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-4 w-4 shrink-0" />
                   {item.label}
                 </Link>
               );
@@ -83,10 +91,10 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        <div className="space-y-1.5 border-t border-white/15 pt-4">
+        <div className="mt-4 space-y-1 border-t border-white/15 pt-3">
           <Link
             href="/"
-            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-kisahomi-gold hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-kisahomi-gold hover:bg-white/10"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             View Public Site
@@ -94,7 +102,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
           <button
             type="button"
             onClick={handleSignOut}
-            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-kisahomi-cream/80 hover:bg-white/10"
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-medium text-kisahomi-cream/80 hover:bg-white/10"
           >
             <LogOut className="h-3.5 w-3.5" />
             Sign Out

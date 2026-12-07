@@ -48,6 +48,8 @@ export default function OpsFieldPage() {
   const [fieldRecords, setFieldRecords] = useState<FieldRecordItem[]>([]);
   const [cohorts, setCohorts] = useState<CohortItem[]>([]);
   const [notice, setNotice] = useState<string | null>(null);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [soilForm, setSoilForm] = useState({
@@ -126,6 +128,23 @@ export default function OpsFieldPage() {
     if (res.ok) {
       setNotice('Soil & Leaf Brix reading saved to Supabase.');
       refresh();
+    }
+  }
+
+  async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('record_table', 'field_records');
+    fd.append('caption', harvestForm.title || file.name);
+    const res = await fetch('/api/v1/ops/evidence', { method: 'POST', body: fd });
+    const d = await res.json();
+    setUploadingPhoto(false);
+    if (res.ok && d.url) {
+      setUploadedPhotoUrl(d.url);
+      setNotice('Field evidence photo uploaded to Supabase Storage.');
     }
   }
 
@@ -455,6 +474,23 @@ export default function OpsFieldPage() {
                 onChange={(e) => setHarvestForm({ ...harvestForm, notes: e.target.value })}
                 className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
               />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold text-kisahomi-ink">
+                Attach Field Evidence Photo (Camera / Gallery)
+              </label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePhotoUpload}
+                className="mt-1 block w-full text-xs text-kisahomi-muted file:mr-3 file:rounded-lg file:border-0 file:bg-kisahomi-sand file:px-3 file:py-1.5 file:font-semibold file:text-kisahomi-forest"
+              />
+              {uploadingPhoto && <p className="mt-1 text-[11px] text-kisahomi-muted">Uploading photo...</p>}
+              {uploadedPhotoUrl && (
+                <a href={uploadedPhotoUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] font-semibold text-kisahomi-lake underline">
+                  Photo uploaded &rarr; View
+                </a>
+              )}
             </div>
             <button type="submit" disabled={saving} className="kisahomi-btn-primary">
               {saving ? 'Logging...' : 'Save Field Record'}
