@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { createAdminClient, isAdminSupabaseConfigured } from '@/lib/supabase/admin';
 
 const CheckoutSchema = z.object({
@@ -50,32 +51,84 @@ export async function POST(request: Request) {
     }
 
     const admin = createAdminClient();
-
-    // Create customer record
-    const { data: customer, error: custErr } = await admin
-      .from('customer_accounts')
-      .insert({
-        tier: input.buyer_tier,
-        business_name: input.business_name || null,
-        contact_name: input.contact_name,
-        phone: input.phone,
-        email: input.email || null,
-        delivery_county: input.delivery_county,
-        delivery_address: input.delivery_address,
-      })
-      .select('id')
-      .single();
-
-    if (custErr || !customer) {
-      return NextResponse.json({ error: custErr?.message || 'Customer creation failed.' }, { status: 500 });
+    let signedInUserId: string | null = null;
+    try {
+      const supabase = await createServerSupabaseClient();
+      const { data } = await supabase.auth.getUser();
+      signedInUserId = data.user?.id ?? null;
+    } catch {
+      signedInUserId = null;
     }
 
-    // Create order
+    let customerId: string | null = null;
+
+    if (signedInUserId) {
+      const { data: existing } = await admin
+        .from('customer_accounts')
+        .select('id')
+        .eq('user_id', signedInUserId)
+        .maybeSingle();
+
+      if (existing) {
+        customerId = existing.id;
+        await admin
+          .from('customer_accounts')
+          .update({
+            contact_name: input.contact_name,
+            business_name: input.business_name || null,
+            phone: input.phone,
+            delivery_county: input.delivery_county,
+            delivery_address: input.delivery_address,
+          })
+          .eq('id', existing.id);
+      } else {
+        const { data: created } = await admin
+          .from('customer_accounts')
+          .insert({
+            user_id: signedInUserId,
+            tier: input.buyer_tier,
+            business_name: input.business_name || null,
+            contact_name: input.contact_name,
+            phone: input.phone,
+            email: input.email || null,
+            delivery_county: input.delivery_county,
+            delivery_address: input.delivery_address,
+          })
+          .select('id')
+          .single();
+        customerId = created?.id ?? null;
+      }
+    }
+
+    if (!customerId) {
+      const { data: customer, error: custErr } = await admin
+        .from('customer_accounts')
+        .insert({
+          tier: input.buyer_tier,
+          business_name: input.business_name || null,
+          contact_name: input.contact_name,
+          phone: input.phone,
+          email: input.email || null,
+          delivery_county: input.delivery_county,
+          delivery_address: input.delivery_address,
+        })
+        .select('id')
+        .single();
+
+      if (custErr || !customer) {
+        return NextResponse.json(
+          { error: custErr?.message || 'Customer creation failed.' },
+          { status: 500 }
+        );
+      }
+      customerId = customer.id;
+    }
+
     const { data: order, error: orderErr } = await admin
       .from('orders')
       .insert({
         order_number: orderNumber,
-        customer_id: customer.id,
+        customer_id: customerId,
         buyer_tier_snapshot: input.buyer_tier,
         status: 'pending_payment',
         subtotal_kes: subtotal,
@@ -89,10 +142,12 @@ export async function POST(request: Request) {
       .single();
 
     if (orderErr || !order) {
-      return NextResponse.json({ error: orderErr?.message || 'Order creation failed.' }, { status: 500 });
+      return NextResponse.json(
+        { error: orderErr?.message || 'Order creation failed.' },
+        { status: 500 }
+      );
     }
 
-    // Resolve products by SKU for order_items foreign key integrity
     const skus = input.items.map((i) => i.sku);
     const { data: dbProducts } = await admin.from('products').select('id, sku').in('sku', skus);
     const skuMap = new Map((dbProducts || []).map((p) => [p.sku, p.id]));

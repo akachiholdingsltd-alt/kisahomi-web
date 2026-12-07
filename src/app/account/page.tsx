@@ -1,0 +1,226 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { ShoppingBag, LogOut, LayoutDashboard, Printer, User } from 'lucide-react';
+
+interface BuyerOrder {
+  id: string;
+  order_number: string;
+  status: string;
+  total_kes: number;
+  buyer_tier_snapshot: string;
+  payment_method: string;
+  created_at: string;
+}
+
+interface CustomerProfile {
+  contact_name: string;
+  tier: string;
+  business_name: string | null;
+  phone: string;
+  delivery_county: string | null;
+}
+
+export default function BuyerAccountPage() {
+  const router = useRouter();
+  const [email, setEmail] = useState<string>('');
+  const [isStaff, setIsStaff] = useState(false);
+  const [customer, setCustomer] = useState<CustomerProfile | null>(null);
+  const [orders, setOrders] = useState<BuyerOrder[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadAccount() {
+      if (!isSupabaseConfigured()) {
+        setLoading(false);
+        return;
+      }
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      if (!user) {
+        router.push('/login?next=/account');
+        return;
+      }
+
+      setEmail(user.email || '');
+
+      const [profRes, custRes] = await Promise.all([
+        supabase.from('profiles').select('app_role').eq('id', user.id).maybeSingle(),
+        supabase.from('customer_accounts').select('*').eq('user_id', user.id).maybeSingle(),
+      ]);
+
+      if (profRes.data?.app_role) setIsStaff(true);
+      if (custRes.data) {
+        setCustomer(custRes.data as CustomerProfile);
+        const { data: ordData } = await supabase
+          .from('orders')
+          .select('id, order_number, status, total_kes, buyer_tier_snapshot, payment_method, created_at')
+          .eq('customer_id', custRes.data.id)
+          .order('created_at', { ascending: false })
+          .limit(30);
+        setOrders((ordData as BuyerOrder[]) || []);
+      }
+
+      setLoading(false);
+    }
+
+    loadAccount();
+  }, [router]);
+
+  async function handleSignOut() {
+    if (isSupabaseConfigured()) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
+    router.push('/');
+    router.refresh();
+  }
+
+  if (loading) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-16 text-center text-sm text-kisahomi-muted">
+        Loading your KISAHOMI account...
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+            My KISAHOMI Account
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
+            Welcome, {customer?.contact_name || email.split('@')[0] || 'Member'}
+          </h1>
+          <p className="mt-1 text-sm text-kisahomi-muted">{email}</p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
+          {isStaff && (
+            <Link href="/ops" className="kisahomi-btn-primary">
+              <LayoutDashboard className="h-4 w-4" /> Open Operations Hub
+            </Link>
+          )}
+          <Link href="/shop" className="kisahomi-btn-secondary">
+            <ShoppingBag className="h-4 w-4" /> Browse Shop
+          </Link>
+          <button type="button" onClick={handleSignOut} className="kisahomi-btn-secondary">
+            <LogOut className="h-4 w-4" /> Sign Out
+          </button>
+        </div>
+      </div>
+
+      {/* Account Summary Card */}
+      <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <div className="kisahomi-card p-5">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
+            <User className="h-4 w-4 text-kisahomi-leaf" /> Account Tier
+          </div>
+          <p className="mt-2 font-serif text-2xl font-bold capitalize text-kisahomi-forest">
+            {customer?.tier || 'Consumer'}
+          </p>
+          {customer?.business_name && (
+            <p className="mt-1 text-xs text-kisahomi-muted">{customer.business_name}</p>
+          )}
+        </div>
+
+        <div className="kisahomi-card p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
+            Delivery Region &amp; Phone
+          </p>
+          <p className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+            {customer?.delivery_county || 'Kenya'}
+          </p>
+          <p className="mt-1 text-xs text-kisahomi-muted">{customer?.phone || 'Add phone at checkout'}</p>
+        </div>
+
+        <div className="kisahomi-card p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
+            Orders Placed
+          </p>
+          <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+            {orders.length}
+          </p>
+        </div>
+      </div>
+
+      {/* Order History */}
+      <section className="mt-10">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+            Order History &amp; Live Status
+          </h2>
+          {orders.length > 0 && (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="kisahomi-btn-secondary px-3 py-1.5 text-xs print:hidden"
+            >
+              <Printer className="h-3.5 w-3.5" /> Print Summary
+            </button>
+          )}
+        </div>
+
+        <div className="mt-4 overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white">
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-kisahomi-forest/10 text-left text-sm">
+              <thead className="bg-kisahomi-sand/70 text-xs font-semibold uppercase text-kisahomi-forest">
+                <tr>
+                  <th className="px-4 py-3">Order #</th>
+                  <th className="px-4 py-3">Date</th>
+                  <th className="px-4 py-3">Tier</th>
+                  <th className="px-4 py-3">Payment</th>
+                  <th className="px-4 py-3 text-right">Total (KES)</th>
+                  <th className="px-4 py-3">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-kisahomi-forest/10">
+                {orders.length === 0 ? (
+                  <tr>
+                    <td colSpan={6} className="px-4 py-10 text-center text-sm text-kisahomi-muted">
+                      You haven&apos;t placed an order while signed in yet.{' '}
+                      <Link href="/shop" className="font-bold text-kisahomi-forest underline">
+                        Visit the KISAHOMI Shop
+                      </Link>
+                    </td>
+                  </tr>
+                ) : (
+                  orders.map((o) => (
+                    <tr key={o.id} className="hover:bg-kisahomi-cream/40">
+                      <td className="px-4 py-3 font-mono text-xs font-bold text-kisahomi-forest">
+                        {o.order_number}
+                      </td>
+                      <td className="px-4 py-3 text-xs text-kisahomi-muted">
+                        {new Date(o.created_at).toLocaleDateString()}
+                      </td>
+                      <td className="px-4 py-3 capitalize">{o.buyer_tier_snapshot}</td>
+                      <td className="px-4 py-3 text-xs uppercase text-kisahomi-muted">
+                        {o.payment_method.replace('_', ' ')}
+                      </td>
+                      <td className="px-4 py-3 text-right font-semibold text-kisahomi-forest">
+                        KES {Number(o.total_kes).toLocaleString()}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
+                          {o.status.replace('_', ' ')}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

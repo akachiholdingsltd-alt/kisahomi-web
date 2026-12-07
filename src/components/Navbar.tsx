@@ -2,8 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { Menu, X, Lock } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { Menu, X, Lock, User, UserPlus } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '/about', label: 'About' },
@@ -16,6 +17,15 @@ const NAV_LINKS = [
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [signedIn, setSignedIn] = useState(false);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      setSignedIn(Boolean(data.user));
+    });
+  }, [pathname]);
 
   if (pathname?.startsWith('/ops')) {
     return null;
@@ -59,13 +69,33 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href="/login"
-            className="ml-2 inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/20 bg-white px-4 py-2 text-sm font-semibold text-kisahomi-forest transition hover:border-kisahomi-forest hover:bg-kisahomi-forest hover:text-kisahomi-cream"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Login
-          </Link>
+
+          {signedIn ? (
+            <Link
+              href="/account"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2 text-sm font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+            >
+              <User className="h-3.5 w-3.5" />
+              My Account
+            </Link>
+          ) : (
+            <div className="ml-2 flex items-center gap-2">
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm font-semibold text-kisahomi-forest transition hover:border-kisahomi-forest hover:bg-kisahomi-sand/60"
+              >
+                <Lock className="h-3.5 w-3.5" />
+                Login
+              </Link>
+              <Link
+                href="/signup"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-3.5 py-2 text-sm font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+              >
+                <UserPlus className="h-3.5 w-3.5" />
+                Sign Up
+              </Link>
+            </div>
+          )}
         </nav>
 
         <button
@@ -91,17 +121,38 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <Link
-              href="/login"
-              onClick={() => setOpen(false)}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-kisahomi-forest px-4 py-2.5 text-sm font-semibold text-kisahomi-cream"
-            >
-              <Lock className="h-4 w-4" />
-              Login to Operations Hub
-            </Link>
+            {signedIn ? (
+              <Link
+                href="/account"
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-kisahomi-forest px-4 py-2.5 text-sm font-semibold text-kisahomi-cream"
+              >
+                <User className="h-4 w-4" />
+                My Account
+              </Link>
+            ) : (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-kisahomi-forest/20 bg-white px-4 py-2.5 text-sm font-semibold text-kisahomi-forest"
+                >
+                  <Lock className="h-4 w-4" />
+                  Login
+                </Link>
+                <Link
+                  href="/signup"
+                  onClick={() => setOpen(false)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2.5 text-sm font-semibold text-kisahomi-cream"
+                >
+                  <UserPlus className="h-4 w-4" />
+                  Sign Up
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       )}
-    </header>
+    </div>
   );
 }

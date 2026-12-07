@@ -38,16 +38,17 @@ export async function middleware(request: NextRequest) {
 
   const pathname = request.nextUrl.pathname;
   const isOpsRoute = pathname.startsWith('/ops');
+  const isAccountRoute = pathname.startsWith('/account');
   const isChangePasswordRoute = pathname.startsWith('/auth/change-password');
 
-  if (isOpsRoute && !user) {
+  if ((isOpsRoute || isAccountRoute) && !user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     loginUrl.searchParams.set('next', pathname);
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && (isOpsRoute || pathname === '/login')) {
+  if (user && (isOpsRoute || pathname === '/login' || pathname === '/signup')) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('must_change_password, app_role')
@@ -60,10 +61,16 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(resetUrl);
     }
 
-    if (pathname === '/login' && !profile?.must_change_password) {
-      const opsUrl = request.nextUrl.clone();
-      opsUrl.pathname = '/ops';
-      return NextResponse.redirect(opsUrl);
+    if (isOpsRoute && !profile?.app_role) {
+      const accountUrl = request.nextUrl.clone();
+      accountUrl.pathname = '/account';
+      return NextResponse.redirect(accountUrl);
+    }
+
+    if ((pathname === '/login' || pathname === '/signup') && !profile?.must_change_password) {
+      const destUrl = request.nextUrl.clone();
+      destUrl.pathname = profile?.app_role ? '/ops' : '/account';
+      return NextResponse.redirect(destUrl);
     }
   }
 
@@ -77,5 +84,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/ops/:path*', '/login', '/auth/change-password'],
+  matcher: ['/ops/:path*', '/account/:path*', '/login', '/signup', '/auth/change-password'],
 };
