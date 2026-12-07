@@ -1,0 +1,122 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import {
+  LayoutDashboard,
+  ShoppingCart,
+  MapPin,
+  Inbox,
+  Scale,
+  LogOut,
+  ExternalLink,
+} from 'lucide-react';
+
+const OPS_NAV = [
+  { href: '/ops', label: 'Overview', icon: LayoutDashboard },
+  { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
+  { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },
+  { href: '/ops/inquiries', label: 'Inquiries & Bookings', icon: Inbox },
+  { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
+];
+
+export default function OpsLayout({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const router = useRouter();
+
+  async function handleSignOut() {
+    if (isSupabaseConfigured()) {
+      const supabase = createClient();
+      await supabase.auth.signOut();
+    }
+    router.push('/login');
+    router.refresh();
+  }
+
+  return (
+    <div className="flex min-h-screen bg-kisahomi-cream">
+      {/* Sidebar */}
+      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex">
+        <div>
+          <Link href="/ops" className="flex items-center gap-3 pb-6">
+            <img
+              src="/brand/kisahomi-logo.webp"
+              alt="KISAHOMI"
+              className="h-10 w-10 rounded-full bg-white object-contain p-0.5"
+            />
+            <div>
+              <p className="font-serif text-base font-bold tracking-wide">KISAHOMI Ops</p>
+              <p className="text-[11px] text-kisahomi-gold">Unified Operations Hub</p>
+            </div>
+          </Link>
+
+          <nav className="space-y-1">
+            {OPS_NAV.map((item) => {
+              const Icon = item.icon;
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
+                    active
+                      ? 'bg-kisahomi-gold text-kisahomi-ink font-semibold'
+                      : 'text-kisahomi-cream/85 hover:bg-white/10'
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="space-y-2 border-t border-white/15 pt-4">
+          <Link
+            href="/"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-kisahomi-cream/80 hover:bg-white/10"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            View Public Site
+          </Link>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-kisahomi-cream/80 hover:bg-white/10"
+          >
+            <LogOut className="h-3.5 w-3.5" />
+            Sign Out
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-between border-b border-kisahomi-forest/10 bg-white px-4 py-3 md:hidden">
+          <Link href="/ops" className="font-serif text-base font-bold text-kisahomi-forest">
+            KISAHOMI Ops
+          </Link>
+          <div className="flex items-center gap-2 overflow-x-auto">
+            {OPS_NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-semibold ${
+                  pathname === item.href
+                    ? 'bg-kisahomi-forest text-kisahomi-cream'
+                    : 'text-kisahomi-muted'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </header>
+
+        <div className="flex-1 p-5 sm:p-8">{children}</div>
+      </div>
+    </div>
+  );
+}

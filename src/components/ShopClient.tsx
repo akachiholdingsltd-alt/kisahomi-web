@@ -1,0 +1,522 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import type { CatalogProduct } from '@/lib/fallback-data';
+import {
+  ShoppingCart,
+  ShieldCheck,
+  Calculator,
+  Plus,
+  Minus,
+  Trash2,
+  CheckCircle2,
+  X,
+} from 'lucide-react';
+
+type BuyerTier = 'consumer' | 'retailer' | 'wholesaler';
+type CatalogFilter = 'all' | 'produce' | 'farm_input' | 'seedling';
+
+interface CartLine {
+  product: CatalogProduct;
+  qty: number;
+}
+
+export default function ShopClient({ products }: { products: CatalogProduct[] }) {
+  const [tier, setTier] = useState<BuyerTier>('consumer');
+  const [filter, setFilter] = useState<CatalogFilter>('all');
+  const [search, setSearch] = useState('');
+  const [cart, setCart] = useState<CartLine[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [calcAcres, setCalcAcres] = useState(0.5);
+
+  const [checkoutForm, setCheckoutForm] = useState({
+    contact_name: '',
+    business_name: '',
+    phone: '',
+    email: '',
+    delivery_county: 'Nairobi',
+    delivery_address: '',
+    payment_method: 'mpesa_stk',
+    notes: '',
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [orderConfirmation, setOrderConfirmation] = useState<string | null>(null);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+
+  function getTierPrice(product: CatalogProduct, activeTier: BuyerTier): { price: number; moq: number } {
+    const found = product.tiers.find((t) => t.tier === activeTier);
+    if (found) return { price: found.unit_price_kes, moq: found.min_qty };
+    return { price: product.base_retail_price_kes, moq: 1 };
+  }
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => {
+      if (filter !== 'all' && p.catalog_group !== filter) return false;
+      if (search.trim()) {
+        const q = search.toLowerCase();
+        return (
+          p.name.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [products, filter, search]);
+
+  function addToCart(product: CatalogProduct) {
+    const { moq } = getTierPrice(product, tier);
+    setCart((prev) => {
+      const existing = prev.find((l) => l.product.id === product.id);
+      if (existing) {
+        return prev.map((l) =>
+          l.product.id === product.id ? { ...l, qty: l.qty + (tier === 'consumer' ? 1 : moq) } : l
+        );
+      }
+      return [...prev, { product, qty: moq }];
+    });
+    setDrawerOpen(true);
+  }
+
+  function updateQty(productId: string, delta: number) {
+    setCart((prev) =>
+      prev
+        .map((l) => (l.product.id === productId ? { ...l, qty: Math.max(0, l.qty + delta) } : l))
+        .filter((l) => l.qty > 0)
+    );
+  }
+
+  const cartSubtotal = cart.reduce((sum, line) => {
+    const { price } = getTierPrice(line.product, tier);
+    return sum + price * line.qty;
+  }, 0);
+
+  async function handleCheckout(e: React.FormEvent) {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    setSubmitting(true);
+    setCheckoutError(null);
+
+    try {
+      const idempotencyKey =
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+      const res = await fetch('/api/v1/orders/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...checkoutForm,
+          buyer_tier: tier,
+          idempotency_key: idempotencyKey,
+          items: cart.map((l) => ({
+            product_id: l.product.id,
+            sku: l.product.sku,
+            name: l.product.name,
+            qty: l.qty,
+            unit_price_kes: getTierPrice(l.product, tier).price,
+          })),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not place order.');
+      setOrderConfirmation(data.order_number || 'KSH-ORDER');
+      setCart([]);
+    } catch (err) {
+      setCheckoutError(err instanceof Error ? err.message : 'Checkout error.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const calcVermicompostBags = Math.ceil(calcAcres * 8);
+  const calcFoliarLitres = +(calcAcres * 2).toFixed(1);
+  const calcNeemLitres = +(calcAcres * 1.5).toFixed(1);
+  const calcHibiscusSeedlings = Math.round(calcAcres * 4000);
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+            KISAHOMI Storefront
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-bold text-kisahomi-forest">
+            Aggregated Produce, Organic Inputs &amp; Seedlings
+          </h1>
+          <p className="mt-2 text-sm text-kisahomi-muted">
+            Switch buyer tier below to preview Consumer, Retailer (10+ units), or Wholesaler
+            (50+ units) pricing.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          className="kisahomi-btn-primary self-start lg:self-auto"
+        >
+          <ShoppingCart className="h-4 w-4" />
+          Cart ({cart.reduce((s, l) => s + l.qty, 0)}) &bull; KES {cartSubtotal.toLocaleString()}
+        </button>
+      </div>
+
+      {/* Tier Switcher + Filters */}
+      <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
+            Buyer Tier:
+          </span>
+          {(['consumer', 'retailer', 'wholesaler'] as BuyerTier[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTier(t)}
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-bold capitalize transition ${
+                tier === t
+                  ? 'bg-kisahomi-forest text-kisahomi-cream'
+                  : 'bg-kisahomi-sand/70 text-kisahomi-forest hover:bg-kisahomi-sand'
+              }`}
+            >
+              {t}
+              {t === 'retailer' ? ' (15% off • 10+)' : t === 'wholesaler' ? ' (28% off • 50+)' : ''}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'produce', label: 'Aggregated Produce' },
+              { id: 'farm_input', label: 'Farm Inputs' },
+              { id: 'seedling', label: 'Seedlings' },
+            ] as { id: CatalogFilter; label: string }[]
+          ).map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                filter === tab.id
+                  ? 'bg-kisahomi-leaf text-white'
+                  : 'text-kisahomi-muted hover:bg-kisahomi-sand/60'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search products..."
+            className="rounded-lg border border-kisahomi-forest/20 px-3 py-1.5 text-xs outline-none focus:border-kisahomi-forest"
+          />
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredProducts.map((product) => {
+          const { price, moq } = getTierPrice(product, tier);
+          return (
+            <div key={product.id} className="kisahomi-card flex flex-col justify-between p-6">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-forest">
+                    {product.category}
+                  </span>
+                  {product.brix_badge_enabled && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-leaf">
+                      <ShieldCheck className="h-3 w-3" />
+                      Brix Verified
+                    </span>
+                  )}
+                </div>
+
+                <h2 className="mt-3 font-serif text-lg font-bold text-kisahomi-forest">
+                  {product.name}
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-kisahomi-muted">
+                  {product.description}
+                </p>
+
+                {product.batch_code && (
+                  <Link
+                    href={`/trace/${product.batch_code}`}
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-kisahomi-lake underline hover:text-kisahomi-forest"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Inspect Soil &amp; Brix Passport ({product.batch_code})
+                  </Link>
+                )}
+              </div>
+
+              <div className="mt-5 flex items-end justify-between border-t border-kisahomi-forest/10 pt-4">
+                <div>
+                  <p className="font-serif text-xl font-bold text-kisahomi-forest">
+                    KES {price.toLocaleString()}
+                  </p>
+                  <p className="text-xs text-kisahomi-muted">
+                    {product.unit} {moq > 1 ? `• MOQ ${moq}` : ''}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => addToCart(product)}
+                  className="rounded-xl bg-kisahomi-forest px-4 py-2 text-xs font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+                >
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Farm Kit Acreage Calculator */}
+      <section className="mt-14 rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/60 p-6 sm:p-8">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
+              <Calculator className="h-4 w-4" />
+              Farm Input &amp; Seedling Estimator
+            </div>
+            <h2 className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              Plan Your Regenerative Farm Kit
+            </h2>
+          </div>
+          <div className="flex items-center gap-3">
+            <label htmlFor="acre-slider" className="text-sm font-semibold text-kisahomi-forest">
+              Acreage: {calcAcres} ac
+            </label>
+            <input
+              id="acre-slider"
+              type="range"
+              min="0.125"
+              max="5"
+              step="0.125"
+              value={calcAcres}
+              onChange={(e) => setCalcAcres(Number(e.target.value))}
+              className="w-40 accent-kisahomi-forest"
+            />
+          </div>
+        </div>
+
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-xs text-kisahomi-muted">Vermicompost Fertilizer (25 kg)</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcVermicompostBags} bags
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-xs text-kisahomi-muted">Botanical Foliar Spray</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcFoliarLitres} L
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-xs text-kisahomi-muted">Cold-Pressed Neem Biopesticide</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcNeemLitres} L
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-xs text-kisahomi-muted">Hibiscus Seedlings (4,000/ac)</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcHibiscusSeedlings.toLocaleString()}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Slide-over Cart & Checkout Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
+          <div className="flex h-full w-full max-w-md flex-col bg-kisahomi-cream shadow-2xl">
+            <div className="flex items-center justify-between border-b border-kisahomi-forest/15 px-5 py-4">
+              <div>
+                <h2 className="font-serif text-lg font-bold text-kisahomi-forest">Your Order Cart</h2>
+                <p className="text-xs capitalize text-kisahomi-muted">{tier} pricing active</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                className="rounded-lg p-1.5 text-kisahomi-muted hover:bg-kisahomi-sand"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5">
+              {orderConfirmation && (
+                <div className="mb-5 flex items-start gap-3 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-4 text-sm text-kisahomi-forest">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-kisahomi-leaf" />
+                  <div>
+                    <p className="font-bold">Order Placed: {orderConfirmation}</p>
+                    <p className="mt-1 text-xs text-kisahomi-muted">
+                      Your order is now live in the KISAHOMI fulfilment dashboard. Our team will
+                      confirm M-Pesa payment and dispatch details.
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {cart.length === 0 ? (
+                <p className="py-10 text-center text-sm text-kisahomi-muted">
+                  Your cart is empty. Add farm inputs, seedlings, or produce to check out.
+                </p>
+              ) : (
+                <>
+                  <div className="space-y-3">
+                    {cart.map((line) => {
+                      const { price } = getTierPrice(line.product, tier);
+                      return (
+                        <div
+                          key={line.product.id}
+                          className="flex items-center justify-between gap-3 rounded-xl border border-kisahomi-forest/10 bg-white p-3"
+                        >
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-kisahomi-forest">
+                              {line.product.name}
+                            </p>
+                            <p className="text-xs text-kisahomi-muted">
+                              KES {price.toLocaleString()} &times; {line.qty}
+                            </p>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => updateQty(line.product.id, -1)}
+                              className="rounded-lg border border-kisahomi-forest/15 p-1 hover:bg-kisahomi-sand"
+                            >
+                              <Minus className="h-3.5 w-3.5" />
+                            </button>
+                            <span className="w-8 text-center text-xs font-bold">{line.qty}</span>
+                            <button
+                              type="button"
+                              onClick={() => updateQty(line.product.id, 1)}
+                              className="rounded-lg border border-kisahomi-forest/15 p-1 hover:bg-kisahomi-sand"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => updateQty(line.product.id, -line.qty)}
+                              className="ml-1 rounded-lg p-1 text-red-600 hover:bg-red-50"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between rounded-xl bg-kisahomi-forest px-4 py-3 text-kisahomi-cream">
+                    <span className="text-xs font-semibold uppercase tracking-wider">Subtotal</span>
+                    <span className="font-serif text-lg font-bold">
+                      KES {cartSubtotal.toLocaleString()}
+                    </span>
+                  </div>
+
+                  {checkoutError && (
+                    <div className="mt-3 rounded-xl bg-red-50 p-3 text-xs text-red-700">
+                      {checkoutError}
+                    </div>
+                  )}
+
+                  <form onSubmit={handleCheckout} className="mt-5 space-y-3">
+                    <input
+                      type="text"
+                      required
+                      placeholder="Your Full Name"
+                      value={checkoutForm.contact_name}
+                      onChange={(e) =>
+                        setCheckoutForm({ ...checkoutForm, contact_name: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
+                    />
+                    {tier !== 'consumer' && (
+                      <input
+                        type="text"
+                        placeholder="Business / Retail / Wholesale Name"
+                        value={checkoutForm.business_name}
+                        onChange={(e) =>
+                          setCheckoutForm({ ...checkoutForm, business_name: e.target.value })
+                        }
+                        className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
+                      />
+                    )}
+                    <input
+                      type="tel"
+                      required
+                      placeholder="M-Pesa / Contact Phone (+254...)"
+                      value={checkoutForm.phone}
+                      onChange={(e) => setCheckoutForm({ ...checkoutForm, phone: e.target.value })}
+                      className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
+                    />
+                    <input
+                      type="email"
+                      placeholder="Email (optional)"
+                      value={checkoutForm.email}
+                      onChange={(e) => setCheckoutForm({ ...checkoutForm, email: e.target.value })}
+                      className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
+                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <select
+                        value={checkoutForm.delivery_county}
+                        onChange={(e) =>
+                          setCheckoutForm({ ...checkoutForm, delivery_county: e.target.value })
+                        }
+                        className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
+                      >
+                        <option value="Nairobi">Nairobi</option>
+                        <option value="Siaya">Siaya</option>
+                        <option value="Kisumu">Kisumu</option>
+                        <option value="Homa Bay">Homa Bay</option>
+                        <option value="Migori">Migori</option>
+                      </select>
+                      <select
+                        value={checkoutForm.payment_method}
+                        onChange={(e) =>
+                          setCheckoutForm({ ...checkoutForm, payment_method: e.target.value })
+                        }
+                        className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
+                      >
+                        <option value="mpesa_stk">M-Pesa STK</option>
+                        <option value="mpesa_paybill">M-Pesa Paybill</option>
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="credit_invoice">Trade Invoice</option>
+                      </select>
+                    </div>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Delivery Estate / Town / Landmark"
+                      value={checkoutForm.delivery_address}
+                      onChange={(e) =>
+                        setCheckoutForm({ ...checkoutForm, delivery_address: e.target.value })
+                      }
+                      className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
+                    />
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="kisahomi-btn-primary w-full py-3"
+                    >
+                      {submitting ? 'Placing Order...' : 'Confirm Order'}
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
