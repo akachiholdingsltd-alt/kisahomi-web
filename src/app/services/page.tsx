@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { SERVICE_MEDIA, proxiedImage } from '@/lib/shop-media';
+import { KENYA_47_COUNTIES } from '@/lib/kenya-counties';
 import SafeMediaImage from '@/components/SafeMediaImage';
 import { CheckCircle2, Compass, Sprout, FlaskConical, Tractor, School, Wrench } from 'lucide-react';
 
@@ -270,11 +271,9 @@ export default function ServicesPage() {
               onChange={(e) => setForm({ ...form, county_name: e.target.value })}
               className="mt-1.5 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-kisahomi-forest"
             >
-              <option value="Siaya">Siaya</option>
-              <option value="Kisumu">Kisumu</option>
-              <option value="Homa Bay">Homa Bay</option>
-              <option value="Migori">Migori</option>
-              <option value="Nairobi">Nairobi / Other</option>
+              {KENYA_47_COUNTIES.map((c) => (
+                <option key={c} value={c}>{c}</option>
+              ))}
             </select>
           </div>
 

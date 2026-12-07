@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogProduct } from '@/lib/fallback-data';
 import { SHOP_PRODUCT_MEDIA, proxiedImage } from '@/lib/shop-media';
+import { KENYA_47_COUNTIES } from '@/lib/kenya-counties';
 import SafeMediaImage from '@/components/SafeMediaImage';
 import {
   ShoppingCart,
@@ -402,7 +403,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                     <p className="font-bold">Order Placed: {orderConfirmation.orderNumber}</p>
                     <p className="mt-1 text-xs text-kisahomi-muted">
                       {orderConfirmation.mpesaMessage ||
-                        'Your order is now live in the KISAHOMI fulfilment dashboard.'}
+                        `Thank you! Your order ${orderConfirmation.orderNumber} has been received by our KISAHOMI fulfilment team. We will send your payment and delivery confirmation shortly.`}
                     </p>
                   </div>
                 </div>
@@ -517,11 +518,9 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                         }
                         className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
                       >
-                        <option value="Nairobi">Nairobi</option>
-                        <option value="Siaya">Siaya</option>
-                        <option value="Kisumu">Kisumu</option>
-                        <option value="Homa Bay">Homa Bay</option>
-                        <option value="Migori">Migori</option>
+                        {KENYA_47_COUNTIES.map((c) => (
+                          <option key={c} value={c}>{c}</option>
+                        ))}
                       </select>
                       <select
                         value={checkoutForm.payment_method}

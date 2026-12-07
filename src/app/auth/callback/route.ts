@@ -20,7 +20,6 @@ export async function GET(request: Request) {
 
   const user = data.user;
 
-  // Check if user is KISAHOMI staff
   const { data: profile } = await supabase
     .from('profiles')
     .select('app_role, must_change_password')
@@ -35,9 +34,19 @@ export async function GET(request: Request) {
     return NextResponse.redirect(`${origin}${next && next.startsWith('/ops') ? next : '/ops'}`);
   }
 
-  // Otherwise ensure a buyer customer_accounts row exists for Google Sign-In users
+  // Provision or sync buyer account preserving exact signup tier (consumer / retailer / wholesaler)
   if (isAdminSupabaseConfigured()) {
     const admin = createAdminClient();
+    const meta = (user.user_metadata || {}) as Record<string, string | undefined>;
+    const rawTier = meta.buyer_tier;
+    const validTier: 'consumer' | 'retailer' | 'wholesaler' =
+      rawTier === 'retailer' || rawTier === 'wholesaler' ? rawTier : 'consumer';
+
+    const displayName =
+      meta.full_name || meta.name || user.email?.split('@')[0] || 'KISAHOMI Member';
+
+    const approvalStatus = meta.account_kind === 'outgrower' ? 'pending_review' : 'approved';
+
     const { data: existingCust } = await admin
       .from('customer_accounts')
       .select('id')
@@ -45,20 +54,15 @@ export async function GET(request: Request) {
       .maybeSingle();
 
     if (!existingCust) {
-      const displayName =
-        (user.user_metadata?.full_name as string) ||
-        (user.user_metadata?.name as string) ||
-        user.email?.split('@')[0] ||
-        'KISAHOMI Member';
-
       await admin.from('customer_accounts').insert({
         user_id: user.id,
-        tier: 'consumer',
+        tier: validTier,
+        business_name: meta.business_name || null,
         contact_name: displayName,
-        phone: (user.user_metadata?.phone as string) || 'Not set',
+        phone: meta.phone || 'Not set',
         email: user.email || null,
-        delivery_county: 'Nairobi',
-        approval_status: 'approved',
+        delivery_county: meta.delivery_county || 'Nairobi',
+        approval_status: approvalStatus,
       });
     }
   }
