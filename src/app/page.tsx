@@ -88,17 +88,26 @@ export default function HomePage() {
 
       {/* Core Pillars */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-            What We Do
-          </p>
-          <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
-            Regenerative Value Chains from Soil to Shelf
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
-            Every harvest, seedling, and soil amendment in the KISAHOMI network is backed by
-            transparent agronomy, verified soil health testing, and fair community partnerships.
-          </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+              What We Do
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+              Regenerative Value Chains from Soil to Shelf
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
+              Every harvest, seedling, and soil amendment in the KISAHOMI network is backed by
+              transparent agronomy, verified soil health testing, and fair community partnerships.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
+            <img
+              src="/sections/soil-to-shelf.webp"
+              alt="Regenerative Value Chains from Soil to Shelf across Western Kenya"
+              className="aspect-video w-full object-contain"
+            />
+          </div>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">

@@ -140,12 +140,27 @@ export default async function AcademyPage() {
 
       {/* Open-Access Resource Library */}
       <section className="mt-14">
-        <h2 className="font-serif text-3xl font-bold text-kisahomi-forest">
-          Open-Access Field Manuals, Research &amp; Videos
-        </h2>
-        <p className="mt-2 text-sm text-kisahomi-muted">
-          Verified free resources for farmers, extension officers, students, and researchers.
-        </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+              Free Knowledge Hub
+            </p>
+            <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+              Open-Access Field Manuals, Research &amp; Videos
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">
+              Verified free manuals, peer-reviewed soil studies, and syntropic training videos for
+              farmers, extension officers, students, and researchers across East Africa.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
+            <img
+              src="/sections/academy-library.webp"
+              alt="Farmers and students studying open-access field manuals and agricultural training videos"
+              className="aspect-video w-full object-contain"
+            />
+          </div>
+        </div>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {resources.map((res) => {

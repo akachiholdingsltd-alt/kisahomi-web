@@ -116,18 +116,27 @@ export default function ServicesPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Field &amp; Advisory Services
-        </p>
-        <h1 className="mt-2 font-serif text-4xl font-bold text-kisahomi-forest">
-          Regenerative Agronomy, Surveying &amp; School Farming
-        </h1>
-        <p className="mt-3 text-base text-kisahomi-muted">
-          Whether you are establishing a quarter-acre botanical block, transitioning to syntropic
-          agroforestry, or launching Buzzing Safari at a school, our production and analytics teams
-          work alongside you from soil test to harvest.
-        </p>
+      <div className="grid items-center gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+            Field &amp; Advisory Services
+          </p>
+          <h1 className="mt-2 font-serif text-4xl font-bold text-kisahomi-forest">
+            Regenerative Agronomy, Surveying &amp; School Farming
+          </h1>
+          <p className="mt-3 text-base text-kisahomi-muted">
+            Whether you are establishing a quarter-acre botanical block, transitioning to syntropic
+            agroforestry, or launching Buzzing Safari at a school, our production and analytics teams
+            work alongside you from soil test to harvest.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
+          <img
+            src="/sections/field-advisory.webp"
+            alt="KISAHOMI agronomists conducting soil testing and farm advisory in Western Kenya"
+            className="aspect-video w-full object-contain"
+          />
+        </div>
       </div>
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
