@@ -3,7 +3,7 @@ import { FALLBACK_PRODUCTS, type CatalogProduct } from '@/lib/fallback-data';
 import ShopClient from '@/components/ShopClient';
 
 export const metadata = {
-  title: 'Shop — KISAHOMI Farm Inputs, Seedlings & Aggregated Produce',
+  title: 'CHIRO Marketplace — Powered by KISAHOMI',
   description:
     'Order organic fertilizers, foliar sprays, biopesticides, seedlings, hibiscus, moringa, flours, honey, and indigenous vegetables with Consumer, Retailer, and Wholesaler pricing.',
 };

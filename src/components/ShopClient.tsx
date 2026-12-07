@@ -164,29 +164,53 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-            KISAHOMI Storefront
-          </p>
-          <h1 className="mt-2 font-serif text-4xl font-bold text-kisahomi-forest">
-            Aggregated Produce, Organic Inputs &amp; Seedlings
-          </h1>
-          <p className="mt-2 text-sm text-kisahomi-muted">
-            Switch buyer tier below to preview Consumer, Retailer (10+ units), or Wholesaler
-            (50+ units) pricing.
-          </p>
-        </div>
+      {/* CHIRO — Powered by KISAHOMI Virtual Marketplace Banner */}
+      <section className="relative overflow-hidden rounded-3xl border border-kisahomi-forest/20 bg-kisahomi-forest text-kisahomi-cream shadow-xl">
+        <img
+          src="/home/chiro-store.webp"
+          alt="CHIRO — Virtual Agricultural Produce Marketplace Powered by KISAHOMI"
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+        />
+        <div className="relative z-10 grid items-center gap-6 bg-gradient-to-r from-kisahomi-forest/95 via-kisahomi-forest/80 to-kisahomi-forest/45 p-6 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-kisahomi-gold/40 bg-white/95 px-3.5 py-1.5 shadow-sm">
+              <img
+                src="/brand/kisahomi-logo.webp"
+                alt="KISAHOMI"
+                className="h-7 w-7 object-contain"
+              />
+              <span className="text-[11px] font-extrabold uppercase tracking-widest text-kisahomi-forest">
+                Powered by KISAHOMI
+              </span>
+            </div>
+            <h1 className="mt-4 font-serif text-5xl font-bold tracking-wider text-kisahomi-gold sm:text-6xl">
+              CHIRO
+            </h1>
+            <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-kisahomi-cream/85">
+              Virtual Agricultural Marketplace &bull; Direct from Living Soils
+            </p>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-kisahomi-cream/90">
+              Shop aggregated organic botanicals, artisanal flours, raw wildflower honey, fresh
+              indigenous greens, vermicompost inputs, and certified seedlings—with Consumer,
+              Retailer (10+), and Wholesaler (50+) pricing.
+            </p>
+          </div>
 
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="kisahomi-btn-primary self-start lg:self-auto"
-        >
-          <ShoppingCart className="h-4 w-4" />
-          Cart ({cart.reduce((s, l) => s + l.qty, 0)}) &bull; KES {cartSubtotal.toLocaleString()}
-        </button>
-      </div>
+          <div className="flex flex-col items-start gap-3 lg:col-span-4 lg:items-end">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex items-center gap-2 rounded-2xl bg-kisahomi-gold px-6 py-3.5 text-sm font-extrabold text-kisahomi-ink shadow-lg transition hover:bg-[#d8aa3e]"
+            >
+              <ShoppingCart className="h-4 w-4" />
+              Cart ({cart.reduce((s, l) => s + l.qty, 0)}) &bull; KES {cartSubtotal.toLocaleString()}
+            </button>
+            <span className="text-xs text-kisahomi-cream/80">
+              Delivering across all 47 Counties of Kenya
+            </span>
+          </div>
+        </div>
+      </section>
 
       {/* Tier Switcher + Filters */}
       <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">

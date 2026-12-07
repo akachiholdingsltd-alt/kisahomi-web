@@ -3,8 +3,6 @@ import {
   Sprout,
   ShieldCheck,
   ShoppingBag,
-  BookOpen,
-  Compass,
   ArrowRight,
   Leaf,
   MapPin,
@@ -35,7 +33,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-kisahomi-gold px-6 py-3 text-sm font-bold text-kisahomi-ink transition hover:bg-[#d8aa3e]"
               >
                 <ShoppingBag className="h-4 w-4" />
-                Explore the Shop
+                Enter CHIRO Marketplace
               </Link>
               <Link
                 href="/services"
@@ -110,57 +108,134 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <Link href="/shop" className="kisahomi-card group p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-kisahomi-forest/10 text-kisahomi-forest">
-              <ShoppingBag className="h-5 w-5" />
+        {/* Visual 4-Pillar Navigation Cards */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {/* Card 1: CHIRO Virtual Agricultural Store */}
+          <Link href="/shop" className="kisahomi-card group flex flex-col overflow-hidden">
+            <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
+              <img
+                src="/home/chiro-store.webp"
+                alt="CHIRO — Virtual Agricultural Produce Store Powered by KISAHOMI"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest/90 via-kisahomi-forest/20 to-transparent" />
+              <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 shadow-md">
+                <img
+                  src="/brand/kisahomi-logo.webp"
+                  alt="KISAHOMI"
+                  className="h-6 w-6 object-contain"
+                />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                  Powered by KISAHOMI
+                </span>
+              </div>
+              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
+                <span className="inline-block rounded-md bg-kisahomi-gold px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-kisahomi-ink">
+                  Virtual Marketplace
+                </span>
+                <h3 className="mt-1.5 font-serif text-2xl font-bold tracking-wide">
+                  CHIRO Store
+                </h3>
+              </div>
             </div>
-            <h3 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-              Dual Storefront
-            </h3>
-            <p className="mt-2 text-sm text-kisahomi-muted">
-              Shop organic fertilizers, foliar sprays, biopesticides, and certified seedlings
-              alongside aggregated botanicals, flours, honey, and indigenous vegetables.
-            </p>
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <p className="text-sm leading-relaxed text-kisahomi-muted">
+                Step into <strong>CHIRO</strong> (Luo for Marketplace) — shop organic fertilizers,
+                foliar sprays, biopesticides, and certified seedlings alongside aggregated
+                hibiscus, moringa, artisanal flours, raw honey, and indigenous vegetables.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                Enter CHIRO Marketplace <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
 
-          <Link href="/services" className="kisahomi-card group p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-kisahomi-leaf/15 text-kisahomi-leaf">
-              <Compass className="h-5 w-5" />
+          {/* Card 2: Agronomy & Farm Design */}
+          <Link href="/services" className="kisahomi-card group flex flex-col overflow-hidden">
+            <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
+              <img
+                src="/home/agronomy-design.webp"
+                alt="Agronomy and Syntropic Farm Design in Western Kenya"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest/85 via-kisahomi-forest/15 to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
+                <span className="inline-block rounded-md bg-kisahomi-leaf px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                  Field &amp; Advisory
+                </span>
+                <h3 className="mt-1.5 font-serif text-2xl font-bold">
+                  Agronomy &amp; Farm Design
+                </h3>
+              </div>
             </div>
-            <h3 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-              Agronomy &amp; Farm Design
-            </h3>
-            <p className="mt-2 text-sm text-kisahomi-muted">
-              Soil testing, surveying, permaculture &amp; syntropic farm design, mechanised land
-              preparation, circular apiary systems, and full farm management.
-            </p>
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <p className="text-sm leading-relaxed text-kisahomi-muted">
+                Soil testing, GPS surveying, permaculture &amp; syntropic farm design, mechanised
+                land preparation, circular apiary systems, and full farm management across Kenya.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                Explore Agronomy Services <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
 
-          <Link href="/trace/KSH-2026-HIB-001" className="kisahomi-card group p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-kisahomi-gold/20 text-kisahomi-forest">
-              <ShieldCheck className="h-5 w-5" />
+          {/* Card 3: Scan-to-Soil Traceability */}
+          <Link
+            href="/trace/KSH-2026-HIB-001"
+            className="kisahomi-card group flex flex-col overflow-hidden"
+          >
+            <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
+              <img
+                src="/home/scan-to-soil.webp"
+                alt="Scan-to-Soil QR Traceability Passport on Siaya County Hibiscus"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest/85 via-kisahomi-forest/15 to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
+                <span className="inline-block rounded-md bg-kisahomi-gold px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-kisahomi-ink">
+                  Verified Provenance
+                </span>
+                <h3 className="mt-1.5 font-serif text-2xl font-bold">
+                  Scan-to-Soil Traceability
+                </h3>
+              </div>
             </div>
-            <h3 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-              Scan-to-Soil Traceability
-            </h3>
-            <p className="mt-2 text-sm text-kisahomi-muted">
-              Inspect verified soil pH, NPK, organic matter, leaf Brix nutrient density, and
-              county origin on every traced KISAHOMI batch.
-            </p>
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <p className="text-sm leading-relaxed text-kisahomi-muted">
+                Inspect verified soil pH, NPK, organic matter, leaf Brix nutrient density, and
+                four-county origin on every traced KISAHOMI harvest batch.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                Inspect Live Soil Passport <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
 
-          <Link href="/academy" className="kisahomi-card group p-6">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-kisahomi-lake/15 text-kisahomi-lake">
-              <BookOpen className="h-5 w-5" />
+          {/* Card 4: KISAHOMI Academy */}
+          <Link href="/academy" className="kisahomi-card group flex flex-col overflow-hidden">
+            <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
+              <img
+                src="/home/kisahomi-academy.webp"
+                alt="KISAHOMI Academy Open-Access Agroecology & Biodiversity Atlas"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest/85 via-kisahomi-forest/15 to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
+                <span className="inline-block rounded-md bg-kisahomi-lake px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
+                  Open-Access Learning
+                </span>
+                <h3 className="mt-1.5 font-serif text-2xl font-bold">KISAHOMI Academy</h3>
+              </div>
             </div>
-            <h3 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-              KISAHOMI Academy
-            </h3>
-            <p className="mt-2 text-sm text-kisahomi-muted">
-              Open-access books, research papers, syntropic videos, the Buzzing Safari school
-              farming program, and the Luoland Heritage Codex.
-            </p>
+            <div className="flex flex-1 flex-col justify-between p-6">
+              <p className="text-sm leading-relaxed text-kisahomi-muted">
+                Open-access agroforestry books, soil science papers, syntropic videos, the Buzzing
+                Safari school farming program, and the realistic 3D/2D Nyanza Biodiversity Atlas.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                Visit KISAHOMI Academy <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
           </Link>
         </div>
       </section>
@@ -199,29 +274,43 @@ export default function HomePage() {
             <div className="mt-5 space-y-4">
               <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
                 <div>
-                  <p className="font-semibold text-kisahomi-forest">KISAHOMI Farm Sites (Akachi Block)</p>
-                  <p className="text-xs text-kisahomi-muted">WPF, Orango&apos;s, Nyar-Kisii &amp; Yala Township Primary</p>
+                  <p className="font-semibold text-kisahomi-forest">
+                    KISAHOMI Farm Sites (Akachi Block)
+                  </p>
+                  <p className="text-xs text-kisahomi-muted">
+                    WPF, Orango&apos;s, Nyar-Kisii &amp; Yala Township Primary
+                  </p>
                 </div>
                 <span className="font-serif text-lg font-bold text-kisahomi-forest">0.875 ac</span>
               </div>
               <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
                 <div>
                   <p className="font-semibold text-kisahomi-forest">Outgrower Partner Farms</p>
-                  <p className="text-xs text-kisahomi-muted">Echo-Fruits &amp; Regina&apos;s (Bondo), Dorcas &amp; Dorothy (Uriri)</p>
+                  <p className="text-xs text-kisahomi-muted">
+                    Echo-Fruits &amp; Regina&apos;s (Bondo), Dorcas &amp; Dorothy (Uriri)
+                  </p>
                 </div>
                 <span className="font-serif text-lg font-bold text-kisahomi-forest">6.100 ac</span>
               </div>
               <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
                 <div>
-                  <p className="font-semibold text-kisahomi-leaf">Total Active Cultivated Acreage</p>
-                  <p className="text-xs text-kisahomi-muted">Tracked across Siaya &amp; Migori (Kisumu &amp; Homa Bay expanding)</p>
+                  <p className="font-semibold text-kisahomi-leaf">
+                    Total Active Cultivated Acreage
+                  </p>
+                  <p className="text-xs text-kisahomi-muted">
+                    Tracked across Siaya &amp; Migori (Kisumu &amp; Homa Bay expanding)
+                  </p>
                 </div>
                 <span className="font-serif text-xl font-bold text-kisahomi-leaf">6.975 ac</span>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-kisahomi-sand/70 px-4 py-3">
                 <div>
-                  <p className="text-sm font-semibold text-kisahomi-forest">KISAHOMI HQ (Ogero, Gem)</p>
-                  <p className="text-xs text-kisahomi-muted">Processing, Demonstration &amp; Training Site (Not counted in cultivated totals)</p>
+                  <p className="text-sm font-semibold text-kisahomi-forest">
+                    KISAHOMI HQ (Ogero, Gem)
+                  </p>
+                  <p className="text-xs text-kisahomi-muted">
+                    Processing, Demonstration &amp; Training Site (Not counted in cultivated totals)
+                  </p>
                 </div>
                 <span className="text-sm font-bold text-kisahomi-muted">30.0 ac</span>
               </div>
