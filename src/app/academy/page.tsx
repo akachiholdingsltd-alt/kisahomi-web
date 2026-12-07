@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { ACADEMY_MEDIA, proxiedImage } from '@/lib/shop-media';
+import SafeMediaImage from '@/components/SafeMediaImage';
 import { createServerSupabaseClient, isServerSupabaseConfigured } from '@/lib/supabase/server';
 import { FALLBACK_ACADEMY_RESOURCES, type AcademyResource } from '@/lib/fallback-data';
 import { BookOpen, FileText, PlayCircle, ExternalLink, School, Compass, Globe } from 'lucide-react';
@@ -171,32 +173,44 @@ export default async function AcademyPage() {
                 ? FileText
                 : BookOpen;
 
+            const media = ACADEMY_MEDIA[res.slug];
             return (
               <a
                 key={res.slug}
                 href={res.external_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="kisahomi-card group flex flex-col justify-between p-6"
+                className="kisahomi-card group flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-[11px] font-semibold capitalize text-kisahomi-forest">
+                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden bg-[#f9f6ef] p-2.5">
+                    <SafeMediaImage
+                      src={media ? proxiedImage(media.url) : '/sections/academy-library.webp'}
+                      alt={res.title}
+                      className="max-h-full max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-kisahomi-forest shadow-sm">
                       <Icon className="h-3.5 w-3.5" />
                       {res.resource_type.replace('_', ' ')}
                     </span>
-                    <span className="text-[11px] font-medium text-kisahomi-muted">{res.topic}</span>
                   </div>
-                  <h3 className="mt-3 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-                    {res.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-semibold text-kisahomi-leaf">{res.author_org}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{res.summary}</p>
+                  <div className="p-5 pb-2">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-kisahomi-muted">
+                      {res.topic}
+                    </span>
+                    <h3 className="mt-1 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                      {res.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-kisahomi-leaf">{res.author_org}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{res.summary}</p>
+                  </div>
                 </div>
 
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-                  Open Resource <ExternalLink className="h-3.5 w-3.5" />
-                </span>
+                <div className="px-5 pb-5 pt-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
+                    Open Resource <ExternalLink className="h-3.5 w-3.5" />
+                  </span>
+                </div>
               </a>
             );
           })}

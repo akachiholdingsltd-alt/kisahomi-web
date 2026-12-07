@@ -1,76 +1,153 @@
-export interface ProductMedia {
+export interface MediaAsset {
   url: string;
   credit: string;
 }
 
+export type ProductMedia = MediaAsset;
+
 export function proxiedImage(url?: string | null): string {
   if (!url) return '/brand/kisahomi-logo.webp';
+  if (url.startsWith('/')) return url;
   return `/api/v1/media/proxy?url=${encodeURIComponent(url)}`;
 }
 
-export const SHOP_PRODUCT_MEDIA: Record<string, ProductMedia> = {
-  'KSH-PRD-HIB-500': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Hibiscus_tea.jpg/500px-Hibiscus_tea.jpg',
-    credit: 'Wikimedia Commons (Hibiscus sabdariffa)',
+export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
+  "KSH-PRD-HIB-500": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hibiscus_sabdariffa_dried.jpg/960px-Hibiscus_sabdariffa_dried.jpg",
+    "credit": "Wikimedia Commons (Hibiscus sabdariffa dried.jpg)"
   },
-  'KSH-PRD-MOR-500': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Moringa_leaves_powder.jpg/500px-Moringa_leaves_powder.jpg',
-    credit: 'Wikimedia Commons (Moringa Leaf Powder)',
+  "KSH-PRD-MOR-500": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Moringa_leaves_powder.jpg/960px-Moringa_leaves_powder.jpg",
+    "credit": "Wikimedia Commons (Moringa leaves powder.jpg)"
   },
-  'KSH-PRD-LEM-250': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2892_rbgs11jan.jpg/500px-Gardenology.org-IMG_2892_rbgs11jan.jpg',
-    credit: 'Wikimedia Commons (Cymbopogon citratus)',
+  "KSH-PRD-LEM-250": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lemongrass_ginger_tea.jpg/960px-Lemongrass_ginger_tea.jpg",
+    "credit": "Wikimedia Commons (Lemongrass ginger tea.jpg)"
   },
-  'KSH-PRD-FLR-BAN': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%E0%B4%B5%E0%B4%BE%E0%B4%B4%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%B2.jpg/500px-%E0%B4%B5%E0%B4%BE%E0%B4%B4%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%B2.jpg',
-    credit: 'Wikimedia Commons (Green Banana)',
+  "KSH-PRD-FLR-BAN": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Green_Bananas_on_the_move.jpg/960px-Green_Bananas_on_the_move.jpg",
+    "credit": "Wikimedia Commons (Green Bananas on the move.jpg)"
   },
-  'KSH-PRD-FLR-CAS': {
-    url: 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Manihot_esculenta_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-090.jpg',
-    credit: 'Wikimedia Commons (Manihot esculenta)',
+  "KSH-PRD-FLR-CAS": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Cassava_flour_-_making_dough_in_mortar.jpg",
+    "credit": "Wikimedia Commons (Cassava flour - making dough in mortar.jpg)"
   },
-  'KSH-PRD-FLR-SWP': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ipomoea_batatas_006.JPG/500px-Ipomoea_batatas_006.JPG',
-    credit: 'Wikimedia Commons (Ipomoea batatas)',
+  "KSH-PRD-FLR-SWP": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Ipomoea_batatas_-_Tubers.jpg/960px-Ipomoea_batatas_-_Tubers.jpg",
+    "credit": "Wikimedia Commons (Ipomoea batatas - Tubers.jpg)"
   },
-  'KSH-PRD-HON-500': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Runny_hunny.jpg/500px-Runny_hunny.jpg',
-    credit: 'Wikimedia Commons (Raw Wildflower Honey)',
+  "KSH-PRD-HON-500": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Three_French_monofloral_honey_jars.jpg/960px-Three_French_monofloral_honey_jars.jpg",
+    "credit": "Wikimedia Commons (Three French monofloral honey jars.jpg)"
   },
-  'KSH-PRD-IVG-BNDL': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cleome_gynandra_Blanco1.233-cropped.jpg/500px-Cleome_gynandra_Blanco1.233-cropped.jpg',
-    credit: 'Wikimedia Commons (Cleome gynandra / Akeyo)',
+  "KSH-PRD-IVG-BNDL": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Proud_beneficiary_showing_us_his_leafy_green_vegetables_%287608725064%29.jpg/960px-Proud_beneficiary_showing_us_his_leafy_green_vegetables_%287608725064%29.jpg",
+    "credit": "Wikimedia Commons (Proud beneficiary showing us his leafy green veg)"
   },
-  'KSH-INP-FERT-25': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Lombri-compostage.JPG/500px-Lombri-compostage.JPG',
-    credit: 'Wikimedia Commons (Vermicompost)',
+  "KSH-INP-FERT-25": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sifted_vermicompost_vermicast.png/960px-Sifted_vermicompost_vermicast.png",
+    "credit": "Wikimedia Commons (Sifted vermicompost vermicast.png)"
   },
-  'KSH-INP-FOL-1L': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Manure_spreading_Hlokozi_2007_11_29.jpg/500px-Manure_spreading_Hlokozi_2007_11_29.jpg',
-    credit: 'Wikimedia Commons (Organic Field Application)',
+  "KSH-INP-FOL-1L": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Farm_and_garden_supplies_%2816374220928%29.jpg/960px-Farm_and_garden_supplies_%2816374220928%29.jpg",
+    "credit": "Wikimedia Commons (Farm and garden supplies (16374220928).jpg)"
   },
-  'KSH-INP-BIO-1L': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Neem_Tree_in_Rajasthan%2C_India.jpg/500px-Neem_Tree_in_Rajasthan%2C_India.jpg',
-    credit: 'Wikimedia Commons (Azadirachta indica)',
+  "KSH-INP-BIO-1L": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg/960px-Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg",
+    "credit": "Wikimedia Commons (Leaves Azadirachta indica Heritage tree Philippi)"
   },
-  'KSH-SDL-HIB': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Roselle%2C_Hibiscus_sabdariffa%2C_2014_01.JPG/500px-Roselle%2C_Hibiscus_sabdariffa%2C_2014_01.JPG',
-    credit: 'Wikimedia Commons (Roselle Plant)',
+  "KSH-SDL-HIB": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Roselle_%28Hibiscus_sabdariffa%29_2.jpg/960px-Roselle_%28Hibiscus_sabdariffa%29_2.jpg",
+    "credit": "Wikimedia Commons (Roselle (Hibiscus sabdariffa) 2.jpg)"
   },
-  'KSH-SDL-MOR': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tom_Mboya_proudly_displays_seedlings_of_Moringa_oleifera_at_a_nursery_near_Shirati_Tanzania.jpg/500px-Tom_Mboya_proudly_displays_seedlings_of_Moringa_oleifera_at_a_nursery_near_Shirati_Tanzania.jpg',
-    credit: 'Wikimedia Commons (Moringa Nursery Seedlings)',
+  "KSH-SDL-MOR": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Moringa_seedlings_in_a_nursery_in_Village.jpg/960px-Moringa_seedlings_in_a_nursery_in_Village.jpg",
+    "credit": "Wikimedia Commons (Moringa seedlings in a nursery in Village.jpg)"
   },
-  'KSH-SDL-COC': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Matadecacao.jpg/500px-Matadecacao.jpg',
-    credit: 'Wikimedia Commons (Theobroma cacao)',
+  "KSH-SDL-COC": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fotg_cocoa_d059_baskets_of_cacao_seedling_nursery_in_ceylon.png/960px-Fotg_cocoa_d059_baskets_of_cacao_seedling_nursery_in_ceylon.png",
+    "credit": "Wikimedia Commons (Fotg cocoa d059 baskets of cacao seedling nurser)"
   },
-  'KSH-SDL-VAN': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Vanilla_planifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-278.jpg/500px-Vanilla_planifolia_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-278.jpg',
-    credit: 'Wikimedia Commons (Vanilla planifolia)',
+  "KSH-SDL-VAN": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Starr-190807-6788-Vanilla_planifolia-vine_and_growing_tip-Hawea_Pl_Olinda-Maui_%2849254133228%29.jpg/960px-Starr-190807-6788-Vanilla_planifolia-vine_and_growing_tip-Hawea_Pl_Olinda-Maui_%2849254133228%29.jpg",
+    "credit": "Wikimedia Commons (Starr-190807-6788-Vanilla planifolia-vine and gr)"
   },
-  'KSH-SDL-PAW': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg/500px-Carica_papaya_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-029.jpg',
-    credit: 'Wikimedia Commons (Carica papaya)',
+  "KSH-SDL-PAW": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Red_papaya_seedlings%2C_Australia.jpg/960px-Red_papaya_seedlings%2C_Australia.jpg",
+    "credit": "Wikimedia Commons (Red papaya seedlings, Australia.jpg)"
+  }
+};
+
+export const SERVICE_MEDIA: Record<string, MediaAsset> = {
+  "soil_test": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Titration_soil_analysis.jpg/960px-Titration_soil_analysis.jpg",
+    "credit": "Wikimedia Commons (Titration soil analysis.jpg)"
   },
+  "surveying": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Us_land_survey_officer.jpg",
+    "credit": "Wikimedia Commons (Us land survey officer.jpg)"
+  },
+  "farm_design": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Pines_Garden%2C_St_Margaret%27s_at_Cliffe_-_geograph.org.uk_-_1520841.jpg",
+    "credit": "Wikimedia Commons (The Pines Garden, St Margaret's at Cliffe - geog)"
+  },
+  "training_permaculture": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Training_women_farmers_on_climate_smart_innovations_in_Nyando%2C_Kenya_%289417196732%29.jpg/960px-Training_women_farmers_on_climate_smart_innovations_in_Nyando%2C_Kenya_%289417196732%29.jpg",
+    "credit": "Wikimedia Commons (Training women farmers on climate smart innovati)"
+  },
+  "training_syntropic_regenerative": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg/960px-Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg",
+    "credit": "Wikimedia Commons (Agroforesterie (ma\u00efs et ch\u00e2taigner)(2).jpg)"
+  },
+  "crop_advisory": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Planting_guide_%2816375209545%29.jpg/960px-Planting_guide_%2816375209545%29.jpg",
+    "credit": "Wikimedia Commons (Planting guide (16375209545).jpg)"
+  },
+  "mechanised_land_prep": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg/960px-Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg",
+    "credit": "Wikimedia Commons (Tractor New Holland T6.165 plowing (Zadobrova, L)"
+  },
+  "circular_apiary": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Beekeeping_hive_tool.jpg/960px-Beekeeping_hive_tool.jpg",
+    "credit": "Wikimedia Commons (Beekeeping hive tool.jpg)"
+  },
+  "farm_management": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Organic_Tomato_Farm.jpg/960px-Organic_Tomato_Farm.jpg",
+    "credit": "Wikimedia Commons (Organic Tomato Farm.jpg)"
+  },
+  "buzzing_safari_school": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/DeWitt_Clinton_Park_School_Garden.jpg/960px-DeWitt_Clinton_Park_School_Garden.jpg",
+    "credit": "Wikimedia Commons (DeWitt Clinton Park School Garden.jpg)"
+  }
+};
+
+export const ACADEMY_MEDIA: Record<string, MediaAsset> = {
+  "icraf-kenya-agroforestry-manual": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Rachel_the_tireless_tree_planter%2C_Kenya_photo_2.jpg/960px-Rachel_the_tireless_tree_planter%2C_Kenya_photo_2.jpg",
+    "credit": "Wikimedia Commons (Rachel the tireless tree planter, Kenya photo 2.)"
+  },
+  "icraf-kenya-local-names": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg/960px-Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg",
+    "credit": "Wikimedia Commons (Acacia (Vachellia tortilis), parque nacional de )"
+  },
+  "syntropic-farming-guide-gotsch": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/KaffrineAgroforestry.jpg/960px-KaffrineAgroforestry.jpg",
+    "credit": "Wikimedia Commons (KaffrineAgroforestry.jpg)"
+  },
+  "fao-africa-agroecology-2024": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Women_smallholder_farmers_in_Kenya.jpg/960px-Women_smallholder_farmers_in_Kenya.jpg",
+    "credit": "Wikimedia Commons (Women smallholder farmers in Kenya.jpg)"
+  },
+  "fao-120-studies-soil-health": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Biochar_applied_to_crop_fields.png/960px-Biochar_applied_to_crop_fields.png",
+    "credit": "Wikimedia Commons (Biochar applied to crop fields.png)"
+  },
+  "life-in-syntropy-youtube": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Agroforestry_contour_planting.jpg/960px-Agroforestry_contour_planting.jpg",
+    "credit": "Wikimedia Commons (Agroforestry contour planting.jpg)"
+  },
+  "life-in-syntropy-film": {
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Reforestation_style.jpg",
+    "credit": "Wikimedia Commons (Reforestation style.jpg)"
+  }
 };

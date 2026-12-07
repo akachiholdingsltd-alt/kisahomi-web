@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import { SERVICE_MEDIA, proxiedImage } from '@/lib/shop-media';
+import SafeMediaImage from '@/components/SafeMediaImage';
 import { CheckCircle2, Compass, Sprout, FlaskConical, Tractor, School, Wrench } from 'lucide-react';
 
 const SERVICES = [
@@ -142,27 +144,39 @@ export default function ServicesPage() {
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((svc) => {
           const Icon = svc.icon;
+          const media = SERVICE_MEDIA[svc.code];
           return (
-            <div key={svc.code} className="kisahomi-card flex flex-col justify-between p-6">
+            <div key={svc.code} className="kisahomi-card flex flex-col justify-between overflow-hidden">
               <div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-kisahomi-forest/10 text-kisahomi-forest">
-                  <Icon className="h-5 w-5" />
+                <div className="relative flex h-48 w-full items-center justify-center overflow-hidden bg-[#f9f6ef] p-2.5">
+                  <SafeMediaImage
+                    src={media ? proxiedImage(media.url) : '/sections/field-advisory.webp'}
+                    alt={svc.title}
+                    className="max-h-full max-w-full rounded-xl object-contain"
+                  />
+                  <div className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-xl bg-white/95 text-kisahomi-forest shadow-sm">
+                    <Icon className="h-4 w-4" />
+                  </div>
                 </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest">
-                  {svc.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{svc.summary}</p>
+                <div className="p-5 pb-2">
+                  <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+                    {svc.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{svc.summary}</p>
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setForm((f) => ({ ...f, service_type: svc.code }));
-                  document.getElementById('book-service')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="mt-5 text-left text-xs font-bold uppercase tracking-wider text-kisahomi-leaf hover:text-kisahomi-forest"
-              >
-                Request this service &rarr;
-              </button>
+              <div className="px-5 pb-5 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setForm((f) => ({ ...f, service_type: svc.code }));
+                    document.getElementById('book-service')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="text-left text-xs font-bold uppercase tracking-wider text-kisahomi-leaf hover:text-kisahomi-forest"
+                >
+                  Request this service &rarr;
+                </button>
+              </div>
             </div>
           );
         })}
