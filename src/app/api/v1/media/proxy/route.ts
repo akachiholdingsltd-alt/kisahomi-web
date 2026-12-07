@@ -4,6 +4,8 @@ const ALLOWED_HOSTS = new Set([
   'upload.wikimedia.org',
   'thumb.wikimedia.org',
   'commons.wikimedia.org',
+  'inaturalist-open-data.s3.amazonaws.com',
+  'static.inaturalist.org',
   'images.unsplash.com',
 ]);
 

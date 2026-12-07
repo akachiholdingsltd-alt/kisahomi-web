@@ -14,8 +14,8 @@ export const SHOP_PRODUCT_MEDIA: Record<string, ProductMedia> = {
     credit: 'Wikimedia Commons (Hibiscus sabdariffa)',
   },
   'KSH-PRD-MOR-500': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/DrumstickFlower.jpg/500px-DrumstickFlower.jpg',
-    credit: 'Wikimedia Commons (Moringa oleifera)',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Moringa_leaves_powder.jpg/500px-Moringa_leaves_powder.jpg',
+    credit: 'Wikimedia Commons (Moringa Leaf Powder)',
   },
   'KSH-PRD-LEM-250': {
     url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2892_rbgs11jan.jpg/500px-Gardenology.org-IMG_2892_rbgs11jan.jpg',
@@ -58,8 +58,8 @@ export const SHOP_PRODUCT_MEDIA: Record<string, ProductMedia> = {
     credit: 'Wikimedia Commons (Roselle Plant)',
   },
   'KSH-SDL-MOR': {
-    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/DrumstickFlower.jpg/500px-DrumstickFlower.jpg',
-    credit: 'Wikimedia Commons (Moringa oleifera)',
+    url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Tom_Mboya_proudly_displays_seedlings_of_Moringa_oleifera_at_a_nursery_near_Shirati_Tanzania.jpg/500px-Tom_Mboya_proudly_displays_seedlings_of_Moringa_oleifera_at_a_nursery_near_Shirati_Tanzania.jpg',
+    credit: 'Wikimedia Commons (Moringa Nursery Seedlings)',
   },
   'KSH-SDL-COC': {
     url: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Matadecacao.jpg/500px-Matadecacao.jpg',

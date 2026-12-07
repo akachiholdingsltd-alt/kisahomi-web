@@ -25,6 +25,7 @@ interface CodexItem {
   i: number;
   c: string;
   l: string;
+  al?: string[];
   s: string;
   u: string;
   p: string;
@@ -215,6 +216,7 @@ export default function CodexAtlasClient() {
       if (q) {
         return (
           item.l.toLowerCase().includes(q) ||
+          (item.al || []).some((a) => a.toLowerCase().includes(q)) ||
           item.s.toLowerCase().includes(q) ||
           (item.u || '').toLowerCase().includes(q) ||
           (item.t || '').toLowerCase().includes(q) ||
@@ -456,7 +458,7 @@ export default function CodexAtlasClient() {
               <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(found.l)}" style="width:100%;height:122px;object-fit:cover;border-radius:8px;display:block;background:#efe7d6" />
               <div style="padding:7px 2px 2px">
                 <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#3b7241">${escapeHtml(found.c)} &bull; ${escapeHtml(found.p)}</div>
-                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}</div>
+                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}${found.al && found.al.length ? ` <span style="font-family:sans-serif;font-size:10px;font-weight:500;color:#4d6157">(${escapeHtml(found.al.slice(0,2).join(", "))})</span>` : ""}</div>
                 <div style="font-size:11px;font-style:italic;color:#4d6157">${escapeHtml(found.s)}</div>
                 <p style="font-size:11px;line-height:1.35;color:#17261f;margin:5px 0 0">${escapeHtml(snippet)}</p>
                 <div style="font-size:10px;font-weight:700;color:#2779a5;margin-top:5px">Click dot for full dossier &rarr;</div>
@@ -762,6 +764,11 @@ export default function CodexAtlasClient() {
                     </td>
                     <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">
                       {item.l}
+                      {item.al && item.al.length > 0 && (
+                        <span className="block text-[11px] font-normal text-kisahomi-leaf">
+                          Also: {item.al.join(", ")}
+                        </span>
+                      )}
                       <span className="block font-mono text-[10px] font-normal text-kisahomi-muted">
                         #{item.i}
                       </span>
@@ -873,6 +880,9 @@ export default function CodexAtlasClient() {
                 </span>
                 <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.l}</h2>
                 <p className="text-sm italic text-kisahomi-cream/90">{selected.s}</p>
+                {selected.al && selected.al.length > 0 && (
+                  <p className="mt-0.5 text-xs text-kisahomi-gold">Other Dholuo names: {selected.al.join(", ")}</p>
+                )}
               </div>
             </div>
 
