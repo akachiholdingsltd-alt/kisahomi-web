@@ -446,6 +446,7 @@ export default function CodexAtlasClient() {
 
       map.on('mouseleave', 'species-points', () => {
         map.getCanvas().style.cursor = '';
+        setHoveredSpecies(null);
       });
 
       map.on('mouseenter', 'kisahomi-sites-dot', (e) => {
@@ -463,6 +464,7 @@ export default function CodexAtlasClient() {
 
       map.on('mouseleave', 'kisahomi-sites-dot', () => {
         map.getCanvas().style.cursor = '';
+        setHoveredSite(null);
       });
 
       map.on('mouseenter', 'clusters', () => {
@@ -802,7 +804,7 @@ export default function CodexAtlasClient() {
 
             {/* Docked Species Hover Card */}
             {hoveredSpecies && (
-              <div className="absolute left-4 top-4 z-30 flex max-h-[560px] w-80 max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-2xl border border-kisahomi-forest/20 bg-white shadow-2xl backdrop-blur">
+              <div className="pointer-events-none absolute left-4 top-4 z-30 flex max-h-[560px] w-80 max-w-[calc(100%-2rem)] flex-col overflow-hidden rounded-2xl border border-kisahomi-forest/20 bg-white shadow-2xl">
                 <div className="relative flex h-44 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-2.5">
                   <SafeMediaImage
                     src={proxiedImage(hoveredSpecies.img)}
@@ -847,7 +849,7 @@ export default function CodexAtlasClient() {
 
             {/* Docked KISAHOMI Site Hover Card */}
             {hoveredSite && !hoveredSpecies && (
-              <div className="absolute left-4 top-4 z-30 w-72 rounded-2xl border border-kisahomi-gold/50 bg-white p-4 shadow-2xl backdrop-blur">
+              <div className="pointer-events-none absolute left-4 top-4 z-30 w-72 rounded-2xl border border-kisahomi-gold/50 bg-white p-4 shadow-2xl">
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-gold">
