@@ -67,17 +67,17 @@ export default function Footer() {
             <span className="text-xs font-semibold uppercase tracking-widest text-kisahomi-cream/70">
               Powered by
             </span>
-            <div className="flex items-center gap-3 rounded-xl bg-white px-3.5 py-2 shadow-sm">
+            <div className="flex items-center gap-5">
               <img
                 src="/brand/akachi-logo.webp"
                 alt="Akachi Produce & Supplies"
-                className="h-8 w-auto object-contain"
+                className="h-12 w-auto object-contain drop-shadow-sm"
               />
-              <span className="h-6 w-px bg-kisahomi-forest/15" aria-hidden="true" />
+              <span className="h-8 w-px bg-kisahomi-cream/25" aria-hidden="true" />
               <img
                 src="/brand/lacamo-logo.webp"
                 alt="Lacamo Organics"
-                className="h-9 w-auto rounded-full object-contain"
+                className="h-16 w-auto object-contain drop-shadow-sm"
               />
             </div>
           </div>
