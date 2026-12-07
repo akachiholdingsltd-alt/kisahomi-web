@@ -1,6 +1,6 @@
 {
   "name": "kisahomi-web",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -13,15 +13,18 @@
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.48.1",
     "lucide-react": "^0.469.0",
+    "maplibre-gl": "^4.7.1",
     "next": "15.1.9",
+    "qrcode": "^1.5.4",
     "react": "19.0.1",
     "react-dom": "19.0.1",
     "zod": "^3.24.1"
   },
   "devDependencies": {
     "@types/node": "^22.10.5",
-    "@types/react": "^19.0.0",
-    "@types/react-dom": "^19.0.0",
+    "@types/qrcode": "^1.5.5",
+    "@types/react": "19.0.0",
+    "@types/react-dom": "19.0.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

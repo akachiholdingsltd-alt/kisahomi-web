@@ -41,7 +41,10 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
-  const [orderConfirmation, setOrderConfirmation] = useState<string | null>(null);
+  const [orderConfirmation, setOrderConfirmation] = useState<{
+    orderNumber: string;
+    mpesaMessage?: string;
+  } | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   function getTierPrice(product: CatalogProduct, activeTier: BuyerTier): { price: number; moq: number } {
@@ -122,7 +125,27 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not place order.');
-      setOrderConfirmation(data.order_number || 'KSH-ORDER');
+
+      let mpesaMessage: string | undefined;
+      if (checkoutForm.payment_method === 'mpesa_stk') {
+        const stkRes = await fetch('/api/v1/payments/mpesa/stk', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_id: data.order_id,
+            order_number: data.order_number,
+            phone: checkoutForm.phone,
+            amount_kes: data.total_kes || cartSubtotal,
+          }),
+        });
+        const stkData = await stkRes.json();
+        mpesaMessage = stkData.message || stkData.error;
+      }
+
+      setOrderConfirmation({
+        orderNumber: data.order_number || 'KSH-ORDER',
+        mpesaMessage,
+      });
       setCart([]);
     } catch (err) {
       setCheckoutError(err instanceof Error ? err.message : 'Checkout error.');
@@ -356,10 +379,10 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                 <div className="mb-5 flex items-start gap-3 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-4 text-sm text-kisahomi-forest">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-kisahomi-leaf" />
                   <div>
-                    <p className="font-bold">Order Placed: {orderConfirmation}</p>
+                    <p className="font-bold">Order Placed: {orderConfirmation.orderNumber}</p>
                     <p className="mt-1 text-xs text-kisahomi-muted">
-                      Your order is now live in the KISAHOMI fulfilment dashboard. Our team will
-                      confirm M-Pesa payment and dispatch details.
+                      {orderConfirmation.mpesaMessage ||
+                        'Your order is now live in the KISAHOMI fulfilment dashboard.'}
                     </p>
                   </div>
                 </div>
@@ -487,7 +510,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                         }
                         className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
                       >
-                        <option value="mpesa_stk">M-Pesa STK</option>
+                        <option value="mpesa_stk">M-Pesa STK Push</option>
                         <option value="mpesa_paybill">M-Pesa Paybill</option>
                         <option value="bank_transfer">Bank Transfer</option>
                         <option value="credit_invoice">Trade Invoice</option>

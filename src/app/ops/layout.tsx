@@ -9,6 +9,8 @@ import {
   MapPin,
   Inbox,
   Scale,
+  FlaskConical,
+  QrCode,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -17,6 +19,8 @@ const OPS_NAV = [
   { href: '/ops', label: 'Overview', icon: LayoutDashboard },
   { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
   { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },
+  { href: '/ops/field', label: 'Field & Soil Lab', icon: FlaskConical },
+  { href: '/ops/traceability', label: 'QR Traceability', icon: QrCode },
   { href: '/ops/inquiries', label: 'Inquiries & Bookings', icon: Inbox },
   { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
 ];
@@ -36,8 +40,8 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-kisahomi-cream">
-      {/* Sidebar */}
-      <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex">
+      {/* Pinned Full-Height Sidebar (always visible without scrolling) */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex">
         <div>
           <Link href="/ops" className="flex items-center gap-3 pb-6">
             <img
@@ -61,7 +65,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
                   href={item.href}
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
                     active
-                      ? 'bg-kisahomi-gold text-kisahomi-ink font-semibold'
+                      ? 'bg-kisahomi-gold font-semibold text-kisahomi-ink'
                       : 'text-kisahomi-cream/85 hover:bg-white/10'
                   }`}
                 >
@@ -73,10 +77,10 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
           </nav>
         </div>
 
-        <div className="space-y-2 border-t border-white/15 pt-4">
+        <div className="space-y-1.5 border-t border-white/15 pt-4">
           <Link
             href="/"
-            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-kisahomi-cream/80 hover:bg-white/10"
+            className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-kisahomi-gold hover:bg-white/10"
           >
             <ExternalLink className="h-3.5 w-3.5" />
             View Public Site
@@ -112,6 +116,12 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
                 {item.label}
               </Link>
             ))}
+            <Link
+              href="/"
+              className="whitespace-nowrap rounded-lg border border-kisahomi-forest/20 px-2.5 py-1 text-xs font-semibold text-kisahomi-forest"
+            >
+              Public Site
+            </Link>
           </div>
         </header>
 
