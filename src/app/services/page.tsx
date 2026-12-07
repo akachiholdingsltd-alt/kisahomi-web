@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import HumanCheck, { type HumanCheckValue } from '@/components/HumanCheck';
 import { SERVICE_MEDIA, proxiedImage } from '@/lib/shop-media';
 import { KENYA_47_COUNTIES } from '@/lib/kenya-counties';
 import SafeMediaImage from '@/components/SafeMediaImage';
@@ -28,7 +29,7 @@ const SERVICES = [
   {
     code: 'training_permaculture',
     title: 'Permaculture & Regenerative Training',
-    summary: 'Practical workshops at KISAHOMI HQ (Ogero) or on-farm covering composting, vermiculture, biochar, and living soils.',
+    summary: 'Practical workshops at KISAHOMI HQ or on-farm covering composting, vermiculture, biochar, and living soils.',
     icon: Sprout,
   },
   {
@@ -81,8 +82,19 @@ export default function ServicesPage() {
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  const [humanCheck, setHumanCheck] = useState<HumanCheckValue>({ a: 4, b: 3, answer: '', honeypot: '', verified: false });
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isInternalMember, setIsInternalMember] = useState(false);
+
+  useEffect(() => {
+    fetch('/api/v1/auth/member-status')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.isInternalMember) setIsInternalMember(true);
+      })
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -95,6 +107,7 @@ export default function ServicesPage() {
         body: JSON.stringify({
           ...form,
           acreage: form.acreage ? Number(form.acreage) : undefined,
+        human_check: { a: humanCheck.a, b: humanCheck.b, answer: humanCheck.answer, honeypot: humanCheck.honeypot },
         }),
       });
       const data = await res.json();
@@ -141,6 +154,13 @@ export default function ServicesPage() {
           />
         </div>
       </div>
+
+      {isInternalMember && (
+        <div className="mt-6 rounded-2xl border border-kisahomi-gold/40 bg-kisahomi-forest px-5 py-3.5 text-sm text-kisahomi-cream">
+          <strong className="text-kisahomi-gold">Internal KISAHOMI Farmer Member Active:</strong>{' '}
+          You automatically receive <strong>15% OFF all KISAHOMI agronomy, surveying, design, and training services</strong>.
+        </div>
+      )}
 
       <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {SERVICES.map((svc) => {
@@ -314,7 +334,8 @@ export default function ServicesPage() {
           </div>
 
           <div className="sm:col-span-2">
-            <button type="submit" disabled={submitting} className="kisahomi-btn-primary">
+            <HumanCheck onChange={setHumanCheck} />
+            <button type="submit" disabled={submitting || !humanCheck.verified} className="kisahomi-btn-primary disabled:opacity-50">
               {submitting ? 'Submitting...' : 'Submit Service Request'}
             </button>
           </div>

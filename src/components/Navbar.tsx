@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: '/services', label: 'Services' },
   { href: '/shop', label: 'Shop' },
   { href: '/academy', label: 'Academy' },
+  { href: '/partners', label: 'Partners' },
   { href: '/contact', label: 'Contact' },
 ];
 

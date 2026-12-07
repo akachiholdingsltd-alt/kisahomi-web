@@ -1,8 +1,10 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { canAccessOpsRoute } from '@/lib/rbac';
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -17,6 +19,8 @@ import {
   Bug,
   Receipt,
   Shield,
+  Truck,
+  ShieldAlert,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -24,22 +28,40 @@ import {
 const OPS_NAV = [
   { href: '/ops', label: 'Overview', icon: LayoutDashboard },
   { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
+  { href: '/ops/inquiries', label: 'Ops Inbox & Routing', icon: Inbox },
+  { href: '/ops/aggregation', label: 'Aggregation Centres', icon: Truck },
   { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },
   { href: '/ops/field', label: 'Field & Soil Lab', icon: FlaskConical },
-  { href: '/ops/processing', label: 'Ogero Processing', icon: Factory },
+  { href: '/ops/processing', label: 'HQ Processing', icon: Factory },
   { href: '/ops/livestock', label: 'Livestock & Circular', icon: Bug },
   { href: '/ops/traceability', label: 'QR Traceability', icon: QrCode },
   { href: '/ops/inventory', label: 'Inventory Ledger', icon: Boxes },
   { href: '/ops/payouts', label: 'Farmer Payouts', icon: Wallet },
   { href: '/ops/finance', label: 'Finance & Periods', icon: Receipt },
-  { href: '/ops/inquiries', label: 'Inquiries & Bookings', icon: Inbox },
   { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
   { href: '/ops/team', label: 'Team & Roles', icon: Shield },
+  { href: '/ops/audit', label: 'Security & Audit', icon: ShieldAlert },
 ];
 
 export default function OpsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
+  const [appRole, setAppRole] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch('/api/v1/auth/member-status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.appRole) setAppRole(d.appRole);
+        if (d?.displayName) setDisplayName(d.displayName);
+      })
+      .catch(() => {});
+  }, []);
+
+  const visibleNav = appRole
+    ? OPS_NAV.filter((item) => canAccessOpsRoute(appRole, item.href))
+    : OPS_NAV;
 
   async function handleSignOut() {
     if (isSupabaseConfigured()) {
@@ -65,12 +87,14 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             </span>
             <div>
               <p className="font-serif text-base font-bold tracking-wide">KISAHOMI Ops</p>
-              <p className="text-[11px] text-kisahomi-gold">Full Internal ERP</p>
+              <p className="text-[11px] text-kisahomi-gold">
+                {appRole ? appRole.replaceAll('_', ' ') : 'Internal ERP'}
+              </p>
             </div>
           </Link>
 
           <nav className="space-y-0.5">
-            {OPS_NAV.map((item) => {
+            {visibleNav.map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
               return (
@@ -92,6 +116,14 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="mt-4 space-y-1 border-t border-white/15 pt-3">
+          {displayName && (
+            <div className="mb-2 rounded-xl bg-white/10 px-3 py-2">
+              <p className="truncate text-xs font-semibold text-white">{displayName}</p>
+              <p className="text-[10px] uppercase tracking-wider text-kisahomi-gold">
+                {appRole ? appRole.replaceAll('_', ' ') : 'Staff'}
+              </p>
+            </div>
+          )}
           <Link
             href="/"
             className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-xs font-semibold text-kisahomi-gold hover:bg-white/10"
@@ -117,7 +149,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             KISAHOMI Ops
           </Link>
           <div className="flex items-center gap-2 overflow-x-auto">
-            {OPS_NAV.map((item) => (
+            {visibleNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

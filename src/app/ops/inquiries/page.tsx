@@ -10,6 +10,7 @@ interface InquiryRow {
   subject: string;
   message: string;
   status: string;
+  routed_department?: string | null;
   created_at: string;
 }
 
@@ -22,7 +23,34 @@ interface BookingRow {
   acreage: number | null;
   preferred_date: string | null;
   status: string;
+  routed_department?: string | null;
   created_at: string;
+}
+
+function getDeptBadge(dept?: string | null, fallbackType?: string) {
+  const key = dept || (fallbackType === 'soil_test' ? 'soil_leaf_lab' : 'operations_sales');
+  if (key === 'soil_leaf_lab') {
+    return {
+      label: 'Soil & Leaf Lab (Ops / Production / Analytics)',
+      cls: 'bg-emerald-100 text-emerald-900',
+    };
+  }
+  if (key === 'production') {
+    return {
+      label: 'Production (Mr. Walgwe)',
+      cls: 'bg-lime-100 text-lime-900',
+    };
+  }
+  if (key === 'processing_analytics') {
+    return {
+      label: 'Processing & Analytics (Mr. Audi)',
+      cls: 'bg-sky-100 text-sky-900',
+    };
+  }
+  return {
+    label: 'Operations & Sales (Ms. Otieno)',
+    cls: 'bg-kisahomi-sand text-kisahomi-forest',
+  };
 }
 
 async function loadInbox() {
@@ -36,12 +64,12 @@ async function loadInbox() {
         .from('contact_inquiries')
         .select('*')
         .order('created_at', { ascending: false })
-        .limit(30),
+        .limit(40),
       supabase
         .from('service_bookings')
         .select('*')
         .order('created_at', { ascending: false })
-        .limit(30),
+        .limit(40),
     ]);
     return {
       inquiries: (inqRes.data as InquiryRow[]) || [],
@@ -58,18 +86,43 @@ export default async function OpsInquiriesPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-8">
       <div>
-        <h1 className="font-serif text-3xl font-bold text-kisahomi-forest">
-          Inquiries &amp; Agronomy Bookings
+        <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+          Operations Intake &amp; Department Triage
+        </p>
+        <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
+          Inquiries, Agronomy Bookings &amp; Routing
         </h1>
         <p className="mt-1 text-sm text-kisahomi-muted">
-          Unified inbox for Contact page messages and Service requests.
+          All incoming inquiries and service bookings land first in Operations (Ms. Otieno) and are
+          automatically tagged for the responsible department. Soil &amp; Leaf Test queries may be
+          addressed by Operations (Ms. Otieno), Production (Mr. Walgwe), or Data Analytics (Mr. Audi).
         </p>
+      </div>
+
+      {/* Routing Policy Strip */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-kisahomi-forest/15 bg-white p-3.5 text-xs">
+          <p className="font-bold text-kisahomi-forest">1. Operations Triage</p>
+          <p className="mt-0.5 text-kisahomi-muted">Ms. Otieno — All orders, wholesale &amp; general intake</p>
+        </div>
+        <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-xs">
+          <p className="font-bold text-emerald-900">2. Soil &amp; Leaf Lab Queries</p>
+          <p className="mt-0.5 text-emerald-800">Shared desk: Ops, Production, or Data Analytics</p>
+        </div>
+        <div className="rounded-xl border border-lime-200 bg-lime-50/70 p-3.5 text-xs">
+          <p className="font-bold text-lime-900">3. Production &amp; Farms</p>
+          <p className="mt-0.5 text-lime-800">Mr. Walgwe — Agronomy, land prep &amp; outgrowers</p>
+        </div>
+        <div className="rounded-xl border border-sky-200 bg-sky-50/70 p-3.5 text-xs">
+          <p className="font-bold text-sky-900">4. Processing &amp; Export</p>
+          <p className="mt-0.5 text-sky-800">Mr. Audi — EUDR traceability &amp; lab analytics</p>
+        </div>
       </div>
 
       {/* Service Bookings */}
       <section className="space-y-3">
         <h2 className="font-serif text-xl font-bold text-kisahomi-forest">
-          Agronomy &amp; School Farming Bookings ({bookings.length})
+          Agronomy, Soil Lab &amp; School Bookings ({bookings.length})
         </h2>
         <div className="overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white">
           <div className="overflow-x-auto">
@@ -78,8 +131,8 @@ export default async function OpsInquiriesPage() {
                 <tr>
                   <th className="px-4 py-3">Client / School</th>
                   <th className="px-4 py-3">Service</th>
+                  <th className="px-4 py-3">Routed Department</th>
                   <th className="px-4 py-3">County &amp; Acres</th>
-                  <th className="px-4 py-3">Preferred Date</th>
                   <th className="px-4 py-3">Status</th>
                 </tr>
               </thead>
@@ -91,24 +144,31 @@ export default async function OpsInquiriesPage() {
                     </td>
                   </tr>
                 ) : (
-                  bookings.map((b) => (
-                    <tr key={b.id}>
-                      <td className="px-4 py-3">
-                        <p className="font-semibold text-kisahomi-forest">{b.customer_name}</p>
-                        <p className="text-xs text-kisahomi-muted">{b.phone}</p>
-                      </td>
-                      <td className="px-4 py-3 capitalize">{b.service_type.replaceAll('_', ' ')}</td>
-                      <td className="px-4 py-3 text-xs text-kisahomi-muted">
-                        {b.county_name || '—'} &bull; {b.acreage ? `${b.acreage} ac` : '—'}
-                      </td>
-                      <td className="px-4 py-3 text-xs">{b.preferred_date || 'Flexible'}</td>
-                      <td className="px-4 py-3">
-                        <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
-                          {b.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))
+                  bookings.map((b) => {
+                    const dept = getDeptBadge(b.routed_department, b.service_type);
+                    return (
+                      <tr key={b.id}>
+                        <td className="px-4 py-3">
+                          <p className="font-semibold text-kisahomi-forest">{b.customer_name}</p>
+                          <p className="text-xs text-kisahomi-muted">{b.phone}</p>
+                        </td>
+                        <td className="px-4 py-3 capitalize">{b.service_type.replaceAll('_', ' ')}</td>
+                        <td className="px-4 py-3">
+                          <span className={`inline-block rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dept.cls}`}>
+                            {dept.label}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-xs text-kisahomi-muted">
+                          {b.county_name || '—'} &bull; {b.acreage ? `${b.acreage} ac` : '—'}
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
+                            {b.status}
+                          </span>
+                        </td>
+                      </tr>
+                    );
+                  })
                 )}
               </tbody>
             </table>
@@ -127,25 +187,33 @@ export default async function OpsInquiriesPage() {
               No contact inquiries yet.
             </div>
           ) : (
-            inquiries.map((inq) => (
-              <div key={inq.id} className="kisahomi-card p-5">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-serif text-base font-bold text-kisahomi-forest">
-                      {inq.subject}
-                    </h3>
-                    <p className="text-xs text-kisahomi-muted">
-                      {inq.full_name} {inq.organization ? `(${inq.organization})` : ''} &bull;{' '}
-                      {inq.email} {inq.phone ? `• ${inq.phone}` : ''}
-                    </p>
+            inquiries.map((inq) => {
+              const dept = getDeptBadge(inq.routed_department);
+              return (
+                <div key={inq.id} className="kisahomi-card p-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-serif text-base font-bold text-kisahomi-forest">
+                        {inq.subject}
+                      </h3>
+                      <p className="text-xs text-kisahomi-muted">
+                        {inq.full_name} {inq.organization ? `(${inq.organization})` : ''} &bull;{' '}
+                        {inq.email} {inq.phone ? `• ${inq.phone}` : ''}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${dept.cls}`}>
+                        {dept.label}
+                      </span>
+                      <span className="rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
+                        {inq.category.replaceAll('_', ' ')}
+                      </span>
+                    </div>
                   </div>
-                  <span className="rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
-                    {inq.category.replaceAll('_', ' ')}
-                  </span>
+                  <p className="mt-3 text-sm text-kisahomi-ink">{inq.message}</p>
                 </div>
-                <p className="mt-3 text-sm text-kisahomi-ink">{inq.message}</p>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       </section>

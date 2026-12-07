@@ -109,14 +109,13 @@ export default async function AcademyPage() {
               Buzzing Safari — Yala Township Primary Pilot &amp; Four-County Scale
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
-              Anchored on a 0.25-acre demonstration plot at Yala Township Primary School (Gem,
-              Siaya County) under Mr. Odinga, Buzzing Safari transforms school compounds into
+              Anchored on a 0.25-acre demonstration plot at our Siaya County partner primary school, Buzzing Safari transforms school compounds into
               living classrooms across three structured phases: Foundation &amp; Soil Setup,
               Pollinator &amp; Crop Integration, and Student-Led Harvest &amp; Nutrition.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/services" className="kisahomi-btn-primary">
-                Enroll a School in Buzzing Safari
+              <Link href="/buzzing-safari" className="kisahomi-btn-primary">
+                Explore Buzzing Safari Program
               </Link>
               <Link href="/contact" className="kisahomi-btn-secondary">
                 Partner or Sponsor a Cohort

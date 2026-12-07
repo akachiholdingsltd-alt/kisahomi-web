@@ -55,7 +55,7 @@ type ViewMode = '3d' | '2d' | 'table';
 
 const COUNTY_CENTERS: Record<string, { lng: number; lat: number; zoom: number; label: string }> = {
   Basin: { lng: 34.48, lat: -0.35, zoom: 8.6, label: 'Four-County Basin' },
-  Ogero: { lng: 34.405, lat: 0.088, zoom: 13.4, label: 'KISAHOMI HQ (Ogero)' },
+  'KISAHOMI HQ': { lng: 34.405, lat: 0.088, zoom: 13.4, label: 'KISAHOMI HQ' },
   Siaya: { lng: 34.2894, lat: 0.0606, zoom: 10.6, label: 'Siaya' },
   Kisumu: { lng: 34.75, lat: -0.1, zoom: 10.6, label: 'Kisumu' },
   'Homa Bay': { lng: 34.45, lat: -0.5167, zoom: 10.4, label: 'Homa Bay' },
@@ -64,76 +64,100 @@ const COUNTY_CENTERS: Record<string, { lng: number; lat: number; zoom: number; l
 
 const KISAHOMI_GPS_SITES = [
   {
-    name: 'KISAHOMI HQ (OGERO)',
-    role: '30 ac — Processing, Demo & Training HQ (Excluded from cultivated totals)',
-    manager: 'Mr. Audi',
+    name: 'KISAHOMI HQ',
+    role: '30 ac — Central Processing, Soil & Leaf Lab, Demonstration & Training HQ',
+    manager: 'KISAHOMI Central Operations',
     lng: 34.405,
     lat: 0.088,
     kind: 'hq',
   },
   {
-    name: 'WPF Farm (Mutumbu)',
-    role: '0.250 ac — Akachi Block',
-    manager: 'Ezekiel',
+    name: 'KISAHOMI OUTGROWER',
+    role: '0.250 ac — Siaya County Regenerative Block',
+    manager: 'Verified KISAHOMI Network Site',
     lng: 34.432,
     lat: 0.068,
-    kind: 'akachi',
+    kind: 'outgrower',
   },
   {
-    name: "Orango's Farm (Ahono)",
-    role: '0.125 ac — Akachi Block',
-    manager: 'Victor',
+    name: 'KISAHOMI OUTGROWER',
+    role: '0.125 ac — Siaya County Regenerative Block',
+    manager: 'Verified KISAHOMI Network Site',
     lng: 34.382,
     lat: 0.072,
-    kind: 'akachi',
+    kind: 'outgrower',
   },
   {
-    name: 'Nyar-Kisii Farm (Ahono)',
-    role: '0.250 ac — Akachi Block',
-    manager: 'Moraa',
+    name: 'KISAHOMI OUTGROWER',
+    role: '0.250 ac — Siaya County Regenerative Block',
+    manager: 'Verified KISAHOMI Network Site',
     lng: 34.374,
     lat: 0.064,
-    kind: 'akachi',
+    kind: 'outgrower',
   },
   {
-    name: 'Yala Township Primary School',
-    role: '0.250 ac — Buzzing Safari 2026 Pilot',
-    manager: 'Mr. Odinga',
+    name: 'KISAHOMI OUTGROWER',
+    role: '0.250 ac — Buzzing Safari Institutional School Pilot (Siaya)',
+    manager: 'KISAHOMI School Farming Program',
     lng: 34.536,
     lat: 0.094,
     kind: 'school',
   },
   {
-    name: 'Echo-Fruits Farm (Abom, Bondo)',
-    role: '2.870 ac — Outgrower Partner',
-    manager: 'Hilary',
+    name: 'KISAHOMI OUTGROWER',
+    role: '2.870 ac — Siaya County Outgrower Partner',
+    manager: 'Verified KISAHOMI Outgrower',
     lng: 34.252,
     lat: -0.078,
     kind: 'outgrower',
   },
   {
-    name: "Regina's Farm (Gombe, Bondo)",
-    role: '1.730 ac — Outgrower Partner',
-    manager: 'Grivine',
+    name: 'KISAHOMI OUTGROWER',
+    role: '1.730 ac — Siaya County Outgrower Partner',
+    manager: 'Verified KISAHOMI Outgrower',
     lng: 34.298,
     lat: -0.115,
     kind: 'outgrower',
   },
   {
-    name: "Dorcas's Farm (Uriri, Migori)",
-    role: '1.000 ac — Outgrower Partner',
-    manager: 'Dorcas',
+    name: 'KISAHOMI OUTGROWER',
+    role: '1.000 ac — Migori County Outgrower Partner',
+    manager: 'Verified KISAHOMI Outgrower',
     lng: 34.482,
     lat: -0.962,
     kind: 'outgrower',
   },
   {
-    name: "Dorothy's Farm (Uriri, Migori)",
-    role: '0.500 ac — Outgrower Partner',
-    manager: 'Dorothy',
+    name: 'KISAHOMI OUTGROWER',
+    role: '0.500 ac — Migori County Outgrower Partner',
+    manager: 'Verified KISAHOMI Outgrower',
     lng: 34.462,
     lat: -0.985,
     kind: 'outgrower',
+  },
+  {
+    name: 'Migori County Aggregation Centre (Uriri)',
+    role: 'Active Receiving, QC, Weighing, Storage & Dispatch Hub -> KISAHOMI HQ',
+    manager: 'Migori County Aggregation Desk',
+    lng: 34.482,
+    lat: -0.9462,
+    kind: 'aggregation',
+  },
+  {
+    name: 'Kisumu County Aggregation Centre (Planned)',
+    role: 'Planned County Aggregation Hub — Onboarding Kisumu Outgrowers',
+    manager: 'KISAHOMI Expansion Network',
+    lng: 34.768,
+    lat: -0.0917,
+    kind: 'aggregation_planned',
+  },
+  {
+    name: 'Homa Bay County Aggregation Centre (Planned)',
+    role: 'Planned County Aggregation Hub — Onboarding Homa Bay Outgrowers',
+    manager: 'KISAHOMI Expansion Network',
+    lng: 34.4571,
+    lat: -0.5273,
+    kind: 'aggregation_planned',
   },
 ];
 
@@ -420,15 +444,75 @@ export default function CodexAtlasClient() {
         },
       });
 
+      // Glowing halo exclusively for KISAHOMI HQ
+      map.addLayer({
+        id: 'kisahomi-hq-glow-outer',
+        type: 'circle',
+        source: 'kisahomi-sites',
+        filter: ['==', ['get', 'kind'], 'hq'],
+        paint: {
+          'circle-radius': 28,
+          'circle-color': '#facc15',
+          'circle-opacity': 0.35,
+          'circle-blur': 0.85,
+        },
+      });
+
+      map.addLayer({
+        id: 'kisahomi-hq-glow-inner',
+        type: 'circle',
+        source: 'kisahomi-sites',
+        filter: ['==', ['get', 'kind'], 'hq'],
+        paint: {
+          'circle-radius': 15,
+          'circle-color': '#22c55e',
+          'circle-opacity': 0.55,
+          'circle-blur': 0.4,
+        },
+      });
+
       map.addLayer({
         id: 'kisahomi-sites-dot',
         type: 'circle',
         source: 'kisahomi-sites',
         paint: {
-          'circle-radius': 7.5,
-          'circle-color': '#133f2f',
+          'circle-radius': [
+            'match',
+            ['get', 'kind'],
+            'hq', 10,
+            'aggregation', 8.5,
+            'aggregation_planned', 7,
+            7,
+          ],
+          'circle-color': [
+            'match',
+            ['get', 'kind'],
+            'hq', '#facc15',
+            'aggregation', '#0ea5e9',
+            'aggregation_planned', '#94a3b8',
+            '#133f2f',
+          ],
           'circle-stroke-width': 2.5,
-          'circle-stroke-color': '#facc15',
+          'circle-stroke-color': '#ffffff',
+        },
+      });
+
+      map.addLayer({
+        id: 'kisahomi-hq-label',
+        type: 'symbol',
+        source: 'kisahomi-sites',
+        filter: ['==', ['get', 'kind'], 'hq'],
+        layout: {
+          'text-field': 'KISAHOMI HQ',
+          'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
+          'text-size': 12,
+          'text-offset': [0, 1.8],
+          'text-anchor': 'top',
+        },
+        paint: {
+          'text-color': '#fef08a',
+          'text-halo-color': '#0b1f17',
+          'text-halo-width': 2,
         },
       });
 
@@ -869,7 +953,7 @@ export default function CodexAtlasClient() {
                   </button>
                 </div>
                 <p className="mt-2 text-xs font-semibold text-kisahomi-leaf">
-                  Lead: {hoveredSite.manager}
+                  {hoveredSite.manager}
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-kisahomi-muted">
                   {hoveredSite.role}

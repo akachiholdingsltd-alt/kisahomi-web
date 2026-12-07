@@ -49,32 +49,64 @@ export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
     "credit": "Wikimedia Commons (Sifted vermicompost vermicast.png)"
   },
   "KSH-INP-FOL-1L": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Farm_and_garden_supplies_%2816374220928%29.jpg/960px-Farm_and_garden_supplies_%2816374220928%29.jpg",
-    "credit": "Wikimedia Commons (Farm and garden supplies (16374220928).jpg)"
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Farm_and_garden_annual_%2816172344714%29.jpg/960px-Farm_and_garden_annual_%2816172344714%29.jpg",
+    "credit": "Wikimedia Commons (Farm and garden annual (16172344714).jpg)"
   },
   "KSH-INP-BIO-1L": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg/960px-Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg",
     "credit": "Wikimedia Commons (Leaves Azadirachta indica Heritage tree Philippi)"
   },
   "KSH-SDL-HIB": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Roselle_%28Hibiscus_sabdariffa%29_2.jpg/960px-Roselle_%28Hibiscus_sabdariffa%29_2.jpg",
-    "credit": "Wikimedia Commons (Roselle (Hibiscus sabdariffa) 2.jpg)"
+    "url": "/seedlings/hibiscus.webp",
+    "credit": "Akachi Nursery Stock"
   },
   "KSH-SDL-MOR": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Moringa_seedlings_in_a_nursery_in_Village.jpg/960px-Moringa_seedlings_in_a_nursery_in_Village.jpg",
-    "credit": "Wikimedia Commons (Moringa seedlings in a nursery in Village.jpg)"
+    "url": "/seedlings/moringa.webp",
+    "credit": "Akachi Nursery Stock"
   },
   "KSH-SDL-COC": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Fotg_cocoa_d059_baskets_of_cacao_seedling_nursery_in_ceylon.png/960px-Fotg_cocoa_d059_baskets_of_cacao_seedling_nursery_in_ceylon.png",
-    "credit": "Wikimedia Commons (Fotg cocoa d059 baskets of cacao seedling nurser)"
+    "url": "/seedlings/cocoa.webp",
+    "credit": "Akachi Nursery Stock"
   },
   "KSH-SDL-VAN": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Starr-190807-6788-Vanilla_planifolia-vine_and_growing_tip-Hawea_Pl_Olinda-Maui_%2849254133228%29.jpg/960px-Starr-190807-6788-Vanilla_planifolia-vine_and_growing_tip-Hawea_Pl_Olinda-Maui_%2849254133228%29.jpg",
-    "credit": "Wikimedia Commons (Starr-190807-6788-Vanilla planifolia-vine and gr)"
+    "url": "/seedlings/vanilla.webp",
+    "credit": "Akachi Nursery Stock"
   },
   "KSH-SDL-PAW": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Red_papaya_seedlings%2C_Australia.jpg/960px-Red_papaya_seedlings%2C_Australia.jpg",
     "credit": "Wikimedia Commons (Red papaya seedlings, Australia.jpg)"
+  },
+  "KSH-SDL-LEM": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2892_rbgs11jan.jpg/500px-Gardenology.org-IMG_2892_rbgs11jan.jpg",
+    "credit": "Wikimedia Commons (Cymbopogon)"
+  },
+  "KSH-SDL-PEP": {
+    "url": "/seedlings/black-pepper.webp",
+    "credit": "Akachi Nursery Stock"
+  },
+  "KSH-SDL-GRP-TBL": {
+    "url": "/seedlings/grape.webp",
+    "credit": "Akachi Nursery Stock"
+  },
+  "KSH-SDL-GRP-WNE": {
+    "url": "/seedlings/grape.webp",
+    "credit": "Akachi Nursery Stock"
+  },
+  "KSH-SDL-KND": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lobia.jpg/500px-Lobia.jpg",
+    "credit": "Wikimedia Commons (Vigna unguiculata / Kunde)"
+  },
+  "KSH-SDL-APT": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Corchorus_olitorius_%282%29.JPG/500px-Corchorus_olitorius_%282%29.JPG",
+    "credit": "Wikimedia Commons (Corchorus olitorius / Apoth)"
+  },
+  "KSH-SDL-MRD": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Corchorus_acutangulus_Blanco1.141.png/500px-Corchorus_acutangulus_Blanco1.141.png",
+    "credit": "Wikimedia Commons (Corchorus / Mrenda)"
+  },
+  "KSH-SDL-OSG": {
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Solanum_scabrum_Psianka_2018-09-02_01.jpg/500px-Solanum_scabrum_Psianka_2018-09-02_01.jpg",
+    "credit": "Wikimedia Commons (Solanum scabrum / Osuga)"
   }
 };
 
@@ -100,8 +132,8 @@ export const SERVICE_MEDIA: Record<string, MediaAsset> = {
     "credit": "Wikimedia Commons (Agroforesterie (ma\u00efs et ch\u00e2taigner)(2).jpg)"
   },
   "crop_advisory": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Planting_guide_%2816375209545%29.jpg/960px-Planting_guide_%2816375209545%29.jpg",
-    "credit": "Wikimedia Commons (Planting guide (16375209545).jpg)"
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Gajendra_Singh_Shekhawat_interacting_with_the_women_farmer_after_inspecting_the_condition_of_standing_paddy_crops_affected_by_pest-attack_in_Tarusingh_and_Champapur_village_of_Boudh_district%2C_in_Odisha.jpg/960px-thumbnail.jpg",
+    "credit": "Wikimedia Commons (Gajendra Singh Shekhawat interacting with the wo)"
   },
   "mechanised_land_prep": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg/960px-Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg",
@@ -143,8 +175,8 @@ export const ACADEMY_MEDIA: Record<string, MediaAsset> = {
     "credit": "Wikimedia Commons (Biochar applied to crop fields.png)"
   },
   "life-in-syntropy-youtube": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Agroforestry_contour_planting.jpg/960px-Agroforestry_contour_planting.jpg",
-    "credit": "Wikimedia Commons (Agroforestry contour planting.jpg)"
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg/960px-Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg",
+    "credit": "Wikimedia Commons (Agroforesterie (ma\u00efs et ch\u00e2taigner)(2).jpg)"
   },
   "life-in-syntropy-film": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Reforestation_style.jpg",

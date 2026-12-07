@@ -43,7 +43,8 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm text-kisahomi-cream/85">
               <li><Link href="/about" className="hover:text-kisahomi-gold">About KISAHOMI</Link></li>
               <li><Link href="/services" className="hover:text-kisahomi-gold">Agronomy &amp; Services</Link></li>
-              <li><Link href="/shop" className="hover:text-kisahomi-gold">Shop Inputs &amp; Produce</Link></li>
+              <li><Link href="/shop" className="hover:text-kisahomi-gold">CHIRO Market</Link></li>
+              <li><Link href="/partners" className="hover:text-kisahomi-gold">Preferred Partners</Link></li>
               <li><Link href="/academy" className="hover:text-kisahomi-gold">KISAHOMI Academy</Link></li>
               <li><Link href="/trace/KSH-2026-HIB-001" className="hover:text-kisahomi-gold">Scan-to-Soil Passport</Link></li>
             </ul>
@@ -54,8 +55,9 @@ export default function Footer() {
               Hubs &amp; Contact
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-kisahomi-cream/85">
-              <li>KISAHOMI HQ: Ogero, Gem, Siaya County</li>
-              <li>Distribution Hub: Ruai, Nairobi</li>
+              <li>KISAHOMI HQ — Siaya County, Western Kenya</li>
+              <li>Migori Aggregation Hub — Uriri, Migori County</li>
+              <li>Distribution &amp; Export Hub — Nairobi</li>
               <li><Link href="/contact" className="underline hover:text-kisahomi-gold">Send an Inquiry</Link></li>
               <li><Link href="/login" className="underline hover:text-kisahomi-gold">Staff &amp; Partner Login</Link></li>
             </ul>

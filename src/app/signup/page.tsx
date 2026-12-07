@@ -10,6 +10,7 @@ import {
   isWithinKisahomiFourCounties,
 } from '@/lib/kenya-counties';
 import PasswordInput from '@/components/PasswordInput';
+import HumanCheck, { type HumanCheckValue } from '@/components/HumanCheck';
 import { UserPlus, CheckCircle2, MapPin, ShieldCheck } from 'lucide-react';
 
 type AccountMode = 'consumer' | 'retailer' | 'wholesaler' | 'outgrower';
@@ -39,6 +40,7 @@ export default function SignUpPage() {
   const [gpsLoading, setGpsLoading] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const [humanCheck, setHumanCheck] = useState<HumanCheckValue>({ a: 4, b: 3, answer: '', honeypot: '', verified: false });
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -515,7 +517,8 @@ export default function SignUpPage() {
                 </>
               )}
 
-              <button type="submit" disabled={loading} className="kisahomi-btn-primary w-full py-3">
+              <HumanCheck onChange={setHumanCheck} />
+            <button type="submit" disabled={loading || !humanCheck.verified} className="kisahomi-btn-primary w-full py-3">
                 <UserPlus className="h-4 w-4" />
                 {loading
                   ? 'Submitting...'

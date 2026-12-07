@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import HumanCheck, { type HumanCheckValue } from '@/components/HumanCheck';
 import { MapPin, CheckCircle2, Mail, Building2 } from 'lucide-react';
 
 export default function ContactPage() {
@@ -15,6 +16,7 @@ export default function ContactPage() {
     message: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  const [humanCheck, setHumanCheck] = useState<HumanCheckValue>({ a: 4, b: 3, answer: '', honeypot: '', verified: false });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,7 +28,7 @@ export default function ContactPage() {
       const res = await fetch('/api/v1/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, human_check: { a: humanCheck.a, b: humanCheck.b, answer: humanCheck.answer, honeypot: humanCheck.honeypot } }),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to send inquiry.');
@@ -68,7 +70,7 @@ export default function ContactPage() {
               <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-kisahomi-forest" />
               <div>
                 <h2 className="font-serif text-base font-bold text-kisahomi-forest">
-                  KISAHOMI HQ — Ogero, Gem
+                  KISAHOMI HQ — Siaya County
                 </h2>
                 <p className="mt-1 text-xs text-kisahomi-muted">
                   Siaya County, Western Kenya &bull; 30-Acre Processing, Demonstration &amp;
@@ -214,7 +216,8 @@ export default function ContactPage() {
                 />
               </div>
               <div className="sm:col-span-2">
-                <button type="submit" disabled={submitting} className="kisahomi-btn-primary">
+                <HumanCheck onChange={setHumanCheck} />
+                <button type="submit" disabled={submitting || !humanCheck.verified} className="kisahomi-btn-primary disabled:opacity-50">
                   {submitting ? 'Sending...' : 'Send Inquiry'}
                 </button>
               </div>

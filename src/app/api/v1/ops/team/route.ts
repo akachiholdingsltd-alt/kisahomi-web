@@ -2,16 +2,20 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { createAdminClient, isAdminSupabaseConfigured } from '@/lib/supabase/admin';
+import { logAuditEvent } from '@/lib/audit';
+import { getClientIp } from '@/lib/rate-limit';
 
 const ROLES = [
   'super_admin',
   'director',
   'operations_manager',
   'field_officer',
-  'site_supervisor',
-  'storekeeper',
-  'livestock_officer',
   'processing_manager',
+  'aggregation_admin',
+  'storekeeper',
+  'sales_marketing',
+  'site_supervisor',
+  'livestock_officer',
   'finance_reviewer',
   'auditor',
   'read_only',
@@ -39,27 +43,30 @@ async function requireSuperAdmin() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { ok: false as const, status: 401, error: 'Unauthorized' };
+  if (!user) return { ok: false as const, status: 401, error: 'Unauthorized', role: null, user: null };
 
   const { data: prof } = await supabase
     .from('profiles')
-    .select('app_role')
+    .select('app_role, is_active')
     .eq('id', user.id)
     .maybeSingle();
 
-  if (prof?.app_role !== 'super_admin' && prof?.app_role !== 'director') {
-    return { ok: false as const, status: 403, error: 'Super Admin or Director access required.' };
+  if (!prof?.is_active || (prof.app_role !== 'super_admin' && prof.app_role !== 'director')) {
+    return {
+      ok: false as const,
+      status: 403,
+      error: 'Restricted: Super Admin or Director access required.',
+      role: prof?.app_role || null,
+      user,
+    };
   }
-  return { ok: true as const, user };
+  return { ok: true as const, user, role: prof.app_role };
 }
 
 export async function GET() {
   try {
-    const supabase = await createServerSupabaseClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    const gate = await requireSuperAdmin();
+    if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
 
     if (!isAdminSupabaseConfigured()) return NextResponse.json({ members: [] });
     const admin = createAdminClient();
@@ -81,12 +88,28 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const gate = await requireSuperAdmin();
-    if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
+    if (!gate.ok) {
+      if (gate.user) {
+        await logAuditEvent({
+          actorId: gate.user.id,
+          actorEmail: gate.user.email || 'unknown',
+          actorRole: gate.role,
+          action: 'blocked_unauthorized_staff_create',
+          resourceType: 'profiles',
+          severity: 'warning',
+          ipAddress: getClientIp(request),
+        });
+      }
+      return NextResponse.json({ error: gate.error }, { status: gate.status });
+    }
 
     const body = await request.json();
     const parsed = CreateStaffSchema.safeParse(body);
     if (!parsed.success) {
-      return NextResponse.json({ error: 'Please complete all staff account fields (min 8-char password).' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Please complete all staff account fields (min 8-char password).' },
+        { status: 400 }
+      );
     }
 
     if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
@@ -117,6 +140,19 @@ export async function POST(request: Request) {
     });
 
     if (profErr) return NextResponse.json({ error: profErr.message }, { status: 500 });
+
+    await logAuditEvent({
+      actorId: gate.user.id,
+      actorEmail: gate.user.email || 'admin',
+      actorRole: gate.role,
+      action: 'create_staff_account',
+      resourceType: 'profiles',
+      resourceId: created.user.id,
+      severity: 'warning',
+      ipAddress: getClientIp(request),
+      metadata: { target_email: d.email, target_role: d.app_role, department: d.department },
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(
@@ -147,6 +183,19 @@ export async function PATCH(request: Request) {
       .eq('id', parsed.data.id);
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    await logAuditEvent({
+      actorId: gate.user.id,
+      actorEmail: gate.user.email || 'admin',
+      actorRole: gate.role,
+      action: 'update_staff_role',
+      resourceType: 'profiles',
+      resourceId: parsed.data.id,
+      severity: 'warning',
+      ipAddress: getClientIp(request),
+      metadata: { new_role: parsed.data.app_role, is_active: parsed.data.is_active },
+    });
+
     return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(

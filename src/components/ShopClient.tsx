@@ -1,11 +1,12 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogProduct } from '@/lib/fallback-data';
 import { SHOP_PRODUCT_MEDIA, proxiedImage } from '@/lib/shop-media';
 import { KENYA_47_COUNTIES } from '@/lib/kenya-counties';
 import SafeMediaImage from '@/components/SafeMediaImage';
+import HumanCheck, { type HumanCheckValue } from '@/components/HumanCheck';
 import {
   ShoppingCart,
   ShieldCheck,
@@ -32,6 +33,21 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [calcAcres, setCalcAcres] = useState(0.5);
+  const [memberDiscount, setMemberDiscount] = useState<{
+    isInternalMember: boolean;
+    memberLabel?: string;
+    seedlingDiscountPct: number;
+    productServiceDiscountPct: number;
+  }>({ isInternalMember: false, seedlingDiscountPct: 0, productServiceDiscountPct: 0 });
+
+  useEffect(() => {
+    fetch('/api/v1/auth/member-status')
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.isInternalMember) setMemberDiscount(d);
+      })
+      .catch(() => {});
+  }, []);
 
   const [checkoutForm, setCheckoutForm] = useState({
     contact_name: '',
@@ -44,16 +60,39 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
+  const [humanCheck, setHumanCheck] = useState<HumanCheckValue>({ a: 4, b: 3, answer: '', honeypot: '', verified: false });
   const [orderConfirmation, setOrderConfirmation] = useState<{
     orderNumber: string;
     mpesaMessage?: string;
   } | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
-  function getTierPrice(product: CatalogProduct, activeTier: BuyerTier): { price: number; moq: number } {
+  function getTierPrice(
+    product: CatalogProduct,
+    activeTier: BuyerTier
+  ): { price: number; originalPrice: number; moq: number; discountPct: number } {
     const found = product.tiers.find((t) => t.tier === activeTier);
-    if (found) return { price: found.unit_price_kes, moq: found.min_qty };
-    return { price: product.base_retail_price_kes, moq: 1 };
+    const tierPrice = found ? found.unit_price_kes : product.base_retail_price_kes;
+    const moq = found ? found.min_qty : 1;
+
+    if (memberDiscount.isInternalMember) {
+      const pct =
+        product.catalog_group === 'seedling'
+          ? memberDiscount.seedlingDiscountPct
+          : memberDiscount.productServiceDiscountPct;
+      if (pct > 0) {
+        const discounted = Math.max(1, Math.round(product.base_retail_price_kes * (1 - pct / 100) * 100) / 100);
+        if (discounted < tierPrice) {
+          return {
+            price: discounted,
+            originalPrice: product.base_retail_price_kes,
+            moq: 1,
+            discountPct: pct,
+          };
+        }
+      }
+    }
+    return { price: tierPrice, originalPrice: product.base_retail_price_kes, moq, discountPct: 0 };
   }
 
   const filteredProducts = useMemo(() => {
@@ -212,6 +251,23 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
         </div>
       </section>
 
+      {memberDiscount.isInternalMember && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-kisahomi-gold/40 bg-kisahomi-forest px-5 py-3.5 text-sm text-kisahomi-cream shadow-sm">
+          <div>
+            <p className="font-bold text-kisahomi-gold">
+              {memberDiscount.memberLabel || 'KISAHOMI Internal Farmer Member'} Recognized
+            </p>
+            <p className="text-xs text-kisahomi-cream/90">
+              Your automatic member pricing is active: <strong>30% OFF all Seedlings</strong> &amp;{' '}
+              <strong>15% OFF all KISAHOMI Produce &amp; Farm Inputs</strong>.
+            </p>
+          </div>
+          <Link href="/partners" className="rounded-xl bg-kisahomi-gold px-3.5 py-1.5 text-xs font-bold text-kisahomi-ink">
+            View Partner Discounts &rarr;
+          </Link>
+        </div>
+      )}
+
       {/* Tier Switcher + Filters */}
       <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-kisahomi-forest/10 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-2">
@@ -270,7 +326,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       {/* Product Grid with Real Product & Farm Photography */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filteredProducts.map((product) => {
-          const { price, moq } = getTierPrice(product, tier);
+          const { price, originalPrice, moq, discountPct } = getTierPrice(product, tier);
           const media = SHOP_PRODUCT_MEDIA[product.sku];
           return (
             <div
@@ -324,9 +380,21 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
 
               <div className="mx-5 mb-5 mt-2 flex items-end justify-between border-t border-kisahomi-forest/10 pt-4">
                 <div>
-                  <p className="font-serif text-xl font-bold text-kisahomi-forest">
-                    KES {price.toLocaleString()}
-                  </p>
+                  <div className="flex items-baseline gap-2">
+                    <p className="font-serif text-xl font-bold text-kisahomi-forest">
+                      KES {price.toLocaleString()}
+                    </p>
+                    {discountPct > 0 && (
+                      <span className="text-xs text-kisahomi-muted line-through">
+                        KES {originalPrice.toLocaleString()}
+                      </span>
+                    )}
+                  </div>
+                  {discountPct > 0 && (
+                    <span className="inline-block rounded bg-kisahomi-leaf/15 px-1.5 py-0.5 text-[10px] font-bold text-kisahomi-leaf">
+                      Member -{discountPct}%
+                    </span>
+                  )}
                   <p className="text-xs text-kisahomi-muted">
                     {product.unit} {moq > 1 ? `• MOQ ${moq}` : ''}
                   </p>
@@ -569,10 +637,15 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                       }
                       className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
                     />
+                    <div className="rounded-xl bg-kisahomi-sand/70 p-3 text-[11px] text-kisahomi-forest">
+                      <p className="font-bold">Official M-Pesa Paybill: 400200 &bull; Account: 623287</p>
+                      <p className="text-kisahomi-muted">Co-operative Bank &mdash; Akachi Ventures Limited. Delivery/transport is quoted separately per destination.</p>
+                    </div>
+                    <HumanCheck onChange={setHumanCheck} />
                     <button
                       type="submit"
-                      disabled={submitting}
-                      className="kisahomi-btn-primary w-full py-3"
+                      disabled={submitting || !humanCheck.verified}
+                      className="kisahomi-btn-primary w-full py-3 disabled:opacity-50"
                     >
                       {submitting ? 'Placing Order...' : 'Confirm Order'}
                     </button>

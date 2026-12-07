@@ -244,24 +244,33 @@ export default function HomePage() {
       <section className="border-y border-kisahomi-forest/10 bg-kisahomi-sand/60">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-leaf/15 px-3 py-1 text-xs font-semibold text-kisahomi-forest">
-              <Sprout className="h-3.5 w-3.5" />
-              Institutional School Farming
-            </span>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-kisahomi-forest">
-              The Buzzing Safari Program
-            </h2>
+            <div className="flex flex-wrap items-center gap-4">
+              <img
+                src="/brand/buzzing-safari-logo.webp"
+                alt="Buzzing Safari — Africa's Tiny Wonders"
+                className="h-24 w-auto object-contain drop-shadow-sm"
+              />
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-leaf/15 px-3 py-1 text-xs font-semibold text-kisahomi-forest">
+                  <Sprout className="h-3.5 w-3.5" />
+                  Institutional School Farming
+                </span>
+                <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+                  The Buzzing Safari Program
+                </h2>
+              </div>
+            </div>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
               Piloting at Yala Township Primary School in Gem, Siaya County and designed for
               replication across all four counties, Buzzing Safari equips students with hands-on
               agroecology, beekeeping, soil stewardship, and school nutrition harvests.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/academy" className="kisahomi-btn-primary">
+              <Link href="/buzzing-safari" className="kisahomi-btn-primary">
                 Learn About Buzzing Safari
               </Link>
-              <Link href="/about" className="kisahomi-btn-secondary">
-                View Four-County Footprint
+              <Link href="/partners" className="kisahomi-btn-secondary">
+                Preferred Value-Chain Partners
               </Link>
             </div>
           </div>
@@ -278,7 +287,7 @@ export default function HomePage() {
                     KISAHOMI Farm Sites (Akachi Block)
                   </p>
                   <p className="text-xs text-kisahomi-muted">
-                    WPF, Orango&apos;s, Nyar-Kisii &amp; Yala Township Primary
+                    4 Active KISAHOMI Core Blocks (Siaya County)
                   </p>
                 </div>
                 <span className="font-serif text-lg font-bold text-kisahomi-forest">0.875 ac</span>
@@ -287,7 +296,7 @@ export default function HomePage() {
                 <div>
                   <p className="font-semibold text-kisahomi-forest">Outgrower Partner Farms</p>
                   <p className="text-xs text-kisahomi-muted">
-                    Echo-Fruits &amp; Regina&apos;s (Bondo), Dorcas &amp; Dorothy (Uriri)
+                    Verified KISAHOMI OUTGROWER Farms (Siaya &amp; Migori)
                   </p>
                 </div>
                 <span className="font-serif text-lg font-bold text-kisahomi-forest">6.100 ac</span>
@@ -306,7 +315,7 @@ export default function HomePage() {
               <div className="flex items-center justify-between rounded-xl bg-kisahomi-sand/70 px-4 py-3">
                 <div>
                   <p className="text-sm font-semibold text-kisahomi-forest">
-                    KISAHOMI HQ (Ogero, Gem)
+                    KISAHOMI HQ
                   </p>
                   <p className="text-xs text-kisahomi-muted">
                     Processing, Demonstration &amp; Training Site (Not counted in cultivated totals)

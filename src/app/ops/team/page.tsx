@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import PasswordInput from '@/components/PasswordInput';
-import { Shield, UserPlus, CheckCircle2 } from 'lucide-react';
+import { ROLE_RESTRICTIONS, STAFF_PRESET_TEMPLATES } from '@/lib/rbac';
+import { Shield, UserPlus, CheckCircle2, Lock } from 'lucide-react';
 
 interface StaffMember {
   id: string;
@@ -21,10 +22,12 @@ const ALL_ROLES = [
   'director',
   'operations_manager',
   'field_officer',
-  'site_supervisor',
-  'storekeeper',
-  'livestock_officer',
   'processing_manager',
+  'aggregation_admin',
+  'storekeeper',
+  'sales_marketing',
+  'site_supervisor',
+  'livestock_officer',
   'finance_reviewer',
   'auditor',
   'read_only',
@@ -51,6 +54,8 @@ export default function OpsTeamPage() {
     if (res.ok) {
       const d = await res.json();
       setMembers(d.members || []);
+    } else if (res.status === 403) {
+      setError('Restricted: Only Super Admins and Directors can manage team accounts and roles.');
     }
   }
 
@@ -76,14 +81,14 @@ export default function OpsTeamPage() {
       return;
     }
     setNotice(
-      `Staff account created for ${form.display_name} (${form.email}). They will be prompted to set a personal password on first login.`
+      `Staff account created for ${form.display_name} (${form.email}) as ${form.app_role.replaceAll('_', ' ')}. Action logged in Security Audit Trail.`
     );
     setForm({ ...form, display_name: '', email: '', phone: '', temp_password: '' });
     refresh();
   }
 
   async function handleRoleChange(member: StaffMember, newRole: string) {
-    await fetch('/api/v1/ops/team', {
+    const res = await fetch('/api/v1/ops/team', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -93,22 +98,25 @@ export default function OpsTeamPage() {
         is_active: member.is_active,
       }),
     });
-    setMembers((prev) => prev.map((m) => (m.id === member.id ? { ...m, app_role: newRole } : m)));
+    if (res.ok) {
+      setMembers((prev) => prev.map((m) => (m.id === member.id ? { ...m, app_role: newRole } : m)));
+      setNotice(`Updated ${member.display_name} to ${newRole.replaceAll('_', ' ')} (logged in audit trail).`);
+    }
   }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Super Admin Access Control (11-Role RBAC)
+          Super Admin Access Control (13-Role Least-Privilege RBAC)
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-          Team &amp; Role Management
+          Team, Department Roles &amp; Access Restrictions
         </h1>
         <p className="mt-1 text-sm text-kisahomi-muted">
-          Create logins for Ms. Otieno, Mr. Walgwe, Mr. Audi, Brenda, Nympha, Ettah, and all farm
-          managers directly inside KISAHOMI. Every new account enforces a personal password change
-          on first login.
+          Provision logins for department heads, Nairobi hub dispatch, sales, county aggregation
+          centre admins, and farm managers. Non-executive roles are automatically restricted from
+          private farm/manager identities, financial ledgers, and audit logs.
         </p>
       </div>
 
@@ -119,15 +127,47 @@ export default function OpsTeamPage() {
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+        <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+          <Lock className="h-4 w-4 shrink-0" />
           {error}
         </div>
       )}
 
+      {/* One-Click Department Role Presets */}
+      <div className="kisahomi-card p-5">
+        <p className="text-xs font-bold uppercase tracking-wider text-kisahomi-forest">
+          Quick-Fill Pre-Configured KISAHOMI Staff Templates
+        </p>
+        <p className="mt-0.5 text-xs text-kisahomi-muted">
+          Click any staff role below to pre-fill their exact department &amp; access rights, then
+          enter their email and temporary password:
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {STAFF_PRESET_TEMPLATES.map((tpl) => (
+            <button
+              key={tpl.label}
+              type="button"
+              onClick={() =>
+                setForm((prev) => ({
+                  ...prev,
+                  display_name: tpl.display_name,
+                  app_role: tpl.app_role,
+                  department: tpl.department,
+                  org_entity: tpl.org_entity,
+                }))
+              }
+              className="rounded-full border border-kisahomi-forest/20 bg-kisahomi-cream px-3 py-1.5 text-xs font-semibold text-kisahomi-forest transition hover:bg-kisahomi-forest hover:text-kisahomi-cream"
+            >
+              + {tpl.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-12">
         <form onSubmit={handleCreateStaff} className="kisahomi-card space-y-3 p-6 lg:col-span-5">
           <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
-            <UserPlus className="h-5 w-5 text-kisahomi-leaf" /> Onboard New Staff Member
+            <UserPlus className="h-5 w-5 text-kisahomi-leaf" /> Onboard Staff Member
           </h2>
           <input
             type="text"
@@ -229,6 +269,44 @@ export default function OpsTeamPage() {
               </div>
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Role Permissions & Restrictions Matrix */}
+      <div className="overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white shadow-sm">
+        <div className="border-b border-kisahomi-forest/10 px-5 py-4">
+          <h2 className="font-serif text-xl font-bold text-kisahomi-forest">
+            Role Access Rights &amp; Data Protection Restrictions
+          </h2>
+          <p className="mt-0.5 text-xs text-kisahomi-muted">
+            Every role is enforced across both navigation and server APIs to protect farmer privacy
+            and prevent internal fraud.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-kisahomi-forest/10 text-left text-xs">
+            <thead className="bg-kisahomi-sand/70 font-semibold uppercase tracking-wider text-kisahomi-forest">
+              <tr>
+                <th className="px-4 py-3">Role</th>
+                <th className="px-4 py-3">Allowed Actions (Can Do)</th>
+                <th className="px-4 py-3">Hard Restrictions (Cannot Do)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-kisahomi-forest/10">
+              {ROLE_RESTRICTIONS.map((r) => (
+                <tr key={r.role} className="hover:bg-kisahomi-cream/40">
+                  <td className="px-4 py-3 font-semibold text-kisahomi-forest">
+                    {r.label}
+                    <span className="block font-mono text-[10px] font-normal text-kisahomi-muted">
+                      {r.role}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-kisahomi-ink">{r.canDo}</td>
+                  <td className="px-4 py-3 text-red-800">{r.cannotDo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>

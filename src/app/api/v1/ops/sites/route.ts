@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { createServerSupabaseClient } from '@/lib/supabase/server';
 import { createAdminClient, isAdminSupabaseConfigured } from '@/lib/supabase/admin';
+import { canSeePrivateFarmDetails } from '@/lib/rbac';
+import { logAuditEvent } from '@/lib/audit';
+import { getClientIp } from '@/lib/rate-limit';
 
 const SiteSchema = z.object({
   kind: z.literal('site'),
@@ -44,10 +47,19 @@ export async function GET() {
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     if (!isAdminSupabaseConfigured()) {
-      return NextResponse.json({ sites: [], outgrowers: [] });
+      return NextResponse.json({ sites: [], outgrowers: [], canSeePrivate: false });
     }
 
     const admin = createAdminClient();
+    const { data: profile } = await admin
+      .from('profiles')
+      .select('app_role, is_active')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const role = profile?.is_active ? profile.app_role : null;
+    const canSeePrivate = canSeePrivateFarmDetails(role);
+
     const [sitesRes, outRes] = await Promise.all([
       admin
         .from('sites')
@@ -61,9 +73,39 @@ export async function GET() {
         .limit(100),
     ]);
 
+    // STRICT PRIVACY MASKING: Only Super Admins & the 3 Department Heads see private farm & manager names!
+    const rawSites = sitesRes.data || [];
+    const sites = canSeePrivate
+      ? rawSites
+      : rawSites.map((s) => ({
+          ...s,
+          name:
+            s.owner_block === 'kisahomi_hq'
+              ? 'KISAHOMI HQ'
+              : s.owner_block === 'distribution_hub'
+                ? 'Nairobi Distribution & Export Hub'
+                : s.owner_block === 'county_hub'
+                  ? s.name
+                  : 'KISAHOMI OUTGROWER',
+          locality: s.owner_block === 'kisahomi_hq' ? 'Siaya County' : s.sub_county || 'Network Zone',
+          farm_manager_name: 'Private (Executive Eyes Only)',
+        }));
+
+    const rawOutgrowers = outRes.data || [];
+    const outgrowers = canSeePrivate
+      ? rawOutgrowers
+      : rawOutgrowers.map((o) => ({
+          ...o,
+          full_name: 'KISAHOMI OUTGROWER',
+          phone: null,
+          sites: o.sites ? { ...(o.sites as Record<string, unknown>), name: 'KISAHOMI OUTGROWER' } : null,
+        }));
+
     return NextResponse.json({
-      sites: sitesRes.data || [],
-      outgrowers: outRes.data || [],
+      sites,
+      outgrowers,
+      canSeePrivate,
+      appRole: role,
     });
   } catch (err) {
     return NextResponse.json(
@@ -81,9 +123,32 @@ export async function POST(request: Request) {
     } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const body = await request.json();
     if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
     const admin = createAdminClient();
+    const { data: profile } = await admin
+      .from('profiles')
+      .select('app_role, is_active')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    const role = profile?.is_active ? profile.app_role : null;
+    if (!canSeePrivateFarmDetails(role)) {
+      await logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email || 'unknown',
+        actorRole: role,
+        action: 'blocked_unauthorized_site_write',
+        resourceType: 'sites',
+        severity: 'warning',
+        ipAddress: getClientIp(request),
+      });
+      return NextResponse.json(
+        { error: 'Restricted: Only Super Admins and Department Heads can register farm sites or outgrowers.' },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
 
     if (body.kind === 'site') {
       const parsed = SiteSchema.safeParse(body);
@@ -111,6 +176,19 @@ export async function POST(request: Request) {
         is_active: true,
       });
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+      await logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email || 'unknown',
+        actorRole: role,
+        action: 'create_site',
+        resourceType: 'sites',
+        resourceId: d.code.toUpperCase(),
+        severity: 'info',
+        ipAddress: getClientIp(request),
+        metadata: { county: d.county_name, owner_block: d.owner_block },
+      });
+
       return NextResponse.json({ ok: true });
     }
 
@@ -135,6 +213,19 @@ export async function POST(request: Request) {
         focus_crops: d.focus_crops,
       });
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+      await logAuditEvent({
+        actorId: user.id,
+        actorEmail: user.email || 'unknown',
+        actorRole: role,
+        action: 'create_outgrower',
+        resourceType: 'outgrowers',
+        resourceId: d.farmer_code.toUpperCase(),
+        severity: 'info',
+        ipAddress: getClientIp(request),
+        metadata: { site_code: d.site_code, acreage: d.acreage },
+      });
+
       return NextResponse.json({ ok: true });
     }
 
