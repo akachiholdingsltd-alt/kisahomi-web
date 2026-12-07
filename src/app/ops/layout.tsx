@@ -47,7 +47,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             <img
               src="/brand/kisahomi-logo.webp"
               alt="KISAHOMI"
-              className="h-10 w-10 rounded-full bg-white object-contain p-0.5"
+              className="h-14 w-14 rounded-full bg-white object-contain p-0.5 shadow-sm"
             />
             <div>
               <p className="font-serif text-base font-bold tracking-wide">KISAHOMI Ops</p>

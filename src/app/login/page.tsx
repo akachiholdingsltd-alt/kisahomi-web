@@ -65,7 +65,7 @@ export default function LoginPage() {
           <img
             src="/brand/kisahomi-logo.webp"
             alt="KISAHOMI"
-            className="mx-auto h-16 w-16 rounded-full border border-kisahomi-forest/15 object-contain p-1"
+            className="mx-auto h-24 w-24 rounded-full border border-kisahomi-forest/15 bg-white object-contain p-1 shadow-sm"
           />
           <h1 className="mt-4 font-serif text-2xl font-bold text-kisahomi-forest">
             KISAHOMI Operations Login

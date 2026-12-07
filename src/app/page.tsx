@@ -59,7 +59,7 @@ export default function HomePage() {
               <img
                 src="/brand/kisahomi-logo.webp"
                 alt="KISAHOMI Emblem"
-                className="mx-auto h-56 w-56 object-contain sm:h-64 sm:w-64"
+                className="mx-auto h-72 w-72 object-contain sm:h-80 sm:w-80"
               />
               <div className="mt-4 grid grid-cols-3 gap-2 border-t border-kisahomi-forest/10 pt-4 text-left">
                 <div>

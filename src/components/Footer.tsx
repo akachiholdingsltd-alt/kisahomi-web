@@ -18,7 +18,7 @@ export default function Footer() {
               <img
                 src="/brand/kisahomi-logo.webp"
                 alt="KISAHOMI"
-                className="h-12 w-12 rounded-full bg-white object-contain p-0.5"
+                className="h-16 w-16 rounded-full bg-white object-contain p-0.5 shadow-sm"
               />
               <div>
                 <p className="font-serif text-xl font-bold tracking-wide">KISAHOMI</p>

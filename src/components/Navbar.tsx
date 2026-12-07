@@ -28,7 +28,7 @@ export default function Navbar() {
           <img
             src="/brand/kisahomi-logo.webp"
             alt="KISAHOMI Integrated Agricultural Operations"
-            className="h-11 w-11 rounded-full border border-kisahomi-forest/15 bg-white object-contain p-0.5"
+            className="h-14 w-14 rounded-full border border-kisahomi-forest/15 bg-white object-contain p-0.5 shadow-sm sm:h-16 sm:w-16"
           />
           <div>
             <span className="block font-serif text-lg font-bold tracking-wide text-kisahomi-forest">
