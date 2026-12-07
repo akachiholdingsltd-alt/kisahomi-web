@@ -346,7 +346,7 @@ export default function CodexAtlasClient() {
       closeButton: false,
       closeOnClick: false,
       offset: 14,
-      maxWidth: '280px',
+      maxWidth: '340px',
     });
 
     map.on('load', () => {
@@ -448,20 +448,24 @@ export default function CodexAtlasClient() {
         if (!found) return;
         const geom = feat.geometry as { type: 'Point'; coordinates: [number, number] };
         const imgSrc = proxiedImage(found.img);
-        const snippetRaw = found.d || found.t || found.ec || found.b || '';
-        const snippet = snippetRaw.length > 125 ? `${snippetRaw.slice(0, 125)}...` : snippetRaw;
+        const fullDesc = found.d || found.t || found.ec || found.b || '';
+        const aliasHtml = found.al && found.al.length
+          ? ` <span style="font-family:sans-serif;font-size:10px;font-weight:500;color:#4d6157">(${escapeHtml(found.al.join(', '))})</span>`
+          : '';
 
         hoverPopup
           .setLngLat(geom.coordinates)
           .setHTML(
-            `<div style="font-family:sans-serif;width:248px;overflow:hidden;border-radius:10px">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(found.l)}" style="width:100%;height:122px;object-fit:cover;border-radius:8px;display:block;background:#efe7d6" />
-              <div style="padding:7px 2px 2px">
+            `<div style="font-family:sans-serif;width:308px;border-radius:10px">
+              <div style="width:100%;height:170px;background:#f7f3e9;border-radius:8px;display:flex;align-items:center;justify-content:center;padding:4px;box-sizing:border-box">
+                <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(found.l)}" style="max-width:100%;max-height:100%;object-fit:contain;display:block;border-radius:6px" />
+              </div>
+              <div style="padding:8px 2px 2px">
                 <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#3b7241">${escapeHtml(found.c)} &bull; ${escapeHtml(found.p)}</div>
-                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}${found.al && found.al.length ? ` <span style="font-family:sans-serif;font-size:10px;font-weight:500;color:#4d6157">(${escapeHtml(found.al.slice(0,2).join(", "))})</span>` : ""}</div>
+                <div style="font-family:Georgia,serif;font-size:14px;font-weight:700;color:#133f2f;margin-top:2px">${escapeHtml(found.l)}${aliasHtml}</div>
                 <div style="font-size:11px;font-style:italic;color:#4d6157">${escapeHtml(found.s)}</div>
-                <p style="font-size:11px;line-height:1.35;color:#17261f;margin:5px 0 0">${escapeHtml(snippet)}</p>
-                <div style="font-size:10px;font-weight:700;color:#2779a5;margin-top:5px">Click dot for full dossier &rarr;</div>
+                <div style="font-size:11px;line-height:1.45;color:#17261f;margin-top:6px;max-height:150px;overflow-y:auto;padding-right:4px">${escapeHtml(fullDesc)}</div>
+                <div style="font-size:10px;font-weight:700;color:#2779a5;margin-top:6px">Click dot for full dossier &rarr;</div>
               </div>
             </div>`
           )
@@ -759,7 +763,7 @@ export default function CodexAtlasClient() {
                       <SafeMediaImage
                         src={proxiedImage(item.img)}
                         alt={item.l}
-                        className="h-11 w-14 rounded-lg object-cover bg-kisahomi-sand"
+                        className="h-14 w-16 rounded-lg object-contain bg-[#f7f3e9] p-0.5 border border-kisahomi-forest/10"
                       />
                     </td>
                     <td className="px-4 py-2.5 font-semibold text-kisahomi-forest">
@@ -860,30 +864,31 @@ export default function CodexAtlasClient() {
       {selected && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-lg flex-col bg-kisahomi-cream shadow-2xl">
-            <div className="relative h-56 w-full shrink-0 overflow-hidden bg-kisahomi-forest">
+            <div className="relative flex h-64 w-full shrink-0 items-center justify-center bg-[#f7f3e9] p-3">
               <SafeMediaImage
                 src={proxiedImage(selected.img)}
                 alt={selected.l}
-                className="h-full w-full object-cover"
+                className="max-h-full max-w-full rounded-xl object-contain"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest via-kisahomi-forest/40 to-transparent" />
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="absolute right-4 top-4 rounded-full bg-black/45 p-2 text-white hover:bg-black/70"
+                className="absolute right-3 top-3 rounded-full bg-kisahomi-forest/85 p-2 text-white shadow hover:bg-kisahomi-forest"
               >
                 <X className="h-5 w-5" />
               </button>
-              <div className="absolute bottom-4 left-5 right-5 text-kisahomi-cream">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-ink">
-                  Codex #{selected.i} &bull; {selected.c}
-                </span>
-                <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.l}</h2>
-                <p className="text-sm italic text-kisahomi-cream/90">{selected.s}</p>
-                {selected.al && selected.al.length > 0 && (
-                  <p className="mt-0.5 text-xs text-kisahomi-gold">Other Dholuo names: {selected.al.join(", ")}</p>
-                )}
-              </div>
+            </div>
+            <div className="shrink-0 bg-kisahomi-forest px-5 py-4 text-kisahomi-cream">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/90 px-2.5 py-0.5 text-[11px] font-bold text-kisahomi-ink">
+                Codex #{selected.i} &bull; {selected.c}
+              </span>
+              <h2 className="mt-1.5 font-serif text-2xl font-bold">{selected.l}</h2>
+              <p className="text-sm italic text-kisahomi-cream/90">{selected.s}</p>
+              {selected.al && selected.al.length > 0 && (
+                <p className="mt-0.5 text-xs text-kisahomi-gold">
+                  Other Dholuo names: {selected.al.join(', ')}
+                </p>
+              )}
             </div>
 
             <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">

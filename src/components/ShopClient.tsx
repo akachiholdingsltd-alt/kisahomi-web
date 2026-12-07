@@ -253,11 +253,11 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
               className="kisahomi-card flex flex-col justify-between overflow-hidden"
             >
               <div>
-                <div className="relative h-48 w-full overflow-hidden bg-kisahomi-sand/60">
+                <div className="relative flex h-56 w-full items-center justify-center overflow-hidden bg-[#f9f6ef] p-3">
                   <SafeMediaImage
                     src={media ? proxiedImage(media.url) : '/brand/kisahomi-logo.webp'}
                     alt={product.name}
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="max-h-full max-w-full object-contain transition-transform duration-300 hover:scale-105"
                   />
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-kisahomi-forest shadow-xs backdrop-blur-xs">
