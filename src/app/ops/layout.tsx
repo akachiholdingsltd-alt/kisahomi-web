@@ -44,11 +44,13 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col justify-between overflow-y-auto border-r border-kisahomi-forest/15 bg-kisahomi-forest p-5 text-kisahomi-cream md:flex">
         <div>
           <Link href="/ops" className="flex items-center gap-3 pb-6">
-            <img
-              src="/brand/kisahomi-logo.webp"
-              alt="KISAHOMI"
-              className="h-14 w-14 rounded-full bg-white object-contain p-0.5 shadow-sm"
-            />
+            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white p-3 shadow-sm">
+              <img
+                src="/brand/kisahomi-logo.webp"
+                alt="KISAHOMI"
+                className="h-full w-full object-contain"
+              />
+            </span>
             <div>
               <p className="font-serif text-base font-bold tracking-wide">KISAHOMI Ops</p>
               <p className="text-[11px] text-kisahomi-gold">Unified Operations Hub</p>

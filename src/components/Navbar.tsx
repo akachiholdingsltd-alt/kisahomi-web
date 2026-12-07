@@ -25,11 +25,13 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-kisahomi-forest/10 bg-kisahomi-cream/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-3">
-          <img
-            src="/brand/kisahomi-logo.webp"
-            alt="KISAHOMI Integrated Agricultural Operations"
-            className="h-14 w-14 rounded-full border border-kisahomi-forest/15 bg-white object-contain p-0.5 shadow-sm sm:h-16 sm:w-16"
-          />
+          <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-kisahomi-forest/15 bg-white p-3 shadow-sm sm:h-24 sm:w-24 sm:p-3.5">
+            <img
+              src="/brand/kisahomi-logo.webp"
+              alt="KISAHOMI Integrated Agricultural Operations"
+              className="h-full w-full object-contain"
+            />
+          </span>
           <div>
             <span className="block font-serif text-lg font-bold tracking-wide text-kisahomi-forest">
               KISAHOMI

@@ -62,11 +62,13 @@ export default function LoginPage() {
     <div className="mx-auto flex min-h-[75vh] max-w-md flex-col justify-center px-4 py-12">
       <div className="rounded-3xl border border-kisahomi-forest/15 bg-white p-8 shadow-sm">
         <div className="text-center">
-          <img
-            src="/brand/kisahomi-logo.webp"
-            alt="KISAHOMI"
-            className="mx-auto h-24 w-24 rounded-full border border-kisahomi-forest/15 bg-white object-contain p-1 shadow-sm"
-          />
+          <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-kisahomi-forest/15 bg-white p-4 shadow-sm">
+            <img
+              src="/brand/kisahomi-logo.webp"
+              alt="KISAHOMI"
+              className="h-full w-full object-contain"
+            />
+          </div>
           <h1 className="mt-4 font-serif text-2xl font-bold text-kisahomi-forest">
             KISAHOMI Operations Login
           </h1>

@@ -15,11 +15,13 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <img
-                src="/brand/kisahomi-logo.webp"
-                alt="KISAHOMI"
-                className="h-16 w-16 rounded-full bg-white object-contain p-0.5 shadow-sm"
-              />
+              <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white p-3.5 shadow-sm">
+                <img
+                  src="/brand/kisahomi-logo.webp"
+                  alt="KISAHOMI"
+                  className="h-full w-full object-contain"
+                />
+              </span>
               <div>
                 <p className="font-serif text-xl font-bold tracking-wide">KISAHOMI</p>
                 <p className="text-xs text-kisahomi-cream/80">
