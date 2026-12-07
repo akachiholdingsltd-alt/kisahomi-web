@@ -271,6 +271,7 @@ export default function CodexAtlasClient() {
       container: mapContainerRef.current,
       style: {
         version: 8,
+        glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
         sources: {
           esriSatellite: {
             type: 'raster',
@@ -472,7 +473,7 @@ export default function CodexAtlasClient() {
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode === 'table']);
+  }, [loading, mode === 'table']);
 
   // Smoothly toggle 3D terrain pitch vs 2D top-down satellite
   useEffect(() => {
