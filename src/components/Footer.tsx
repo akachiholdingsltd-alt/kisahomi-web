@@ -15,7 +15,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white p-3.5 shadow-sm">
+              <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white p-3 shadow-sm">
                 <img
                   src="/brand/kisahomi-logo.webp"
                   alt="KISAHOMI"
@@ -64,22 +64,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-6 border-t border-kisahomi-cream/15 pt-8 sm:flex-row">
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="text-xs font-semibold uppercase tracking-widest text-kisahomi-cream/70">
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-kisahomi-cream/15 pt-5 sm:flex-row">
+          <div className="flex items-center gap-3">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-kisahomi-cream/65">
               Powered by
             </span>
-            <div className="flex items-center gap-5">
+            <div className="flex items-center gap-3">
               <img
                 src="/brand/akachi-logo.webp"
                 alt="Akachi Produce & Supplies"
-                className="h-12 w-auto object-contain drop-shadow-sm"
+                className="h-6 w-auto object-contain opacity-95"
               />
-              <span className="h-8 w-px bg-kisahomi-cream/25" aria-hidden="true" />
+              <span className="h-4 w-px bg-kisahomi-cream/25" aria-hidden="true" />
               <img
                 src="/brand/lacamo-logo.webp"
                 alt="Lacamo Organics"
-                className="h-16 w-auto object-contain drop-shadow-sm"
+                className="h-7 w-auto object-contain opacity-95"
               />
             </div>
           </div>

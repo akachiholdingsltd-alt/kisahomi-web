@@ -1,54 +1,11 @@
 import Link from 'next/link';
-import { MapPin, Users, Building2, Sprout, Truck } from 'lucide-react';
+import { MapPin, Building2, Sprout, Truck } from 'lucide-react';
 
 export const metadata = {
   title: 'About KISAHOMI — Integrated Agricultural Operations',
   description:
-    'Learn about KISAHOMI unified operations across Siaya, Kisumu, Homa Bay, and Migori Counties, our leadership departments, and anonymized outgrower network.',
+    'Learn about KISAHOMI unified regenerative operations across Siaya, Kisumu, Homa Bay, and Migori Counties and our anonymized outgrower network.',
 };
-
-const PUBLIC_DEPARTMENTS = [
-  {
-    tier: 'Executive Governance',
-    lead: 'Joint Steering Committee (JSC)',
-    scope:
-      'Strategic oversight, capital governance, county expansion, and transparent farmer & value-chain partnerships across Akachi Ventures Ltd and Lacamo Organics Ltd.',
-    highlights: [
-      'Four-county regenerative supply chain governance',
-      'End-to-end digital auditability & farm privacy protection',
-    ],
-  },
-  {
-    tier: 'Operations, Sales & Fulfilment',
-    lead: 'Ms. Otieno — Head of Operations',
-    scope:
-      'Central intake & triage of all buyer orders, service bookings, soil/leaf queries, county aggregation logistics, and Nairobi distribution & export fulfilment.',
-    highlights: [
-      'Nairobi Packaging, Distribution & Online Fulfilment Hub',
-      'County Aggregation Centres (Migori Live; Kisumu & Homa Bay Planned)',
-    ],
-  },
-  {
-    tier: 'Production & Outgrower Network',
-    lead: 'Mr. Walgwe — Head of Production',
-    scope:
-      'Regenerative agronomy standards, outgrower onboarding & vetting, soil & leaf test response, nurseries, and institutional school farming (Buzzing Safari).',
-    highlights: [
-      'Active cultivated network across Siaya & Migori (6.975 ac)',
-      'Geo-verified outgrower expansion into Kisumu & Homa Bay',
-    ],
-  },
-  {
-    tier: 'Processing, Value Addition & Data Analytics',
-    lead: 'Mr. Audi — Head of Processing & Analytics',
-    scope:
-      'KISAHOMI HQ circular processing & training hub, soil/Brix laboratory data analysis, Scan-to-Soil QR traceability, and export quality certification.',
-    highlights: [
-      'KISAHOMI HQ (30.0 ac Processing, Demo & Training Hub)',
-      'Digital lot traceability from farm -> aggregation -> HQ -> buyer',
-    ],
-  },
-];
 
 const PUBLIC_NETWORK_CLUSTERS = [
   {
@@ -167,39 +124,6 @@ export default function AboutPage() {
           </div>
         </div>
       </div>
-
-      {/* Executive Leadership */}
-      <section className="mt-16">
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          <Users className="h-4 w-4" />
-          Operational Structure
-        </div>
-        <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
-          Leadership &amp; Department Responsibilities
-        </h2>
-
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {PUBLIC_DEPARTMENTS.map((unit) => (
-            <div key={unit.tier} className="kisahomi-card p-6">
-              <span className="inline-block rounded-full bg-kisahomi-sand px-3 py-1 text-xs font-semibold text-kisahomi-forest">
-                {unit.tier}
-              </span>
-              <h3 className="mt-3 font-serif text-xl font-bold text-kisahomi-forest">
-                {unit.lead}
-              </h3>
-              <p className="mt-2 text-sm text-kisahomi-muted">{unit.scope}</p>
-              <ul className="mt-4 space-y-1.5 border-t border-kisahomi-forest/10 pt-3 text-xs text-kisahomi-ink">
-                {unit.highlights.map((line) => (
-                  <li key={line} className="flex items-start gap-2">
-                    <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-kisahomi-leaf" />
-                    <span>{line}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* Anonymized Four-County Network & Aggregation Flow */}
       <section className="mt-16">
