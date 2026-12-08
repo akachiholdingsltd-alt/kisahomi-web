@@ -31,11 +31,30 @@ export default function BuyerAccountPage() {
   const [customer, setCustomer] = useState<CustomerProfile | null>(null);
   const [orders, setOrders] = useState<BuyerOrder[]>([]);
   const [loading, setLoading] = useState(true);
+  const [payouts, setPayouts] = useState<Array<{
+    id: string;
+    payout_ref: string;
+    crop_or_product: string;
+    accepted_weight_kg: number;
+    amount_kes: number;
+    payment_method: string;
+    status: string;
+    cancel_reason: string | null;
+    farmer_confirmed_tx_code: string | null;
+    confirmed_at: string | null;
+  }>>([]);
+  const [txInputs, setTxInputs] = useState<Record<string, string>>({});
+  const [payoutMsg, setPayoutMsg] = useState<string | null>(null);
+  const [payoutErr, setPayoutErr] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadAccount() {
       if (!isSupabaseConfigured()) {
-        setLoading(false);
+        fetch('/api/v1/account/confirm-payout')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
+        .catch(() => {});
+      setLoading(false);
         return;
       }
       const supabase = createClient();
@@ -67,11 +86,42 @@ export default function BuyerAccountPage() {
         setOrders((ordData as BuyerOrder[]) || []);
       }
 
+      fetch('/api/v1/account/confirm-payout')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
+        .catch(() => {});
       setLoading(false);
     }
 
     loadAccount();
   }, [router]);
+
+
+  async function handleConfirmPayout(payoutId: string) {
+    setPayoutMsg(null);
+    setPayoutErr(null);
+    const code = (txInputs[payoutId] || '').trim();
+    if (code.length < 4) {
+      setPayoutErr('Please enter the exact M-Pesa or Bank transaction code you received.');
+      return;
+    }
+    const res = await fetch('/api/v1/account/confirm-payout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ payout_id: payoutId, tx_code: code }),
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      setPayoutErr(d.error || 'Verification failed.');
+      return;
+    }
+    setPayoutMsg(d.message || 'Receipt confirmed and transaction closed.');
+    const reload = await fetch('/api/v1/account/confirm-payout');
+    if (reload.ok) {
+      const rd = await reload.json();
+      setPayouts(rd.payouts || []);
+    }
+  }
 
   async function handleSignOut() {
     if (isSupabaseConfigured()) {
@@ -151,6 +201,88 @@ export default function BuyerAccountPage() {
           </p>
         </div>
       </div>
+
+
+      {/* Outgrower Payment Confirmation Section */}
+      {payouts.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+            Outgrower Payment Confirmations
+          </h2>
+          <p className="mt-1 text-xs text-kisahomi-muted">
+            After receiving your M-Pesa or Bank payout for delivered produce, enter the exact
+            transaction code you received and click <strong>Confirm &amp; Close</strong>.
+          </p>
+          {payoutMsg && (
+            <div className="mt-3 rounded-xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-3 text-xs font-semibold text-kisahomi-forest">
+              {payoutMsg}
+            </div>
+          )}
+          {payoutErr && (
+            <div className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+              {payoutErr}
+            </div>
+          )}
+          <div className="mt-4 space-y-3">
+            {payouts.map((p) => (
+              <div key={p.id} className="kisahomi-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-mono text-xs font-bold text-kisahomi-leaf">{p.payout_ref}</p>
+                    <p className="font-serif text-lg font-bold text-kisahomi-forest">
+                      KES {Number(p.amount_kes).toLocaleString()} ({p.payment_method})
+                    </p>
+                    <p className="text-xs text-kisahomi-muted">
+                      {p.crop_or_product} &bull; {p.accepted_weight_kg} kg accepted
+                    </p>
+                  </div>
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-bold uppercase ${
+                      p.status === 'completed'
+                        ? 'bg-emerald-100 text-emerald-800'
+                        : p.status === 'cancelled'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-amber-100 text-amber-800'
+                    }`}
+                  >
+                    {p.status}
+                  </span>
+                </div>
+                {p.status === 'open' && (
+                  <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-kisahomi-forest/10 pt-3">
+                    <input
+                      type="text"
+                      placeholder="Enter M-Pesa / Bank Tx Code received"
+                      value={txInputs[p.id] || ''}
+                      onChange={(e) =>
+                        setTxInputs((prev) => ({ ...prev, [p.id]: e.target.value.toUpperCase() }))
+                      }
+                      className="flex-1 rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs uppercase"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleConfirmPayout(p.id)}
+                      className="kisahomi-btn-primary"
+                    >
+                      Confirm Receipt &amp; Close
+                    </button>
+                  </div>
+                )}
+                {p.status === 'completed' && (
+                  <p className="mt-2 text-xs font-semibold text-emerald-700">
+                    Confirmed &amp; Closed (Code: {p.farmer_confirmed_tx_code})
+                  </p>
+                )}
+                {p.status === 'cancelled' && p.cancel_reason && (
+                  <p className="mt-2 text-xs font-semibold text-red-700">
+                    Cancelled: {p.cancel_reason}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Order History */}
       <section className="mt-10">

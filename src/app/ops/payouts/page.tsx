@@ -1,404 +1,389 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { FALLBACK_SITES } from '@/lib/fallback-data';
-import { Wallet, Printer, CheckCircle2 } from 'lucide-react';
+import { Wallet, CheckCircle2, Clock, XCircle, Send, Printer } from 'lucide-react';
 
-interface PayoutRow {
+interface PayoutTx {
   id: string;
+  payout_ref: string;
+  outgrower_name: string;
+  outgrower_email: string | null;
+  outgrower_phone: string | null;
+  aggregation_movement_code: string | null;
+  crop_or_product: string;
+  accepted_weight_kg: number;
   amount_kes: number;
-  mpesa_receipt_code: string | null;
-  status: 'pending' | 'confirmed' | 'reconciled' | 'reversed';
+  payment_method: string;
+  submitted_tx_code: string;
+  farmer_confirmed_tx_code: string | null;
+  status: 'open' | 'completed' | 'cancelled';
+  cancel_reason: string | null;
+  submitted_by_email: string;
+  confirmed_at: string | null;
+  closed_at: string | null;
   created_at: string;
-  raw_callback?: {
-    site_code?: string;
-    farm_name?: string;
-    manager_name?: string;
-    crop?: string;
-    qty_kg?: number;
-    rate_per_kg_kes?: number;
-    gross_kes?: number;
-    input_deduction_kes?: number;
-    notes?: string;
-  };
 }
 
 export default function OpsPayoutsPage() {
-  const farmSites = FALLBACK_SITES.filter((s) => s.include_in_cultivated_totals);
-  const [payouts, setPayouts] = useState<PayoutRow[]>([]);
-  const [selectedReceipt, setSelectedReceipt] = useState<PayoutRow | null>(null);
+  const [transactions, setTransactions] = useState<PayoutTx[]>([]);
+  const [counts, setCounts] = useState({
+    completed: 0,
+    open: 0,
+    cancelled: 0,
+    totalCompletedKes: 0,
+    totalOpenKes: 0,
+  });
+  const [filter, setFilter] = useState<'all' | 'open' | 'completed' | 'cancelled'>('all');
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const [form, setForm] = useState({
-    site_code: farmSites[0]?.code || 'KSH-OUT-ECHO',
-    crop: 'Dried Hibiscus (Roselle)',
-    qty_kg: '45',
-    rate_per_kg_kes: '420',
-    input_deduction_kes: '2500',
-    mpesa_receipt_code: '',
+    outgrower_name: '',
+    outgrower_email: '',
+    outgrower_phone: '',
+    aggregation_movement_code: '',
+    crop_or_product: 'Organic Dried Hibiscus (Roselle)',
+    accepted_weight_kg: '',
+    amount_kes: '',
+    payment_method: 'M-Pesa',
+    submitted_tx_code: '',
     notes: '',
   });
 
-  const activeSite = farmSites.find((s) => s.code === form.site_code) || farmSites[0];
-  const grossPreview = Math.round(Number(form.qty_kg || 0) * Number(form.rate_per_kg_kes || 0));
-  const netPreview = Math.max(0, grossPreview - Number(form.input_deduction_kes || 0));
-
-  async function loadPayouts() {
-    try {
-      const res = await fetch('/api/v1/ops/payouts');
-      if (!res.ok) return;
-      const data = await res.json();
-      const rows: PayoutRow[] = data.payouts || [];
-      setPayouts(rows);
-      if (rows.length > 0 && !selectedReceipt) {
-        setSelectedReceipt(rows[0]);
-      }
-    } catch {
-      // ignore
+  async function refresh() {
+    const res = await fetch('/api/v1/ops/payout-transactions');
+    if (res.ok) {
+      const d = await res.json();
+      setTransactions(d.transactions || []);
+      if (d.counts) setCounts(d.counts);
+      if (d.notice) setNotice(d.notice);
     }
   }
 
   useEffect(() => {
-    loadPayouts();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    refresh();
   }, []);
 
-  async function createPayout(e: React.FormEvent) {
+  async function handleSubmitPayout(e: React.FormEvent) {
     e.preventDefault();
-    if (!activeSite) return;
     setSaving(true);
     setNotice(null);
+    setError(null);
 
-    const res = await fetch('/api/v1/ops/payouts', {
+    const res = await fetch('/api/v1/ops/payout-transactions', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        site_code: activeSite.code,
-        farm_name: activeSite.name,
-        manager_name: activeSite.farm_manager_name,
-        crop: form.crop,
-        qty_kg: Number(form.qty_kg),
-        rate_per_kg_kes: Number(form.rate_per_kg_kes),
-        input_deduction_kes: Number(form.input_deduction_kes || 0),
-        mpesa_receipt_code: form.mpesa_receipt_code,
-        notes: form.notes,
+        ...form,
+        accepted_weight_kg: Number(form.accepted_weight_kg || 0),
+        amount_kes: Number(form.amount_kes || 0),
       }),
     });
+    const d = await res.json();
     setSaving(false);
-    if (res.ok) {
-      const data = await res.json();
-      setNotice(`Outgrower payout statement saved for ${activeSite.name}.`);
-      setForm({ ...form, mpesa_receipt_code: '', notes: '' });
-      if (data.payout) setSelectedReceipt(data.payout);
-      loadPayouts();
+    if (!res.ok) {
+      setError(d.error || 'Could not submit payout.');
+      return;
     }
+    setNotice(
+      `Payment ${d.payoutRef} submitted as OPEN. The farmer can now confirm receipt using transaction code ${form.submitted_tx_code.toUpperCase()} in their account to close it.`
+    );
+    setForm({
+      ...form,
+      outgrower_name: '',
+      outgrower_email: '',
+      outgrower_phone: '',
+      aggregation_movement_code: '',
+      accepted_weight_kg: '',
+      amount_kes: '',
+      submitted_tx_code: '',
+      notes: '',
+    });
+    refresh();
   }
 
-  async function markConfirmed(id: string) {
-    const res = await fetch('/api/v1/ops/payouts', {
+  async function handleCancel(tx: PayoutTx) {
+    const reason = prompt(`Enter cancellation reason for ${tx.payout_ref} (${tx.outgrower_name}):`);
+    if (!reason || reason.trim().length < 4) return;
+    const res = await fetch('/api/v1/ops/payout-transactions', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ id, status: 'confirmed' }),
+      body: JSON.stringify({ id: tx.id, cancel_reason: reason.trim() }),
     });
     if (res.ok) {
-      setPayouts((prev) => prev.map((p) => (p.id === id ? { ...p, status: 'confirmed' } : p)));
-      if (selectedReceipt?.id === id) {
-        setSelectedReceipt({ ...selectedReceipt, status: 'confirmed' });
-      }
+      setNotice(`Transaction ${tx.payout_ref} cancelled and logged.`);
+      refresh();
     }
   }
 
+  const visible =
+    filter === 'all' ? transactions : transactions.filter((t) => t.status === filter);
+
   return (
-    <div className="mx-auto max-w-6xl space-y-8">
-      <div>
-        <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Farmer Transparency &amp; Harvest Settlements
-        </p>
-        <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-          Outgrower Payouts &amp; Printable Statements
-        </h1>
-        <p className="mt-1 text-sm text-kisahomi-muted">
-          Calculate net farmer payouts after input advances for Echo-Fruits, Regina&apos;s,
-          Dorcas&apos;s, Dorothy&apos;s, and Akachi Block sub-outgrowers, and print official
-          KISAHOMI payout receipts.
-        </p>
+    <div className="mx-auto max-w-6xl space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+            Closed-Loop Outgrower Settlement &amp; Verification
+          </p>
+          <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
+            Outgrower Payouts &amp; Receipt Confirmations
+          </h1>
+          <p className="mt-1 text-sm text-kisahomi-muted">
+            Submit payment transaction codes after produce is received in good condition &amp;
+            weighed. Each payout stays <strong>Open</strong> until the farmer confirms the exact
+            transaction code on the app and clicks <strong>Close</strong>.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => window.print()}
+          className="kisahomi-btn-secondary print:hidden"
+        >
+          <Printer className="h-4 w-4" /> Print Payout Ledger
+        </button>
+      </div>
+
+      {/* Live Transaction Counters */}
+      <div className="grid gap-4 sm:grid-cols-4">
+        <div className="kisahomi-card p-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase text-emerald-700">
+            <CheckCircle2 className="h-4 w-4" /> Completed
+          </div>
+          <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+            {counts.completed}
+          </p>
+          <p className="mt-0.5 text-xs text-kisahomi-muted">
+            KES {counts.totalCompletedKes.toLocaleString()} confirmed
+          </p>
+        </div>
+
+        <div className="kisahomi-card p-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase text-amber-700">
+            <Clock className="h-4 w-4" /> Open (Awaiting Farmer)
+          </div>
+          <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">{counts.open}</p>
+          <p className="mt-0.5 text-xs text-kisahomi-muted">
+            KES {counts.totalOpenKes.toLocaleString()} pending close
+          </p>
+        </div>
+
+        <div className="kisahomi-card p-5">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase text-red-700">
+            <XCircle className="h-4 w-4" /> Cancelled
+          </div>
+          <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
+            {counts.cancelled}
+          </p>
+          <p className="mt-0.5 text-xs text-kisahomi-muted">With logged reasons</p>
+        </div>
+
+        <div className="rounded-2xl bg-kisahomi-forest p-5 text-kisahomi-cream shadow-sm">
+          <div className="flex items-center gap-2 text-xs font-bold uppercase text-kisahomi-gold">
+            <Wallet className="h-4 w-4" /> Total Transactions
+          </div>
+          <p className="mt-2 font-serif text-3xl font-bold">{transactions.length}</p>
+          <p className="mt-0.5 text-xs text-kisahomi-cream/80">100% audit-trailed</p>
+        </div>
       </div>
 
       {notice && (
-        <div className="flex items-center gap-2 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
-          <CheckCircle2 className="h-4 w-4 text-kisahomi-leaf" />
+        <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
           {notice}
+        </div>
+      )}
+      {error && (
+        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          {error}
         </div>
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Create Statement Form */}
-        <form onSubmit={createPayout} className="kisahomi-card space-y-4 p-6 lg:col-span-7 print:hidden">
+        {/* Submit Payment Form */}
+        <form
+          onSubmit={handleSubmitPayout}
+          className="kisahomi-card space-y-3 p-6 lg:col-span-5 print:hidden"
+        >
           <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
-            <Wallet className="h-5 w-5 text-kisahomi-leaf" />
-            Generate Outgrower Payout Statement
+            <Send className="h-5 w-5 text-kisahomi-leaf" /> Submit Outgrower Payment
           </h2>
-
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                Farm / Outgrower Site
-              </label>
-              <select
-                value={form.site_code}
-                onChange={(e) => setForm({ ...form, site_code: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-              >
-                {farmSites.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name} — Manager: {s.farm_manager_name} ({s.county})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">Crop Delivered</label>
-              <input
-                type="text"
-                required
-                value={form.crop}
-                onChange={(e) => setForm({ ...form, crop: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                Delivered Weight (kg)
-              </label>
-              <input
-                type="number"
-                step="0.5"
-                min="0.5"
-                required
-                value={form.qty_kg}
-                onChange={(e) => setForm({ ...form, qty_kg: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                Farmgate Rate (KES / kg)
-              </label>
-              <input
-                type="number"
-                min="1"
-                required
-                value={form.rate_per_kg_kes}
-                onChange={(e) => setForm({ ...form, rate_per_kg_kes: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                Input Advance Deduction (KES)
-              </label>
-              <input
-                type="number"
-                min="0"
-                value={form.input_deduction_kes}
-                onChange={(e) => setForm({ ...form, input_deduction_kes: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                M-Pesa Reference Code (Optional — marks Paid immediately)
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. SL74K9P2Q1"
-                value={form.mpesa_receipt_code}
-                onChange={(e) => setForm({ ...form, mpesa_receipt_code: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-sm uppercase"
-              />
-            </div>
+          <input
+            type="text"
+            required
+            placeholder="Farmer / Outgrower Full Name"
+            value={form.outgrower_name}
+            onChange={(e) => setForm({ ...form, outgrower_name: e.target.value })}
+            className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+          />
+          <div className="grid grid-cols-2 gap-3">
+            <input
+              type="email"
+              required
+              placeholder="Farmer Account Email"
+              value={form.outgrower_email}
+              onChange={(e) => setForm({ ...form, outgrower_email: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="tel"
+              placeholder="M-Pesa Phone (+254...)"
+              value={form.outgrower_phone}
+              onChange={(e) => setForm({ ...form, outgrower_phone: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
           </div>
-
-          <div className="flex items-center justify-between rounded-2xl bg-kisahomi-forest px-5 py-3.5 text-kisahomi-cream">
-            <div>
-              <p className="text-[11px] uppercase tracking-wider text-kisahomi-gold">
-                Net Farmer Payout
-              </p>
-              <p className="text-xs text-kisahomi-cream/80">
-                Gross KES {grossPreview.toLocaleString()} &minus; KES{' '}
-                {Number(form.input_deduction_kes || 0).toLocaleString()} inputs
-              </p>
-            </div>
-            <p className="font-serif text-2xl font-bold">KES {netPreview.toLocaleString()}</p>
+          <div className="grid grid-cols-2 gap-3">
+            <input
+              type="text"
+              required
+              placeholder="Crop / Produce Delivered"
+              value={form.crop_or_product}
+              onChange={(e) => setForm({ ...form, crop_or_product: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="text"
+              placeholder="Aggregation Receipt # (e.g. AGG-...)"
+              value={form.aggregation_movement_code}
+              onChange={(e) => setForm({ ...form, aggregation_movement_code: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs"
+            />
           </div>
-
-          <button type="submit" disabled={saving} className="kisahomi-btn-primary">
-            {saving ? 'Saving...' : 'Save & Generate Printable Receipt'}
+          <div className="grid grid-cols-2 gap-3">
+            <input
+              type="number"
+              step="0.1"
+              required
+              placeholder="Accepted Weight (kg)"
+              value={form.accepted_weight_kg}
+              onChange={(e) => setForm({ ...form, accepted_weight_kg: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+            />
+            <input
+              type="number"
+              required
+              placeholder="Amount Paid (KES)"
+              value={form.amount_kes}
+              onChange={(e) => setForm({ ...form, amount_kes: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <select
+              value={form.payment_method}
+              onChange={(e) => setForm({ ...form, payment_method: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold"
+            >
+              <option value="M-Pesa">M-Pesa</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+            </select>
+            <input
+              type="text"
+              required
+              placeholder="Transaction Code (e.g. UCD81K9P2L)"
+              value={form.submitted_tx_code}
+              onChange={(e) =>
+                setForm({ ...form, submitted_tx_code: e.target.value.toUpperCase() })
+              }
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs uppercase"
+            />
+          </div>
+          <button type="submit" disabled={saving} className="kisahomi-btn-primary w-full">
+            {saving ? 'Submitting...' : 'Submit Payment (Open for Farmer Confirmation)'}
           </button>
         </form>
 
-        {/* Printable Farmer Payout Receipt */}
-        <div className="kisahomi-card p-6 lg:col-span-5">
-          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-            Official Farmer Payout Receipt
-          </p>
-          {selectedReceipt ? (
-            <div className="mt-4 rounded-2xl border border-kisahomi-forest/20 bg-white p-5">
-              <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
-                <div className="flex items-center gap-2">
-                  <img
-                    src="/brand/kisahomi-logo.webp"
-                    alt="KISAHOMI"
-                    className="h-10 w-10 object-contain"
-                  />
-                  <div>
-                    <p className="font-serif text-sm font-bold text-kisahomi-forest">KISAHOMI</p>
-                    <p className="text-[10px] text-kisahomi-muted">Outgrower Harvest Statement</p>
-                  </div>
-                </div>
-                <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-[11px] font-bold uppercase text-kisahomi-forest">
-                  {selectedReceipt.status}
-                </span>
-              </div>
+        {/* Transaction Ledger */}
+        <div className="kisahomi-card p-6 lg:col-span-7">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+              Payout Transactions ({visible.length})
+            </h2>
+            <div className="flex gap-1.5 print:hidden">
+              {(['all', 'open', 'completed', 'cancelled'] as const).map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  onClick={() => setFilter(f)}
+                  className={`rounded-lg px-2.5 py-1 text-[11px] font-bold capitalize ${
+                    filter === f
+                      ? 'bg-kisahomi-forest text-white'
+                      : 'bg-kisahomi-cream text-kisahomi-forest'
+                  }`}
+                >
+                  {f}
+                </button>
+              ))}
+            </div>
+          </div>
 
-              <div className="mt-4 space-y-2 text-xs text-kisahomi-ink">
-                <div className="flex justify-between">
-                  <span className="text-kisahomi-muted">Farm / Site</span>
-                  <span className="font-semibold">{selectedReceipt.raw_callback?.farm_name}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-kisahomi-muted">Manager / Farmer</span>
-                  <span className="font-semibold">
-                    {selectedReceipt.raw_callback?.manager_name}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-kisahomi-muted">Crop &amp; Weight</span>
-                  <span className="font-semibold">
-                    {selectedReceipt.raw_callback?.crop} ({selectedReceipt.raw_callback?.qty_kg} kg)
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-kisahomi-muted">Gross Harvest Value</span>
-                  <span>
-                    KES {Number(selectedReceipt.raw_callback?.gross_kes || 0).toLocaleString()}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-kisahomi-muted">Input Advance Deduction</span>
-                  <span>
-                    &minus; KES{' '}
-                    {Number(
-                      selectedReceipt.raw_callback?.input_deduction_kes || 0
-                    ).toLocaleString()}
-                  </span>
-                </div>
-                <div className="flex justify-between border-t border-kisahomi-forest/15 pt-2 text-sm font-bold text-kisahomi-forest">
-                  <span>Net Payout</span>
-                  <span>KES {Number(selectedReceipt.amount_kes).toLocaleString()}</span>
-                </div>
-                {selectedReceipt.mpesa_receipt_code && (
-                  <div className="flex justify-between text-[11px] text-kisahomi-leaf">
-                    <span>M-Pesa Receipt</span>
-                    <span className="font-mono font-bold">
-                      {selectedReceipt.mpesa_receipt_code}
+          <div className="mt-4 space-y-2.5">
+            {visible.length === 0 ? (
+              <p className="rounded-xl bg-kisahomi-cream p-6 text-center text-xs text-kisahomi-muted">
+                No transactions in this status.
+              </p>
+            ) : (
+              visible.map((t) => (
+                <div
+                  key={t.id}
+                  className="rounded-xl border border-kisahomi-forest/10 bg-kisahomi-cream p-4 text-xs"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono font-bold text-kisahomi-forest">{t.payout_ref}</span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${
+                        t.status === 'completed'
+                          ? 'bg-emerald-100 text-emerald-800'
+                          : t.status === 'cancelled'
+                            ? 'bg-red-100 text-red-700'
+                            : 'bg-amber-100 text-amber-800'
+                      }`}
+                    >
+                      {t.status}
                     </span>
                   </div>
-                )}
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2 print:hidden">
-                <button
-                  type="button"
-                  onClick={() => window.print()}
-                  className="kisahomi-btn-primary px-3.5 py-2 text-xs"
-                >
-                  <Printer className="h-3.5 w-3.5" /> Print Receipt
-                </button>
-                {selectedReceipt.status === 'pending' && (
-                  <button
-                    type="button"
-                    onClick={() => markConfirmed(selectedReceipt.id)}
-                    className="kisahomi-btn-secondary px-3.5 py-2 text-xs"
-                  >
-                    Mark Paid
-                  </button>
-                )}
-              </div>
-            </div>
-          ) : (
-            <p className="mt-6 text-xs text-kisahomi-muted">
-              Save a payout statement on the left to preview and print the receipt.
-            </p>
-          )}
-        </div>
-      </div>
-
-      {/* Payout History */}
-      <section className="overflow-hidden rounded-2xl border border-kisahomi-forest/15 bg-white print:hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-kisahomi-forest/10 text-left text-sm">
-            <thead className="bg-kisahomi-sand/70 text-xs font-semibold uppercase text-kisahomi-forest">
-              <tr>
-                <th className="px-4 py-3">Date &amp; Farm</th>
-                <th className="px-4 py-3">Crop &amp; Weight</th>
-                <th className="px-4 py-3 text-right">Net Payout</th>
-                <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3 text-right">Receipt</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-kisahomi-forest/10">
-              {payouts.length === 0 ? (
-                <tr>
-                  <td colSpan={5} className="px-4 py-8 text-center text-xs text-kisahomi-muted">
-                    No outgrower payouts logged yet.
-                  </td>
-                </tr>
-              ) : (
-                payouts.map((p) => (
-                  <tr key={p.id} className="hover:bg-kisahomi-cream/40">
-                    <td className="px-4 py-3">
-                      <p className="font-semibold text-kisahomi-forest">
-                        {p.raw_callback?.farm_name || 'Outgrower'}
-                      </p>
-                      <p className="text-xs text-kisahomi-muted">
-                        {p.raw_callback?.manager_name} &bull;{' '}
-                        {new Date(p.created_at).toLocaleDateString()}
-                      </p>
-                    </td>
-                    <td className="px-4 py-3 text-xs">
-                      {p.raw_callback?.crop} ({p.raw_callback?.qty_kg} kg)
-                    </td>
-                    <td className="px-4 py-3 text-right font-semibold text-kisahomi-forest">
-                      KES {Number(p.amount_kes).toLocaleString()}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-xs font-semibold capitalize text-kisahomi-forest">
-                        {p.status}
+                  <p className="mt-1 text-sm font-bold text-kisahomi-forest">
+                    {t.outgrower_name} — KES {Number(t.amount_kes).toLocaleString()} ({t.payment_method})
+                  </p>
+                  <p className="mt-0.5 text-kisahomi-muted">
+                    {t.crop_or_product} ({t.accepted_weight_kg} kg) &bull; Tx Code:{' '}
+                    <strong className="font-mono text-kisahomi-forest">{t.submitted_tx_code}</strong>
+                    {t.aggregation_movement_code ? ` • Receipt: ${t.aggregation_movement_code}` : ''}
+                  </p>
+                  {t.status === 'completed' && t.confirmed_at && (
+                    <p className="mt-1 font-semibold text-emerald-700">
+                      Farmer confirmed code {t.farmer_confirmed_tx_code} &amp; closed on{' '}
+                      {new Date(t.confirmed_at).toLocaleString()}
+                    </p>
+                  )}
+                  {t.status === 'cancelled' && t.cancel_reason && (
+                    <p className="mt-1 font-semibold text-red-700">
+                      Cancelled Reason: {t.cancel_reason}
+                    </p>
+                  )}
+                  {t.status === 'open' && (
+                    <div className="mt-2 flex items-center justify-between print:hidden">
+                      <span className="text-[11px] text-amber-800">
+                        Waiting for farmer ({t.outgrower_email || 'no email'}) to confirm code &amp;
+                        close
                       </span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
                       <button
                         type="button"
-                        onClick={() => setSelectedReceipt(p)}
-                        className="text-xs font-bold text-kisahomi-leaf hover:text-kisahomi-forest"
+                        onClick={() => handleCancel(t)}
+                        className="rounded-lg bg-red-50 px-2.5 py-1 text-[11px] font-bold text-red-700 hover:bg-red-100"
                       >
-                        View Receipt
+                        Cancel with Reason
                       </button>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
+          </div>
         </div>
-      </section>
+      </div>
     </div>
   );
 }

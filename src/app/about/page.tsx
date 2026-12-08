@@ -4,40 +4,24 @@ import { MapPin, Building2, Sprout, Truck } from 'lucide-react';
 export const metadata = {
   title: 'About KISAHOMI — Integrated Agricultural Operations',
   description:
-    'Learn about KISAHOMI unified regenerative operations across Siaya, Kisumu, Homa Bay, and Migori Counties and our anonymized outgrower network.',
+    'Learn about KISAHOMI unified regenerative operations across Siaya, Kisumu, Homa Bay, and Migori Counties and our KISAHOMI Farm Sites network.',
 };
 
 const PUBLIC_NETWORK_CLUSTERS = [
   {
-    label: 'KISAHOMI HQ',
-    category: 'HQ / Processing Hub',
-    county: 'Siaya County',
-    role: 'Central processing, soil & leaf lab, demonstration & training hub (excluded from cultivated totals)',
-    acreage: '30.000 ac',
-    cultivated: false,
-  },
-  {
-    label: 'KISAHOMI OUTGROWER — Siaya Core Block',
+    label: 'KISAHOMI FARM SITES — Siaya County',
     category: 'Cultivated Network',
     county: 'Siaya County',
-    role: '4 active regenerative production blocks including Buzzing Safari institutional school pilot',
-    acreage: '0.875 ac',
+    role: 'Active regenerative production sites including the Buzzing Safari institutional school farming pilot',
+    acreage: '5.475 Acres',
     cultivated: true,
   },
   {
-    label: 'KISAHOMI OUTGROWER — Siaya Outgrower Cluster',
-    category: 'Cultivated Network',
-    county: 'Siaya County',
-    role: 'Verified regenerative outgrower partner farms supplying botanicals, tubers & indigenous greens',
-    acreage: '4.600 ac',
-    cultivated: true,
-  },
-  {
-    label: 'KISAHOMI OUTGROWER — Migori Outgrower Cluster',
+    label: 'KISAHOMI FARM SITES — Migori County',
     category: 'Cultivated Network',
     county: 'Migori County (Uriri)',
-    role: 'Verified regenerative outgrower partner farms feeding the Migori County Aggregation Centre',
-    acreage: '1.500 ac',
+    role: 'Active regenerative production sites feeding the Migori County Aggregation Centre',
+    acreage: '1.500 Acres',
     cultivated: true,
   },
   {
@@ -52,8 +36,16 @@ const PUBLIC_NETWORK_CLUSTERS = [
     label: 'Kisumu & Homa Bay Aggregation Centres',
     category: 'Planned Expansion Hubs',
     county: 'Kisumu & Homa Bay',
-    role: 'Upcoming county aggregation hubs — currently vetting & onboarding new outgrowers',
+    role: 'Upcoming county aggregation hubs — currently vetting & onboarding new partner farms',
     acreage: 'Onboarding',
+    cultivated: false,
+  },
+  {
+    label: 'KISAHOMI HQ',
+    category: 'Processing & Training Hub',
+    county: 'Siaya County',
+    role: 'Central processing, soil & leaf lab, demonstration & training hub',
+    acreage: 'Central Hub',
     cultivated: false,
   },
   {
@@ -81,10 +73,11 @@ export default function AboutPage() {
           KISAHOMI operates as a single integrated agricultural enterprise powered by{' '}
           <strong className="text-kisahomi-forest">Akachi Produce &amp; Supplies</strong> and{' '}
           <strong className="text-kisahomi-forest">Lacamo Organics</strong>. By uniting
-          permaculture and syntropic production, county aggregation centres, processing at{' '}
-          <strong className="text-kisahomi-forest">KISAHOMI HQ</strong>, and fulfilment through
-          Nairobi, we deliver traceable, nutrient-dense foods and organic farm inputs across Kenya
-          and export markets.
+          permaculture and syntropic production across our{' '}
+          <strong className="text-kisahomi-forest">KISAHOMI Farm Sites</strong>, county aggregation
+          centres, processing at <strong className="text-kisahomi-forest">KISAHOMI HQ</strong>,
+          and fulfilment through Nairobi, we deliver traceable, nutrient-dense foods and organic
+          farm inputs across Kenya and export markets.
         </p>
       </div>
 
@@ -101,7 +94,7 @@ export default function AboutPage() {
               Akachi Produce &amp; Supplies
             </h2>
             <p className="mt-1 text-sm text-kisahomi-muted">
-              Farm-block production, regenerative nursery systems, institutional school farming
+              Regenerative farm production, certified nursery systems, institutional school farming
               (Buzzing Safari), and regional input distribution.
             </p>
           </div>
@@ -118,53 +111,44 @@ export default function AboutPage() {
               Lacamo Organics
             </h2>
             <p className="mt-1 text-sm text-kisahomi-muted">
-              KISAHOMI HQ (30 acres) circular processing, demonstration &amp; training hub, value
-              addition, and soil/Brix data analytics.
+              KISAHOMI HQ circular processing, demonstration &amp; training hub, value addition,
+              and soil/Brix data analytics.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Anonymized Four-County Network & Aggregation Flow */}
+      {/* Unified Four-County Network & Aggregation Flow */}
       <section className="mt-16">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
           <MapPin className="h-4 w-4" />
           Four-County Supply Chain &amp; Privacy-Protected Network
         </div>
         <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
-          Active Cultivated Footprint &amp; Aggregation Centres
+          KISAHOMI Farm Sites &amp; Regional Aggregation Hubs
         </h2>
         <p className="mt-2 max-w-3xl text-sm text-kisahomi-muted">
-          To protect farmer privacy and security, individual outgrower farm names and farm manager
-          identities are never published publicly. All verified member farms appear as{' '}
-          <strong className="text-kisahomi-forest">KISAHOMI OUTGROWER</strong> across our network
-          and satellite map.
+          To protect farm owner and manager privacy, all participating farms across our network
+          operate publicly as one unified <strong className="text-kisahomi-forest">KISAHOMI FARM SITES</strong> network.
         </p>
 
-        <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="kisahomi-card p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-              KISAHOMI Core Farm Blocks
-            </p>
-            <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">0.875 ac</p>
-            <p className="mt-1 text-xs text-kisahomi-muted">4 active sites in Siaya County</p>
-          </div>
-          <div className="kisahomi-card p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-              Verified Outgrower Farms
-            </p>
-            <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">6.100 ac</p>
-            <p className="mt-1 text-xs text-kisahomi-muted">
-              Siaya &amp; Migori (expanding to Kisumu &amp; Homa Bay)
-            </p>
-          </div>
-          <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-forest p-5 text-kisahomi-cream shadow-sm">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-forest p-6 text-kisahomi-cream shadow-sm">
             <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-gold">
-              Total Active Cultivated Acreage
+              Total Acreage Under Cultivation
             </p>
-            <p className="mt-1 font-serif text-3xl font-bold">6.975 ac</p>
+            <p className="mt-1 font-serif text-4xl font-bold">6.975 Acres</p>
             <p className="mt-1 text-xs text-kisahomi-cream/80">
-              Excludes 30-acre KISAHOMI HQ (Processing, Demo &amp; Training)
+              Unified KISAHOMI Farm Sites across Siaya &amp; Migori (expanding to Kisumu &amp; Homa Bay)
+            </p>
+          </div>
+          <div className="kisahomi-card p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
+              Connected Operating Footprint
+            </p>
+            <p className="mt-1 font-serif text-4xl font-bold text-kisahomi-forest">4 Counties + Nairobi</p>
+            <p className="mt-1 text-xs text-kisahomi-muted">
+              Siaya, Kisumu, Homa Bay &amp; Migori production connected to Nairobi distribution &amp; export
             </p>
           </div>
         </div>
@@ -219,10 +203,10 @@ export default function AboutPage() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-kisahomi-forest/15 bg-kisahomi-cream p-5">
           <p className="text-sm text-kisahomi-forest">
             Farming in <strong>Siaya, Kisumu, Homa Bay, or Migori</strong>? Apply to join the
-            KISAHOMI Outgrower Network and unlock 30% off seedlings &amp; 15% off inputs.
+            KISAHOMI Farm Sites network and unlock 30% off seedlings &amp; 15% off inputs.
           </p>
           <Link href="/signup" className="kisahomi-btn-primary">
-            Apply as Outgrower
+            Apply to Join Network
           </Link>
         </div>
       </section>

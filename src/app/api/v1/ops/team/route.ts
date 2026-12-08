@@ -36,6 +36,7 @@ const PatchStaffSchema = z.object({
   app_role: z.enum(ROLES),
   department: z.enum(['executive', 'operations_sales', 'production', 'processing_analytics']),
   is_active: z.boolean(),
+  pause_reason: z.string().nullable().optional(),
 });
 
 async function requireSuperAdmin() {
@@ -70,10 +71,19 @@ export async function GET() {
 
     if (!isAdminSupabaseConfigured()) return NextResponse.json({ members: [] });
     const admin = createAdminClient();
-    const { data, error } = await admin
+    let { data, error } = await admin
       .from('profiles')
-      .select('id, email, display_name, phone, org_entity, app_role, department, must_change_password, is_active, created_at')
+      .select('id, email, display_name, phone, org_entity, app_role, department, must_change_password, is_active, pause_reason, paused_at, created_at')
       .order('created_at', { ascending: true });
+
+    if (error && error.message.includes('pause_reason')) {
+      const retry = await admin
+        .from('profiles')
+        .select('id, email, display_name, phone, org_entity, app_role, department, must_change_password, is_active, created_at')
+        .order('created_at', { ascending: true });
+      data = retry.data as typeof data;
+      error = retry.error;
+    }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     return NextResponse.json({ members: data || [] });
@@ -169,18 +179,30 @@ export async function PATCH(request: Request) {
 
     const body = await request.json();
     const parsed = PatchStaffSchema.safeParse(body);
-    if (!parsed.success) return NextResponse.json({ error: 'Invalid role update.' }, { status: 400 });
+    if (!parsed.success) return NextResponse.json({ error: 'Invalid user update.' }, { status: 400 });
 
     if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
     const admin = createAdminClient();
-    const { error } = await admin
-      .from('profiles')
-      .update({
-        app_role: parsed.data.app_role,
-        department: parsed.data.department,
-        is_active: parsed.data.is_active,
-      })
-      .eq('id', parsed.data.id);
+    const updatePayload: Record<string, unknown> = {
+      app_role: parsed.data.app_role,
+      department: parsed.data.department,
+      is_active: parsed.data.is_active,
+      pause_reason: parsed.data.is_active ? null : parsed.data.pause_reason || 'Paused by Super Admin',
+      paused_at: parsed.data.is_active ? null : new Date().toISOString(),
+    };
+
+    let { error } = await admin.from('profiles').update(updatePayload).eq('id', parsed.data.id);
+    if (error && error.message.includes('pause_reason')) {
+      const retry = await admin
+        .from('profiles')
+        .update({
+          app_role: parsed.data.app_role,
+          department: parsed.data.department,
+          is_active: parsed.data.is_active,
+        })
+        .eq('id', parsed.data.id);
+      error = retry.error;
+    }
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
@@ -188,12 +210,56 @@ export async function PATCH(request: Request) {
       actorId: gate.user.id,
       actorEmail: gate.user.email || 'admin',
       actorRole: gate.role,
-      action: 'update_staff_role',
+      action: parsed.data.is_active ? 'update_or_resume_staff' : 'pause_staff_account',
       resourceType: 'profiles',
       resourceId: parsed.data.id,
       severity: 'warning',
       ipAddress: getClientIp(request),
-      metadata: { new_role: parsed.data.app_role, is_active: parsed.data.is_active },
+      metadata: {
+        new_role: parsed.data.app_role,
+        is_active: parsed.data.is_active,
+        pause_reason: parsed.data.pause_reason || null,
+      },
+    });
+
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Server error' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function DELETE(request: Request) {
+  try {
+    const gate = await requireSuperAdmin();
+    if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+    const reason = searchParams.get('reason') || 'Removed by Super Admin';
+    if (!id) return NextResponse.json({ error: 'User ID required.' }, { status: 400 });
+    if (id === gate.user.id) {
+      return NextResponse.json({ error: 'You cannot delete your own Super Admin account.' }, { status: 400 });
+    }
+
+    if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
+    const admin = createAdminClient();
+
+    await admin.from('profiles').delete().eq('id', id);
+    await admin.auth.admin.deleteUser(id).catch(() => {});
+
+    await logAuditEvent({
+      actorId: gate.user.id,
+      actorEmail: gate.user.email || 'admin',
+      actorRole: gate.role,
+      action: 'remove_staff_account',
+      resourceType: 'profiles',
+      resourceId: id,
+      severity: 'critical',
+      ipAddress: getClientIp(request),
+      metadata: { reason },
     });
 
     return NextResponse.json({ ok: true });

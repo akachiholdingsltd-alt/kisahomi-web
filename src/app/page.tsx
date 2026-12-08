@@ -59,18 +59,12 @@ export default function HomePage() {
                 alt="KISAHOMI Emblem"
                 className="mx-auto h-72 w-72 object-contain sm:h-80 sm:w-80"
               />
-              <div className="mt-4 grid grid-cols-3 gap-2 border-t border-kisahomi-forest/10 pt-4 text-left">
+              <div className="mt-4 grid grid-cols-2 gap-4 border-t border-kisahomi-forest/10 pt-4 text-left">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-kisahomi-muted">
-                    Cultivated
+                    Total Under Cultivation
                   </p>
-                  <p className="font-serif text-lg font-bold text-kisahomi-forest">6.975 ac</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-kisahomi-muted">
-                    HQ Hub
-                  </p>
-                  <p className="font-serif text-lg font-bold text-kisahomi-forest">30 ac</p>
+                  <p className="font-serif text-lg font-bold text-kisahomi-forest">6.975 Acres</p>
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-kisahomi-muted">
@@ -284,44 +278,39 @@ export default function HomePage() {
               <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
                 <div>
                   <p className="font-semibold text-kisahomi-forest">
-                    KISAHOMI Farm Sites (Akachi Block)
+                    KISAHOMI FARM SITES
                   </p>
                   <p className="text-xs text-kisahomi-muted">
-                    4 Active KISAHOMI Core Blocks (Siaya County)
+                    Unified regenerative farms across Siaya &amp; Migori (expanding to Kisumu &amp; Homa Bay)
                   </p>
                 </div>
-                <span className="font-serif text-lg font-bold text-kisahomi-forest">0.875 ac</span>
+                <span className="font-serif text-lg font-bold text-kisahomi-forest">
+                  6.975 Acres
+                </span>
               </div>
-              <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
+              <div className="flex items-center justify-between rounded-xl bg-kisahomi-forest px-4 py-3.5 text-kisahomi-cream">
                 <div>
-                  <p className="font-semibold text-kisahomi-forest">Outgrower Partner Farms</p>
-                  <p className="text-xs text-kisahomi-muted">
-                    Verified KISAHOMI OUTGROWER Farms (Siaya &amp; Migori)
+                  <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-gold">
+                    Total Acreage Under Cultivation
+                  </p>
+                  <p className="mt-0.5 text-xs text-kisahomi-cream/80">
+                    100% regenerative, traceable &amp; soil-verified KISAHOMI Farm Sites
                   </p>
                 </div>
-                <span className="font-serif text-lg font-bold text-kisahomi-forest">6.100 ac</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-kisahomi-forest/10 pb-3">
-                <div>
-                  <p className="font-semibold text-kisahomi-leaf">
-                    Total Active Cultivated Acreage
-                  </p>
-                  <p className="text-xs text-kisahomi-muted">
-                    Tracked across Siaya &amp; Migori (Kisumu &amp; Homa Bay expanding)
-                  </p>
-                </div>
-                <span className="font-serif text-xl font-bold text-kisahomi-leaf">6.975 ac</span>
+                <span className="font-serif text-2xl font-bold text-white">6.975 Acres</span>
               </div>
               <div className="flex items-center justify-between rounded-xl bg-kisahomi-sand/70 px-4 py-3">
                 <div>
                   <p className="text-sm font-semibold text-kisahomi-forest">
-                    KISAHOMI HQ
+                    Regional Aggregation &amp; Distribution
                   </p>
                   <p className="text-xs text-kisahomi-muted">
-                    Processing, Demonstration &amp; Training Site (Not counted in cultivated totals)
+                    Migori Aggregation Hub (Uriri), KISAHOMI HQ &amp; Nairobi Fulfilment Hub
                   </p>
                 </div>
-                <span className="text-sm font-bold text-kisahomi-muted">30.0 ac</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-kisahomi-forest">
+                  4 + NBO
+                </span>
               </div>
             </div>
           </div>

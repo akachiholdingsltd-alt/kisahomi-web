@@ -21,6 +21,7 @@ import {
   Shield,
   Truck,
   ShieldAlert,
+  Tag,
   LogOut,
   ExternalLink,
 } from 'lucide-react';
@@ -39,6 +40,7 @@ const OPS_NAV = [
   { href: '/ops/payouts', label: 'Farmer Payouts', icon: Wallet },
   { href: '/ops/finance', label: 'Finance & Periods', icon: Receipt },
   { href: '/ops/governance', label: 'Profit Share & JSC', icon: Scale },
+  { href: '/ops/catalog', label: 'Catalog & Coupons', icon: Tag },
   { href: '/ops/team', label: 'Team & Roles', icon: Shield },
   { href: '/ops/audit', label: 'Security & Audit', icon: ShieldAlert },
 ];

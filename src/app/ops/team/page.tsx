@@ -15,6 +15,7 @@ interface StaffMember {
   department: string;
   must_change_password: boolean;
   is_active: boolean;
+  pause_reason?: string | null;
 }
 
 const ALL_ROLES = [
@@ -102,6 +103,45 @@ export default function OpsTeamPage() {
       setMembers((prev) => prev.map((m) => (m.id === member.id ? { ...m, app_role: newRole } : m)));
       setNotice(`Updated ${member.display_name} to ${newRole.replaceAll('_', ' ')} (logged in audit trail).`);
     }
+  }
+
+
+  async function handleTogglePause(member: StaffMember) {
+    let reason: string | null = null;
+    if (member.is_active) {
+      reason = prompt(`Enter reason for pausing ${member.display_name}:`);
+      if (!reason || reason.trim().length < 3) return;
+    }
+    const res = await fetch('/api/v1/ops/team', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: member.id,
+        app_role: member.app_role || 'read_only',
+        department: member.department || 'operations_sales',
+        is_active: !member.is_active,
+        pause_reason: reason,
+      }),
+    });
+    if (res.ok) {
+      setNotice(member.is_active ? `Paused ${member.display_name} (${reason}).` : `Resumed ${member.display_name}.`);
+      refresh();
+    }
+  }
+
+  async function handleRemoveUser(member: StaffMember) {
+    const reason = prompt(`Type a reason to permanently REMOVE ${member.display_name} (${member.email}):`);
+    if (!reason || reason.trim().length < 3) return;
+    const res = await fetch(`/api/v1/ops/team?id=${member.id}&reason=${encodeURIComponent(reason)}`, {
+      method: 'DELETE',
+    });
+    const d = await res.json();
+    if (!res.ok) {
+      setError(d.error || 'Could not remove user.');
+      return;
+    }
+    setNotice(`Removed ${member.display_name} and logged in Security Audit Trail.`);
+    refresh();
   }
 
   return (
@@ -250,11 +290,24 @@ export default function OpsTeamPage() {
                 className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-kisahomi-cream px-4 py-3 text-sm"
               >
                 <div>
-                  <p className="font-semibold text-kisahomi-forest">{m.display_name}</p>
+                  <p className="font-semibold text-kisahomi-forest">
+                    {m.display_name}{' '}
+                    {!m.is_active && (
+                      <span className="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-800">
+                        Paused
+                      </span>
+                    )}
+                  </p>
                   <p className="text-xs text-kisahomi-muted">
                     {m.email} &bull; {m.department?.replaceAll('_', ' ') || 'team'}
                   </p>
+                  {!m.is_active && m.pause_reason && (
+                    <p className="mt-0.5 text-[11px] font-medium text-amber-800">
+                      Pause reason: {m.pause_reason}
+                    </p>
+                  )}
                 </div>
+                <div className="flex flex-wrap items-center gap-1.5">
                 <select
                   value={m.app_role || 'read_only'}
                   onChange={(e) => handleRoleChange(m, e.target.value)}
@@ -266,6 +319,23 @@ export default function OpsTeamPage() {
                     </option>
                   ))}
                 </select>
+                <button
+                  type="button"
+                  onClick={() => handleTogglePause(m)}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-bold ${
+                    m.is_active ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'
+                  }`}
+                >
+                  {m.is_active ? 'Pause' : 'Resume'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveUser(m)}
+                  className="rounded-lg bg-red-50 px-2 py-1 text-[11px] font-bold text-red-700 hover:bg-red-100"
+                >
+                  Remove
+                </button>
+                </div>
               </div>
             ))}
           </div>
