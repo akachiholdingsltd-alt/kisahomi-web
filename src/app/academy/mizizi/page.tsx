@@ -2,9 +2,9 @@ import { Suspense } from 'react';
 import MiziziAtlasClient from '@/components/MiziziAtlasClient';
 
 export const metadata = {
-  title: 'MIZIZI YA KENYA — 3D Kenyan Ethnobotanical Tree & Shrub Atlas | KISAHOMI Academy',
+  title: 'MIZIZI YA KENYA — Visual Library of Kenyan Trees & Shrubs | KISAHOMI Academy',
   description:
-    'Explore Kenya in 360° 3D terrain and discover iconic Kenyan trees and shrubs across 42 Kenyan languages, traditional uses, and commercial value potential.',
+    'Exhaustive visual ethnobotanical library of Kenya’s iconic trees and shrubs across 42 Kenyan languages—with full botanical descriptions, ecology, propagation, traditional uses, and commercial value potential.',
 };
 
 export default function MiziziPage() {
@@ -12,7 +12,7 @@ export default function MiziziPage() {
     <Suspense
       fallback={
         <div className="mx-auto max-w-6xl px-4 py-16 text-center text-sm text-kisahomi-muted">
-          Loading Mizizi ya Kenya 3D Atlas...
+          Loading Mizizi ya Kenya Visual Library...
         </div>
       }
     >

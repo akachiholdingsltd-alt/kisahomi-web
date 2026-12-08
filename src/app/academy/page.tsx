@@ -112,11 +112,10 @@ export default async function AcademyPage() {
               One Land &bull; Many Tongues &bull; Shared Roots
             </span>
             <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">
-              MIZIZI YA KENYA &mdash; 3D Kenya Trees &amp; Shrubs Atlas
+              MIZIZI YA KENYA &mdash; Visual Library of Kenyan Trees &amp; Shrubs
             </h2>
             <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-kisahomi-cream/85">
-              Uniting 42 Kenyan communities through our shared indigenous trees and shrubs. Rotate
-              Kenya in 360&deg; 3D satellite terrain, search any local name across Swahili, Kikuyu,
+              Uniting 42 Kenyan communities through our shared indigenous trees and shrubs. Search any local plant name across Swahili, Kikuyu,
               Luo, Luhya, Kamba, Maasai, Kalenjin, Meru, Giriama, Boran, Samburu, Turkana, Somali
               &amp; more, and explore traditional uses alongside commercial value potential.
             </p>
@@ -125,7 +124,7 @@ export default async function AcademyPage() {
                 href="/academy/mizizi"
                 className="inline-flex items-center gap-2 rounded-xl bg-kisahomi-gold px-5 py-2.5 text-sm font-bold text-kisahomi-ink hover:bg-[#d8aa3e]"
               >
-                Launch 360&deg; 3D Kenya Map
+                Explore Mizizi ya Kenya Library
               </Link>
               <Link
                 href="/academy/mizizi?view=list"
@@ -145,8 +144,8 @@ export default async function AcademyPage() {
               <p className="text-xs text-kisahomi-cream/80">Kenyan Languages</p>
             </div>
             <div className="rounded-2xl bg-white/10 p-4">
-              <p className="font-serif text-2xl font-bold text-kisahomi-gold">360&deg;</p>
-              <p className="text-xs text-kisahomi-cream/80">Rotatable 3D Kenya</p>
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">6</p>
+              <p className="text-xs text-kisahomi-cream/80">Knowledge Pillars</p>
             </div>
             <div className="rounded-2xl bg-white/10 p-4">
               <p className="font-serif text-2xl font-bold text-kisahomi-gold">100%</p>

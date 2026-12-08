@@ -76,7 +76,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Baobab_and_elephant%2C_Tanzania.jpg/800px-Baobab_and_elephant%2C_Tanzania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Adansonia digitata)"
+    "img_credit": "Wikimedia Commons (Adansonia digitata)",
+    "botanical_description": "Massive deciduous pachycaul tree reaching 15–25 m tall with an enormous bottle-shaped trunk (up to 10 m diameter) that stores thousands of liters of water. Bark is smooth, silvery-grey to reddish-brown and fibrous. Leaves are palmate (5–7 leaflets) shed during the dry season. Large pendulous waxy white flowers open at dusk and are bat-pollinated; hard woody velvety pods (15–25 cm) hold dry white powdery pulp around kidney-shaped seeds. Thrives at 0–1,200 m altitude with 250–800 mm annual rainfall.",
+    "ecological_role": "Keystone savannah and coastal woodland species providing nesting cavities for hornbills, owls, and stingless bees, nectar for fruit bats, and deep dry-season shade. Its expansive surface roots stabilize sandy coastal and arid soils.",
+    "propagation_agronomy": "Propagated from seed after nicking or soaking in boiling water for 5–10 minutes to break hard seed-coat dormancy. Seedlings grow in deep nursery polybags for 4–6 months and transplant at 10 × 10 m spacing. Extremely drought-tolerant once established; begins fruiting in 8–12 years (grafted stock in 4–5 years).",
+    "conservation_status": "Least Concern globally, though local coastal & Ukambani stands require protection from charcoal clearance and unsustainable bark stripping; harvest only fallen or mature pods."
   },
   {
     "id": 2,
@@ -205,7 +209,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tamarindus_indica_pods.JPG/800px-Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Tamarindus indica)"
+    "img_credit": "Wikimedia Commons (Tamarindus indica)",
+    "botanical_description": "Long-lived evergreen to semi-deciduous tree (12–25 m) with a dense, rounded spreading crown and rough fissured grey-brown bark. Leaves are pinnate with 10–18 pairs of small oblong leaflets that fold at night. Pale yellow flowers with crimson veins yield curved brown pods (8–15 cm) containing glossy dark-brown seeds embedded in tangy, sweet-sour fibrous pulp. Thrives from sea level to 1,600 m with 400–1,500 mm rainfall.",
+    "ecological_role": "Deep taproot system makes it wind-firm and drought-resilient; provides heavy microclimate shade, stabilizes riverbanks, and produces abundant nectar for honeybees.",
+    "propagation_agronomy": "Propagated by seed (soak 24 hours in warm water; 80%+ germination in 10–14 days) or air-layering/grafting for sweet-pod cultivars. Plant at 8 × 8 m to 12 × 12 m spacing. Fruiting starts in 6–8 years from seed (3–4 years grafted) and continues productively for over 100 years.",
+    "conservation_status": "Least Concern; widely cultivated and encouraged in coastal, Eastern, and Rift Valley agroforestry."
   },
   {
     "id": 3,
@@ -296,7 +304,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kigelia_africana_compose.jpg/800px-Kigelia_africana_compose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Kigelia africana)"
+    "img_credit": "Wikimedia Commons (Kigelia africana)",
+    "botanical_description": "Medium-to-large semi-deciduous spreading tree (10–20 m) with grey-brown flaky bark and large pinnate leathery leaves. Pendulous panicles bear striking velvety maroon-red trumpet flowers pollinated by bats and sunbirds, followed by unmistakable woody grey-brown sausage-like fruits (30–60 cm long, weighing up to 5–8 kg). Grows at 0–2,000 m altitude with 600–1,800 mm rainfall.",
+    "ecological_role": "Riparian bank stabilizer along rivers and wetlands; nectar-rich flowers support bats, sunbirds, and honeybees; broad canopy shades pastures and homesteads.",
+    "propagation_agronomy": "Propagated from fresh seed extracted from ripe fallen fruits (germination 15–25 days; no pre-treatment required). Fast-growing in warm moist soils; plant at 8 × 8 m spacing away from roofs/parked vehicles due to heavy falling fruits.",
+    "conservation_status": "Least Concern; culturally protected in many Kenyan communities as a sacred meeting and ceremonial tree."
   },
   {
     "id": 4,
@@ -369,7 +381,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg/800px-Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Warburgia ugandensis)"
+    "img_credit": "Wikimedia Commons (Warburgia ugandensis)",
+    "botanical_description": "Aromatic evergreen highland canopy tree (15–35 m) with a straight cylindrical bole, rough dark-grey fissured bark revealing a peppery reddish inner bark, and glossy dark-green lance-shaped leaves with a hot spicy taste. Small greenish-yellow flowers produce fleshy purple-black oval berries (3–5 cm). Native to moist montane forests at 1,000–2,200 m with 1,000–1,800 mm rainfall.",
+    "ecological_role": "Valuable upper-canopy highland forest species whose fruits feed hornbills, monkeys, and turacos; dense evergreen foliage protects highland watersheds and builds humus.",
+    "propagation_agronomy": "Best propagated from fresh seed (recalcitrant—sow immediately after extracting from ripe fruit; germination in 2–4 weeks) or root suckers/cuttings. Thrives in deep fertile volcanic loams at 4 × 4 m to 6 × 6 m spacing; benefits from light nurse shade in Year 1.",
+    "conservation_status": "Vulnerable / Locally Threatened in Kenya due to heavy debarking for herbal medicine. Commercial farm cultivation and leaf-based (rather than trunk-ringbarking) harvesting are strongly recommended."
   },
   {
     "id": 5,
@@ -435,7 +451,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Prunus_africana_MS_3588.jpg/800px-Prunus_africana_MS_3588.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Prunus africana)"
+    "img_credit": "Wikimedia Commons (Prunus africana)",
+    "botanical_description": "Tall evergreen Afromontane hardwood (20–40 m) with dark-brown to black corrugated bark smelling faintly of bitter almonds when cut, glossy dark-green serrated leaves with reddish petioles, small creamy-white fragrant flowers, and bitter dark-reddish purple drupes. Grows at 1,500–2,600 m with 1,000–2,200 mm rainfall.",
+    "ecological_role": "Keystone highland forest tree sustaining Colobus monkeys, fruit bats, and endemic highland birds; critical water-tower catchment stabilizer on Mt. Kenya, Aberdares, Mau, and Kakamega.",
+    "propagation_agronomy": "Propagate from fresh seed collected under mother trees (sow within 2 weeks; soak 12 hours; keep shaded and moist). Transplant into deep highland loams at 5 × 5 m spacing. Sustainable bark harvest begins after 12–15 years using regulated opposite-quarter panels.",
+    "conservation_status": "Vulnerable (IUCN) & CITES Appendix II Listed. Legal export of bark requires KEFRI/KFS plantation registration and CITES permits—making registered farm-grown trees highly lucrative."
   },
   {
     "id": 6,
@@ -487,7 +507,11 @@
       ]
     },
     "img": "/mizizi/melia-volkensii.webp",
-    "img_credit": "Mizizi ya Kenya Botanical Library (Melia volkensii)"
+    "img_credit": "Mizizi ya Kenya Botanical Library (Melia volkensii)",
+    "botanical_description": "Fast-growing deciduous dryland hardwood (10–20 m) with pale grey-brown fissured bark, bright green bipinnate fern-like foliage, fragrant white flowers, and oval yellow-green fleshy drupes (3–4 cm) containing a very hard woody nut. Endemic to East African drylands at 350–1,700 m with 300–800 mm rainfall.",
+    "ecological_role": "Deep-rooted dryland agroforestry champion that does not heavily compete with intercropped cowpeas, green grams, or sorghum when properly pruned; sheds nutrient-rich leaf litter and provides dry-season fodder.",
+    "propagation_agronomy": "Requires specialized nut cracking (extracting seeds cleanly without damaging the embryo) and nicking the seed coat, or purchasing KEFRI-certified hardened seedlings. Plant at 4 × 4 m or 5 × 5 m spacing; prune side branches cleanly for straight knot-free mahogany logs ready in 10–15 years.",
+    "conservation_status": "Least Concern; actively promoted by KEFRI as Kenya's premier commercial dryland timber crop."
   },
   {
     "id": 7,
@@ -522,7 +546,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg/800px-Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Vitex keniensis)"
+    "img_credit": "Wikimedia Commons (Vitex keniensis)",
+    "botanical_description": "Tall deciduous Kenyan endemic hardwood (20–35 m) with a straight pale-grey trunk, large palmate 5-leaflet velvety leaves, clusters of pale-blue/white flowers, and small black edible plum-like drupes. Native to moist highland forests on the eastern slopes of Mt. Kenya and Nyambene Hills (1,200–2,100 m, 1,200–2,000 mm rainfall).",
+    "ecological_role": "High-value shade and canopy tree that enriches soil with rapid-decomposing leaf litter, feeds pollinators during mass flowering, and shelters forest birds.",
+    "propagation_agronomy": "Propagated by seed (remove fleshy pulp, dry briefly, soak 24 hours; germination takes 3–6 weeks). Fast-growing on deep volcanic red soils at 4 × 4 m spacing; produces furniture-grade timber in 20–30 years.",
+    "conservation_status": "Vulnerable / Endemic to Kenya; heavily logged historically, making smallholder on-farm planting vital for both conservation and high-end timber income."
   },
   {
     "id": 8,
@@ -597,7 +625,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG/800px-Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Vitex doniana)"
+    "img_credit": "Wikimedia Commons (Vitex doniana)",
+    "botanical_description": "Medium deciduous tree (8–18 m) with a dense rounded crown, pale-grey fissured bark, leathery 5-leaflet palmate leaves, fragrant white-and-violet flower clusters, and sweet oblong purplish-black plum fruits (2–3 cm). Thrives across 0–1,900 m with 750–2,000 mm rainfall.",
+    "ecological_role": "Excellent multipurpose agroforestry tree for homegardens and wooded grasslands; provides rich bee forage, dry-season shade, and food for wild birds and primates.",
+    "propagation_agronomy": "Propagated from depulped seeds (soak 24 hours in cold water; germination 4–8 weeks) or root suckers. Tolerates seasonal waterlogging and moderate drought; space at 6 × 6 m on farms.",
+    "conservation_status": "Least Concern; high potential for domesticating sweeter, larger-fruited selections across Western, Nyanza, and Coastal Kenya."
   },
   {
     "id": 9,
@@ -663,7 +695,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cordia_africana.jpg/800px-Cordia_africana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Cordia africana)"
+    "img_credit": "Wikimedia Commons (Cordia africana)",
+    "botanical_description": "Graceful medium-to-large deciduous tree (10–25 m) with a curved bole, pale grey-brown ribbed bark, broad papery heart-shaped leaves, spectacular masses of fragrant white funnel flowers, and tiny sweet yellow-orange sticky berries. Thrives at 1,100–2,200 m with 700–2,000 mm rainfall.",
+    "ecological_role": "Premier coffee and banana shade tree across Kenya's highlands; abundant mulch rapidly boosts soil organic matter, while mass white flowering yields prized monofloral honey.",
+    "propagation_agronomy": "Easy to raise from fresh depulped seed (germination 70–90% in 3–5 weeks). Fast-growing; plant at 8 × 8 m in coffee/crop blocks or 4 × 4 m in woodlots; coppices and pollards readily.",
+    "conservation_status": "Least Concern, though mature large-diameter wild trees are scarce; widely planted in Central, Eastern, and Western Kenya."
   },
   {
     "id": 10,
@@ -714,7 +750,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Markhamia_lutea_blossoms_closeup.jpg/800px-Markhamia_lutea_blossoms_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Markhamia lutea)"
+    "img_credit": "Wikimedia Commons (Markhamia lutea)",
+    "botanical_description": "Fast-growing upright evergreen tree (10–15 m) with light brown finely fissured bark, glossy compound pinnate leaves, showy bright-yellow trumpet flowers streaked with maroon, and long twisted flat seed capsules (up to 70 cm) releasing papery winged seeds. Thrives at 900–2,000 m with 800–2,000 mm rainfall.",
+    "ecological_role": "Cornerstone windbreak, live boundary marker, and soil-improving tree of the Lake Victoria Basin; heavy leaf fall builds rich topsoil without shading out adjacent crops excessively.",
+    "propagation_agronomy": "Very easy from fresh winged seeds (no pre-treatment needed; germinates in 10–14 days) or wildlings. Space 2–3 m along boundaries or 3 × 3 m in pole woodlots; coppices vigorously for repeated termite-resistant pole harvests every 4–6 years.",
+    "conservation_status": "Least Concern; one of Kenya's most resilient and widely adopted smallholder agroforestry trees."
   },
   {
     "id": 11,
@@ -799,7 +839,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mulemba.jpg/800px-Mulemba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Ficus thonningii)"
+    "img_credit": "Wikimedia Commons (Ficus thonningii)",
+    "botanical_description": "Broad-crowned evergreen to semi-deciduous fig (10–21 m) often starting as an epiphyte with aerial roots that fuse into a fluted trunk. Smooth grey bark exudes white latex; glossy dark-green elliptic leaves; small paired yellow-to-red figs borne directly along twigs. Grows at 1,000–2,500 m with 750–2,000 mm rainfall.",
+    "ecological_role": "Ecological keystone sustaining specialized fig wasps, fruit-eating birds, and bats year-round; expansive root network stabilizes natural springs and steep slopes.",
+    "propagation_agronomy": "Effortlessly propagated from large woody stem cuttings/truncheons (1–2 m stakes planted directly at onset of rains) or nursery seedlings. Fast-rooting, coppices well, and forms instant live fences and shade groves.",
+    "conservation_status": "Least Concern; protected culturally across Central, Rift Valley, and Western Kenya as a sacred heritage tree."
   },
   {
     "id": 12,
@@ -913,7 +957,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ficus_sycomorus_0003.jpg/800px-Ficus_sycomorus_0003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Ficus sycomorus)"
+    "img_credit": "Wikimedia Commons (Ficus sycomorus)",
+    "botanical_description": "Massive spreading riverine fig (15–25 m) with striking powdery yellow-cream to pale-orange bark, buttressed trunk, rough rounded sandpapery leaves, and dense leafless clusters of sweet reddish-orange figs borne directly on main branches and trunk. Grows at 0–2,000 m along rivers and high-water-table plains.",
+    "ecological_role": "Vital riverine keystone tree stabilizing riverbanks against flood erosion, shading waterways, and feeding monkeys, hornbills, fish (fallen figs), and livestock.",
+    "propagation_agronomy": "Propagated from woody truncheons/cuttings or fresh seed extracted from ripe figs. Plant along river margins, dams, or open grazing paddocks at 12 × 12 m spacing.",
+    "conservation_status": "Least Concern; essential for riparian buffer restoration across Kenya's river basins."
   },
   {
     "id": 13,
@@ -970,7 +1018,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Dalbergia_melanoxylon.jpg/800px-Dalbergia_melanoxylon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Dalbergia melanoxylon)"
+    "img_credit": "Wikimedia Commons (Dalbergia melanoxylon)",
+    "botanical_description": "Small-to-medium slow-growing spiny deciduous tree (4–12 m) with pale-grey fluted trunk, small compound leaflets, fragrant white flowers, and thin papery 1–2 seeded pods. Beneath thin creamy sapwood lies ultra-dense, jet-black heartwood (density ~1,270 kg/m³). Grows at 0–1,350 m with 500–1,200 mm rainfall.",
+    "ecological_role": "Nitrogen-fixing dry woodland legume that stabilizes rocky soils, survives seasonal bushfires, and provides bee forage.",
+    "propagation_agronomy": "Propagated from fresh seeds (soak 6–12 hours; germinates in 10–18 days) or root cuttings. Very slow-growing (takes 40–70 years for full musical-grade heartwood), making long-term community conservation woodlots and ethical certification essential.",
+    "conservation_status": "Near Threatened (IUCN) & CITES Appendix II Listed due to historical over-harvesting for carvings and woodwind instruments; requires legal sustainable sourcing."
   },
   {
     "id": 14,
@@ -1052,7 +1104,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Marula02.jpg/800px-Marula02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Sclerocarya birrea)"
+    "img_credit": "Wikimedia Commons (Sclerocarya birrea)",
+    "botanical_description": "Medium deciduous dioecious tree (9–18 m) with a stout grey mottled flaking trunk, compound glossy green leaves clustered at branch tips, and fragrant yellow plum-sized fruits (3–4 cm) with juicy tart-sweet flesh surrounding a thick woody stone holding 2–3 oil-rich kernels. Grows at 0–1,700 m with 400–1,200 mm rainfall.",
+    "ecological_role": "Drought-resilient savannah fruit tree supporting elephants, primates, birds, and honeybees while shading dryland pastures.",
+    "propagation_agronomy": "Propagated from seed (soak stone 24 hours and gently loosen operculum plugs) or large truncheon cuttings/grafting (essential to guarantee high-yielding female trees!). Space at 8 × 8 m; grafted trees fruit in 4–5 years.",
+    "conservation_status": "Least Concern; huge untapped potential for Kenyan women's dryland oil-pressing cooperatives."
   },
   {
     "id": 15,
@@ -1159,7 +1215,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Balanites_aegyptiaca_0730.jpg/800px-Balanites_aegyptiaca_0730.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Balanites aegyptiaca)"
+    "img_credit": "Wikimedia Commons (Balanites aegyptiaca)",
+    "botanical_description": "Hardy spiny evergreen-to-semi-deciduous dryland tree (6–10 m) with dark fissured bark, long straight green spines (up to 8 cm), paired leathery grey-green leaflets, greenish-yellow flowers, and yellow-brown date-like fruits (3–4 cm) containing a high-oil kernel. Thrives at 0–1,800 m with just 200–800 mm rainfall.",
+    "ecological_role": "Deep taproot draws moisture from arid subsoils; sustains camels, goats, and wildlife during severe droughts; thrives even on heavy black-cotton cracking clays.",
+    "propagation_agronomy": "Propagated from seed (soak 24 hours in warm water after removing pulp; 60–80% germination in 2–4 weeks) or root suckers. Slow initial growth but nearly indestructible once established.",
+    "conservation_status": "Least Concern; backbone species for arid-lands climate adaptation and famine resilience."
   },
   {
     "id": 16,
@@ -1259,7 +1319,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Peelo_10.jpg/800px-Peelo_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Salvadora persica)"
+    "img_credit": "Wikimedia Commons (Salvadora persica)",
+    "botanical_description": "Evergreen multi-stemmed shrub or small gnarled tree (2–6 m) with pale-grey bark, drooping branches, fleshy pale-green opposite leaves smelling faintly of mustard/cress, tiny greenish flowers, and translucent red-purple spicy-sweet berries. Grows in saline and arid lowlands (0–1,350 m, 150–600 mm rainfall).",
+    "ecological_role": "Halophytic (salt-tolerant) sand-dune and dry-riverbed stabilizer; vital evergreen browse for camels and goats in Kenya's driest northern rangelands.",
+    "propagation_agronomy": "Propagated from fresh seed (depulp and sow immediately) or root suckers/cuttings. Tolerates high soil salinity and extreme heat; harvest twig 'mswaki' roots/branches selectively to allow rapid coppice regrowth.",
+    "conservation_status": "Least Concern; sustainable selective twig pruning preserves mature shrubs indefinitely."
   },
   {
     "id": 17,
@@ -1360,7 +1424,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg/800px-Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Acacia senegal)"
+    "img_credit": "Wikimedia Commons (Acacia senegal)",
+    "botanical_description": "Spiny deciduous dryland tree or shrub (3–10 m) with pale yellowish-grey papery bark, characteristic hooked prickles in threes (center pointing down, outer two up), creamy-white fragrant flower spikes, and flat papery pods. Exudes clear amber-gold gum tears from bark fissures. Grows at 100–1,700 m with 200–750 mm rainfall.",
+    "ecological_role": "Nitrogen-fixing dryland soil restorer that stabilizes desertifying rangelands, shelters pasture grasses, and provides prime acacia honey nectar.",
+    "propagation_agronomy": "Propagated from fresh seed (soak 12–24 hours in cold water; germinates in 5–10 days). Direct-seed or transplant at 4 × 4 m; gum tapping starts at 4–5 years during the dry season using clean non-destructive bark blazes.",
+    "conservation_status": "Least Concern; high strategic priority for Kenya's Northern Rangelands Gum & Resins Association."
   },
   {
     "id": 18,
@@ -1448,7 +1516,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vachellia_%28ex_Acacia%29_tortilis.jpg/800px-Vachellia_%28ex_Acacia%29_tortilis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Acacia tortilis)"
+    "img_credit": "Wikimedia Commons (Acacia tortilis)",
+    "botanical_description": "Iconic flat-topped umbrella-crowned savannah tree (5–20 m) with dark fissured bark, paired spines (both long straight white thorns and tiny hooked prickles), fragrant creamy puffball flowers, and spirally twisted protein-rich seed pods. Thrives at 0–1,600 m with 150–900 mm rainfall.",
+    "ecological_role": "Fixes nitrogen, cools savannah understories so nutritious grasses thrive beneath its canopy, and provides indispensable dry-season protein pods for livestock and wildlife.",
+    "propagation_agronomy": "Propagated from seed (scarify or pour boiling water over seeds and soak 24 hours; 70%+ germination in 7–14 days). Deep taproot requires tall nursery sleeves; direct-seeding at onset of rains also succeeds.",
+    "conservation_status": "Least Concern globally, though heavily targeted by illegal charcoal burning in Rift Valley & Northern Kenya—requiring community conservation bylaws."
   },
   {
     "id": 19,
@@ -1507,7 +1579,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ngorongoro_Acacia_xanthophloea.jpg/800px-Ngorongoro_Acacia_xanthophloea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Acacia xanthophloea)"
+    "img_credit": "Wikimedia Commons (Acacia xanthophloea)",
+    "botanical_description": "Striking tall graceful tree (15–25 m) instantly recognizable by its powdery greenish-yellow bark, paired straight white thorns, feathery bipinnate foliage, and intensely fragrant golden-yellow spherical flower heads. Thrives at 600–2,100 m along lakeshores, rivers, and seasonal swamps.",
+    "ecological_role": "Fast-growing nitrogen-fixer that stabilizes wetland margins, provides prime nesting sites for weaver birds and fish eagles, and yields abundant nectar for honeybees.",
+    "propagation_agronomy": "Propagated from seed (hot-water soak 12–24 hours; germinates in 5–12 days). Remarkably fast-growing (1.5–2 m/year near water); widely planted in parks, riparian buffers, and eco-lodges.",
+    "conservation_status": "Least Concern; flagship species for Lake Naivasha, Nakuru, and Amboseli wetland restoration."
   },
   {
     "id": 20,
@@ -1573,7 +1649,11 @@
       ]
     },
     "img": "/mizizi/boswellia-neglecta.webp",
-    "img_credit": "Mizizi ya Kenya Botanical Library (Boswellia neglecta)"
+    "img_credit": "Mizizi ya Kenya Botanical Library (Boswellia neglecta)",
+    "botanical_description": "Multi-stemmed deciduous arid-land tree or shrub (3–8 m) with dark grey-brown peeling papery outer bark over green inner bark, feathery compound leaves, small white-green flowers, and triangular 3-winged fruit capsules. Naturally exudes aromatic golden-to-dark frankincense resin droplets. Grows at 200–1,350 m with 200–600 mm rainfall.",
+    "ecological_role": "Stabilizes steep rocky limestone and lava hills in arid Northern Kenya where few other trees survive; provides pollinator nectar during brief rains.",
+    "propagation_agronomy": "Propagated from fresh seed or branch cuttings planted at onset of rains. Unlike Arabian frankincense, Kenyan B. neglecta is traditionally collected from natural exudates without deep wounding—preserving tree longevity.",
+    "conservation_status": "Least Concern, though sustainable non-destructive resin collection and protection from grazing pressure are critical for young regeneration."
   },
   {
     "id": 21,
@@ -1607,7 +1687,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg/800px-Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Commiphora myrrha)"
+    "img_credit": "Wikimedia Commons (Commiphora myrrha)",
+    "botanical_description": "Spiny gnarled deciduous dryland shrub or small tree (2–4 m) with silvery-grey papery peeling bark, spine-tipped lateral branches, tiny 3-foliolate grey-green leaves, and small oval beaked drupes. Wounded bark yields bitter, intensely aromatic reddish-brown myrrh gum-resin. Native to arid rocky ridges (250–1,200 m, 150–400 mm rainfall).",
+    "ecological_role": "Anchors shallow rocky soils in North-Eastern Kenya and supports arid-zone biodiversity and pastoralist browse.",
+    "propagation_agronomy": "Propagated from woody cuttings (truncheons) during the short rains or from seed. Extremely drought-adapted; sustainable resin harvesting avoids over-tapping individual stems.",
+    "conservation_status": "Data Deficient / Locally Vulnerable where over-tapped; community-managed resin cooperatives ensure sustainable yields."
   },
   {
     "id": 22,
@@ -1688,7 +1772,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Olea_europaea_cuspidata-africana_Cape_Town.JPG/800px-Olea_europaea_cuspidata-africana_Cape_Town.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Olea europaea)"
+    "img_credit": "Wikimedia Commons (Olea europaea)",
+    "botanical_description": "Handsome evergreen highland tree (8–18 m) with a gnarled grey-brown deeply fissured trunk, narrow willow-like leaves glossy dark-green above and silvery-golden beneath, tiny fragrant white flowers, and small purple-black wild olive drupes. Thrives at 1,200–2,600 m with 600–1,400 mm rainfall.",
+    "ecological_role": "Long-lived dry highland forest canopy tree providing year-round shade, wind protection, and oil-rich berries for wild birds and monkeys.",
+    "propagation_agronomy": "Propagated from depulped seed (crack endocarp gently or soak 48 hours; germination 4–10 weeks) or semi-hardwood cuttings. Slow-to-moderate growth; hardy against drought and frost once established.",
+    "conservation_status": "Least Concern globally, but mature Kenyan stands are heavily depleted by charcoal and fence-post cutting—making farm woodlots urgent and profitable."
   },
   {
     "id": 23,
@@ -1761,7 +1849,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg/800px-Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Olea capensis)"
+    "img_credit": "Wikimedia Commons (Olea capensis)",
+    "botanical_description": "Majestic evergreen rainforest canopy giant (20–40 m) with pale-grey smooth-to-fissured bark, thick leathery dark-green elliptic leaves, fragrant cream flower panicles, and oval purple-black olive fruits (1.5–2 cm). Grows in moist montane forests (Mt. Elgon, Kakamega, Mt. Kenya) at 1,300–2,500 m with 1,200–2,200 mm rainfall.",
+    "ecological_role": "Primary watershed canopy tree sustaining hornbills, monkeys, and epiphytic orchids while protecting steep mountain soils from erosion.",
+    "propagation_agronomy": "Propagated from fresh depulped seed (sow promptly in shaded nursery beds; germination 6–10 weeks). Moderate-to-slow growth; interplant with faster nurse trees like Cordia or Croton.",
+    "conservation_status": "Locally Threatened / Over-Exploited in Kenya due to historical timber logging; protected inside national forest reserves."
   },
   {
     "id": 24,
@@ -1831,7 +1923,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Juniperus_procera_Kenya1.jpg/800px-Juniperus_procera_Kenya1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Juniperus procera)"
+    "img_credit": "Wikimedia Commons (Juniperus procera)",
+    "botanical_description": "Africa's largest indigenous juniper—an evergreen montane conifer reaching 25–40 m with reddish-brown stringy fibrous bark, scale-like aromatic needles, and waxy blue-black berry-like seed cones. Native to Kenya's highland water towers at 1,500–3,000 m with 800–1,600 mm rainfall.",
+    "ecological_role": "Mist-trapping highland conifer essential for recharging Kenya's major rivers; termite-resistant wood and aromatic foliage stabilize high-altitude ridges.",
+    "propagation_agronomy": "Propagated from ripe blue-black cones (rub off pulp, soak 24 hours, sow in well-drained nursery beds; germination 4–8 weeks). Plant at 3 × 3 m in highland woodlots; slow-to-moderate growth.",
+    "conservation_status": "Least Concern (IUCN) but heavily reduced in Kenya's Mau and Aberdare forests—high priority for national reforestation."
   },
   {
     "id": 25,
@@ -1866,7 +1962,11 @@
       ]
     },
     "img": "/mizizi/ocotea-usambarensis.webp",
-    "img_credit": "Mizizi ya Kenya Botanical Library (Ocotea usambarensis)"
+    "img_credit": "Mizizi ya Kenya Botanical Library (Ocotea usambarensis)",
+    "botanical_description": "Towering ancient evergreen rainforest giant (30–45 m) with a massive buttressed trunk (up to 3 m diameter), reddish-brown scaly bark smelling strongly of camphor when bruised, and dark-green leaves with silvery-white undersides. Grows in misty montane rainforests (1,500–2,600 m, 1,400–2,400 mm rainfall).",
+    "ecological_role": "Irreplaceable climax forest tree of Mt. Kenya and Taita Hills; massive canopy harbors ferns, orchids, and rare montane fauna while regulating rainfall infiltration.",
+    "propagation_agronomy": "Propagated primarily from root suckers (prolific around stumps/roots) or very fresh recalcitrant seeds (sow immediately). Requires cool, moist, shaded highland forest conditions.",
+    "conservation_status": "Endangered (IUCN) due to decades of selective timber felling; strictly protected in Kenyan forests and prized in conservation agroforestry."
   },
   {
     "id": 26,
@@ -1958,7 +2058,11 @@
       ]
     },
     "img": "/mizizi/zanthoxylum-chalybeum.webp",
-    "img_credit": "Mizizi ya Kenya Botanical Library (Zanthoxylum chalybeum)"
+    "img_credit": "Mizizi ya Kenya Botanical Library (Zanthoxylum chalybeum)",
+    "botanical_description": "Deciduous spiny savannah tree or shrub (4–12 m) instantly recognized by pale grey bark studded with large woody conical corky spines, compound citrus-scented leaves, yellowish-green flowers, and reddish-brown splitting capsules revealing shiny black aromatic seeds. Grows at 0–1,600 m with 500–1,200 mm rainfall.",
+    "ecological_role": "Hardy dryland woodland species frequently associated with termite mounds; provides nectar for bees and aromatic berries for birds.",
+    "propagation_agronomy": "Propagated from fresh seed (degrease with mild soapy water and soak 24 hours to break oily dormancy) or root suckers. Hardy once established; harvest leaves and pruned twigs sustainably rather than uprooting.",
+    "conservation_status": "Least Concern globally, though locally pressured by root harvesting for traditional medicine—encouraging sustainable on-farm cultivation."
   },
   {
     "id": 27,
@@ -2044,7 +2148,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/MCBG_Erythrina_abyssinica%2C_crop.jpg/800px-MCBG_Erythrina_abyssinica%2C_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Erythrina abyssinica)"
+    "img_credit": "Wikimedia Commons (Erythrina abyssinica)",
+    "botanical_description": "Deciduous spreading tree (6–15 m) with thick deeply corky yellowish-brown bark armed with blunt prickles, trifoliolate broad leaves, breathtaking upright spikes of scarlet-red flowers appearing before the leaves, and constricted woody pods holding glossy red-and-black seeds. Thrives at 1,000–2,100 m with 600–1,800 mm rainfall.",
+    "ecological_role": "Fire-resistant nitrogen-fixing legume; rich nectar draws sunbirds, weavers, and bees; ideal living fence and nurse shade tree in syntropic food forests.",
+    "propagation_agronomy": "Very easily propagated from large woody stem cuttings (truncheons planted at onset of rains) or scarified seed (nick seed coat, soak 12 hours). Fast-growing and coppices freely.",
+    "conservation_status": "Least Concern; widely cherished across Kenyan farmlands."
   },
   {
     "id": 28,
@@ -2110,7 +2218,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Calodendrum_capense.jpg/800px-Calodendrum_capense.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Calodendrum capense)"
+    "img_credit": "Wikimedia Commons (Calodendrum capense)",
+    "botanical_description": "Deciduous-to-semi-evergreen highland tree (10–20 m) with smooth grey bark, glossy opposite elliptic leaves dotted with oil glands, dazzling terminal panicles of large pink-and-crimson speckled flowers, and knobby 5-lobed woody capsules holding shiny black oil-rich seeds. Grows at 1,200–2,200 m with 800–1,800 mm rainfall.",
+    "ecological_role": "Spectacular pollinator magnet for bees, butterflies, and sunbirds; enriches forest-edge biodiversity and cools urban & farm microclimates.",
+    "propagation_agronomy": "Propagated from fresh black seeds (sow promptly; germination 3–6 weeks in moist loam). Moderate growth; plant at 6 × 6 m spacing; begins flowering and seeding in 6–8 years.",
+    "conservation_status": "Least Concern; strong commercial upside for smallholder Yangu Oil seed collection."
   },
   {
     "id": 29,
@@ -2193,7 +2305,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/East_African_Doum_palm.jpg/800px-East_African_Doum_palm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Hyphaene compressa)"
+    "img_credit": "Wikimedia Commons (Hyphaene compressa)",
+    "botanical_description": "Unique Y-branching fan palm (10–20 m) with ringed grey trunks forking repeatedly into crowns of stiff blue-green fan-shaped fronds, and large hanging clusters of glossy orange-brown fibrous fruits tasting mildly of gingerbread. Grows at 0–1,200 m along coastal plains and arid river oases.",
+    "ecological_role": "Anchors riverbanks along the Turkwel and Tana Rivers, shields arid oases from wind erosion, and shelters wildlife and birds.",
+    "propagation_agronomy": "Propagated directly from whole ripe nuts planted where the palm will grow (deep initial taproot resents transplanting; germinates in 2–4 months). Harvest fronds selectively to allow continuous weaving fiber supply.",
+    "conservation_status": "Least Concern; cornerstone of Turkana and coastal women's sustainable basketry economies."
   },
   {
     "id": 30,
@@ -2245,7 +2361,11 @@
       ]
     },
     "img": "/seedlings/moringa.webp",
-    "img_credit": "KISAHOMI / Akachi Nursery"
+    "img_credit": "KISAHOMI / Akachi Nursery",
+    "botanical_description": "Fast-growing softwood deciduous tree (5–12 m) with pale grey corky bark, feathery tripinnate bright-green leaves, fragrant creamy-white flowers, and long 3-angled pendulous seed pods (20–50 cm) containing winged oil-rich seeds. Thrives at 0–1,500 m with 400–1,600 mm rainfall.",
+    "ecological_role": "Rapid biomass producer, year-round bee forage, windbreak, and soil-enriching green manure; thrives in warm lowlands and Lake Victoria Basin.",
+    "propagation_agronomy": "Propagated from fresh seed (direct sow or nursery polybags; germinates in 7–10 days) or 1 m branch cuttings. Space at 1 × 1 m for intensive leaf-powder beds or 3 × 3 m for pod/seed oil orchards; pollard at 1.5 m for easy leaf harvesting.",
+    "conservation_status": "Cultivated Widely; flagship KISAHOMI certified nursery crop."
   },
   {
     "id": 31,
@@ -2292,7 +2412,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Neem_Tree_in_Rajasthan%2C_India.jpg/800px-Neem_Tree_in_Rajasthan%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Azadirachta indica)"
+    "img_credit": "Wikimedia Commons (Azadirachta indica)",
+    "botanical_description": "Fast-growing evergreen-to-semi-deciduous tree (10–20 m) with rough dark grey-brown bark, graceful arching branches of serrated dark-green compound leaflets, fragrant white honey-scented flowers, and yellow oval bitter-sweet drupes containing azadirachtin-rich kernels. Thrives at 0–1,400 m with 400–1,200 mm rainfall.",
+    "ecological_role": "Drought-resilient windbreak and shade tree; fallen leaves naturally suppress soil nematodes and enrich degraded coastal and Lake Basin soils.",
+    "propagation_agronomy": "Propagated from fresh depulped seed (sow within 2–3 weeks of harvest; germinates in 10–14 days). Space at 4 × 4 m to 6 × 6 m; begins fruiting in 3–5 years with full seed yields by Year 8.",
+    "conservation_status": "Widely Naturalized & Cultivated; cornerstone of KISAHOMI's chemical-free organic pest management."
   },
   {
     "id": 32,
@@ -2425,7 +2549,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg/800px-Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Carissa spinarum)"
+    "img_credit": "Wikimedia Commons (Carissa spinarum)",
+    "botanical_description": "Scrambling evergreen spiny shrub (1.5–4 m) with paired forked thorns, milky white sap, glossy leathery dark-green leaves, star-like intensely jasmine-scented white-pink flowers, and sweet dark-purple berries (1–1.5 cm). Thrives nationwide from 0–2,100 m with 450–1,500 mm rainfall.",
+    "ecological_role": "Dense thorny thicket shelters nesting songbirds and pollinators, arrests hillside gully erosion, and serves as an impenetrable living farm hedge.",
+    "propagation_agronomy": "Propagated from fresh seed squeezed from ripe berries (germinates in 3–4 weeks) or semi-hardwood cuttings. Extremely drought-hardy; prune annually to maintain productive berry hedges.",
+    "conservation_status": "Least Concern; sustainable root pruning (taking only a small lateral root) protects mature bushes."
   },
   {
     "id": 33,
@@ -2491,7 +2619,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Croton_Megalocarpus.jpg/800px-Croton_Megalocarpus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Croton megalocarpus)"
+    "img_credit": "Wikimedia Commons (Croton megalocarpus)",
+    "botanical_description": "Fast-growing spreading flat-topped canopy tree (15–35 m) with pale-grey fissured bark, distinctive bicolored leaves (dark green above, silvery-brown beneath), creamy flower spikes, and woody grey-brown capsules containing 3 large oil-rich nuts. Thrives at 1,200–2,400 m with 800–1,800 mm rainfall.",
+    "ecological_role": "Rapid pioneer tree for restoring degraded highland lands; abundant leaf litter builds rich dark topsoil; flowers provide strong bee forage.",
+    "propagation_agronomy": "Effortlessly grown from seed (soak 24 hours; germinates in 2–3 weeks) or wildlings. Space at 6 × 6 m for nut-harvesting orchards or 3 × 3 m for biomass woodlots; begins heavy nut production in 5–7 years.",
+    "conservation_status": "Least Concern; Kenya's leading indigenous bio-energy and circular poultry-feed tree."
   },
   {
     "id": 34,
@@ -2541,7 +2673,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Vernonia_amygdalina_06.jpg/800px-Vernonia_amygdalina_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Vernonia amygdalina)"
+    "img_credit": "Wikimedia Commons (Vernonia amygdalina)",
+    "botanical_description": "Fast-growing evergreen woody shrub or small tree (2–6 m) with rough grey-brown bark, large soft bitter-tasting elliptic leaves, and abundant dense clusters of honey-scented creamy-white flower heads followed by feathery wind-dispersed seeds. Grows at 900–2,100 m with 750–2,000 mm rainfall.",
+    "ecological_role": "Top-tier honeybee pollinator shrub across Western and Nyanza Kenya; rapid coppicing produces abundant organic mulch and natural farm-boundary windbreaks.",
+    "propagation_agronomy": "Super easy from 30–50 cm woody stem cuttings planted directly at onset of rains (90%+ strike rate) or seed. Harvest leaves continuously and cut back annually to stimulate vigorous shoots.",
+    "conservation_status": "Least Concern; ideal for smallholder medicinal tea and apiary perimeter strips."
   },
   {
     "id": 35,
@@ -2594,7 +2730,11 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Starr_031210-0047_Spathodea_campanulata.jpg/800px-Starr_031210-0047_Spathodea_campanulata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Spathodea campanulata)"
+    "img_credit": "Wikimedia Commons (Spathodea campanulata)",
+    "botanical_description": "Tall showy evergreen-to-semi-deciduous forest tree (15–25 m) with pale-grey bark, glossy bronze-flushed pinnate leaves, spectacular fiery orange-scarlet yellow-rimmed tulip-shaped flowers, and boat-shaped brown woody pods packed with papery winged seeds. Thrives at 900–2,000 m with 1,000–2,000 mm rainfall.",
+    "ecological_role": "Fast-growing pioneer forest tree providing high-energy nectar cups for sunbirds, bees, and pollinators while rapidly shading out invasive grasses.",
+    "propagation_agronomy": "Easily raised from fresh papery seeds (no pre-treatment; germinates in 10–14 days) or root suckers. Plant at 8 × 8 m spacing; flowers within 3–4 years.",
+    "conservation_status": "Least Concern; celebrated heritage tree of Western Kenya and the Nandi Hills."
   },
   {
     "id": 36,
@@ -2712,6 +2852,10 @@
       ]
     },
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg/800px-Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "img_credit": "Wikimedia Commons (Ximenia americana)"
+    "img_credit": "Wikimedia Commons (Ximenia americana)",
+    "botanical_description": "Spiny semi-parasitic deciduous shrub or small tree (2–6 m) with dark rough bark, straight spines, smooth blue-green folded leaves smelling faintly of almonds, fragrant small hairy white flowers, and glossy yellow-orange plum-like fruits (2.5–3 cm) with tart juicy flesh and a single oil-rich stone. Grows at 0–1,900 m with 400–1,200 mm rainfall.",
+    "ecological_role": "Drought-hardy woodland shrub that thrives in poor stony soils (via gentle root haustoria on neighboring grasses/trees), feeding birds and bees.",
+    "propagation_agronomy": "Propagated from fresh seed (sow immediately; germination 2–4 weeks) grown alongside a companion grass or legume seedling in the nursery bag for best vigor.",
+    "conservation_status": "Least Concern; emerging star of African luxury cosmetic seed oils."
   }
 ]

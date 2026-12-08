@@ -5,13 +5,16 @@ import { proxiedImage } from '@/lib/shop-media';
 import type { MiziziTree } from '@/components/MiziziAtlasClient';
 import {
   Home,
-  Globe,
   List,
   MapPin,
   Sprout,
   TrendingUp,
   Languages,
   Sparkles,
+  Leaf,
+  TreePine,
+  ShieldAlert,
+  BookOpen,
 } from 'lucide-react';
 
 function loadAllTrees(): MiziziTree[] {
@@ -43,7 +46,7 @@ export default async function MiziziEntryPage({
             Back to Home
           </Link>
           <Link href="/academy/mizizi" className="kisahomi-btn-primary">
-            Open Mizizi ya Kenya 3D Map
+            Open Full List
           </Link>
         </div>
       </div>
@@ -54,7 +57,7 @@ export default async function MiziziEntryPage({
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
-      {/* Top Navigation: Back to Home + 3D Map + Open Full List */}
+      {/* Top Navigation: Back to Home + Academy + Open Full List */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           <Link
@@ -64,14 +67,14 @@ export default async function MiziziEntryPage({
             <Home className="h-3.5 w-3.5" /> Back to Home
           </Link>
           <Link
-            href="/academy/mizizi"
+            href="/academy"
             className="inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/15 bg-kisahomi-cream px-3.5 py-2 text-xs font-semibold text-kisahomi-forest hover:bg-kisahomi-sand"
           >
-            <Globe className="h-3.5 w-3.5" /> 3D 360&deg; Kenya Map
+            <BookOpen className="h-3.5 w-3.5" /> KISAHOMI Academy
           </Link>
         </div>
         <Link
-          href="/academy/mizizi?view=list"
+          href="/academy/mizizi"
           className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2 text-xs font-bold text-kisahomi-cream hover:bg-kisahomi-leaf"
         >
           <List className="h-3.5 w-3.5" /> Open Full List ({allTrees.length} Trees &amp; Shrubs)
@@ -99,13 +102,19 @@ export default async function MiziziEntryPage({
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-kisahomi-gold" />
                 <span>
-                  <strong>Region:</strong> {tree.region} ({tree.counties.join(', ')})
+                  <strong>Region &amp; Counties:</strong> {tree.region} ({tree.counties.join(', ')})
                 </span>
               </p>
               <p className="flex items-start gap-2">
                 <Sprout className="mt-0.5 h-4 w-4 shrink-0 text-kisahomi-gold" />
                 <span>
-                  <strong>Habitat:</strong> {tree.habitat}
+                  <strong>Natural Habitat:</strong> {tree.habitat}
+                </span>
+              </p>
+              <p className="flex items-start gap-2">
+                <Languages className="mt-0.5 h-4 w-4 shrink-0 text-kisahomi-gold" />
+                <span>
+                  <strong>Documented Across:</strong> {tree.communities_count} Kenyan Languages
                 </span>
               </p>
             </div>
@@ -126,44 +135,107 @@ export default async function MiziziEntryPage({
         </div>
       </div>
 
-      {/* Traditional Uses & Value-Addition Potential */}
+      {/* Exhaustive 6-Pillar Botanical & Commercial Knowledge Grid */}
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="kisahomi-card p-6 sm:p-8">
+        {/* 1. Botanical & Morphological Profile */}
+        {tree.botanical_description && (
+          <div className="kisahomi-card p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+              <TreePine className="h-4 w-4" />
+              Botanical &amp; Morphological Profile
+            </div>
+            <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+              Identification, Bark, Leaves, Flowers &amp; Climate
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">
+              {tree.botanical_description}
+            </p>
+          </div>
+        )}
+
+        {/* 2. Ecology & Agroforestry Role */}
+        {tree.ecological_role && (
+          <div className="kisahomi-card p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+              <Leaf className="h-4 w-4" />
+              Ecology &amp; Regenerative Agroforestry Role
+            </div>
+            <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+              Soil Health, Pollinators &amp; Watershed Impact
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">{tree.ecological_role}</p>
+          </div>
+        )}
+
+        {/* 3. Traditional Uses & Cultural Heritage */}
+        <div className="kisahomi-card p-6 sm:p-7">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
             <Sprout className="h-4 w-4" />
-            Traditional Uses &amp; Cultural Heritage
+            Traditional Uses &amp; Kenyan Cultural Heritage
           </div>
-          <h2 className="mt-2 font-serif text-2xl font-bold text-kisahomi-forest">
-            How Kenyan Communities Use {tree.en}
+          <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+            Food, Ethnomedicine, Craft &amp; Community Wisdom
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">{tree.traditional}</p>
         </div>
 
-        <div className="kisahomi-card border-kisahomi-gold/40 bg-kisahomi-sand/45 p-6 sm:p-8">
+        {/* 4. Commercial & Value-Addition Potential */}
+        <div className="kisahomi-card border-kisahomi-gold/40 bg-kisahomi-sand/45 p-6 sm:p-7">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-forest">
             <TrendingUp className="h-4 w-4 text-kisahomi-leaf" />
             Commercial &amp; Value-Addition Potential
           </div>
-          <h2 className="mt-2 font-serif text-2xl font-bold text-kisahomi-forest">
-            Enterprise, Export &amp; Agroforestry Opportunity
+          <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+            Enterprise, Export, Oils &amp; Carbon Opportunity
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">{tree.value}</p>
         </div>
+
+        {/* 5. Propagation & Field Agronomy */}
+        {tree.propagation_agronomy && (
+          <div className="kisahomi-card p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+              <Sprout className="h-4 w-4" />
+              Propagation &amp; Field Agronomy
+            </div>
+            <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+              Seed Pre-Treatment, Nursery &amp; Spacing Guide
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">
+              {tree.propagation_agronomy}
+            </p>
+          </div>
+        )}
+
+        {/* 6. Conservation & Sustainable Harvesting */}
+        {tree.conservation_status && (
+          <div className="kisahomi-card p-6 sm:p-7">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-amber-800">
+              <ShieldAlert className="h-4 w-4" />
+              Conservation &amp; Sustainable Harvesting
+            </div>
+            <h2 className="mt-2 font-serif text-xl font-bold text-kisahomi-forest">
+              Protection Status &amp; Ethical Sourcing Notes
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-kisahomi-ink">
+              {tree.conservation_status}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Multi-Tribe / Multi-Language Kenyan Names Matrix */}
       <section className="mt-10 rounded-3xl border border-kisahomi-forest/15 bg-white p-6 shadow-sm sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-              <Languages className="h-4 w-4" />
-              One Tree, Many Tongues ({tree.communities_count} Kenyan Communities)
-            </div>
-            <h2 className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
-              Local Kenyan Names for {tree.en} ({tree.sci})
-            </h2>
-          </div>
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+          <Languages className="h-4 w-4" />
+          One Tree, Many Tongues ({tree.communities_count} Kenyan Communities)
         </div>
+        <h2 className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+          Local Kenyan Names for {tree.en} ({tree.sci})
+        </h2>
+        <p className="mt-1 text-xs text-kisahomi-muted">
+          Verified vernacular names across Kenya&apos;s diverse linguistic communities.
+        </p>
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {Object.entries(tree.local_names).map(([lang, names]) => (
