@@ -159,31 +159,31 @@ export const SERVICE_MEDIA: Record<string, MediaAsset> = {
 
 export const ACADEMY_MEDIA: Record<string, MediaAsset> = {
   "icraf-kenya-agroforestry-manual": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Rachel_the_tireless_tree_planter%2C_Kenya_photo_2.jpg/960px-Rachel_the_tireless_tree_planter%2C_Kenya_photo_2.jpg",
-    "credit": "Wikimedia Commons (Rachel the tireless tree planter, Kenya photo 2.)"
+    "url": "/academy/icraf-kenya-agroforestry-manual.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "icraf-kenya-local-names": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg/960px-Acacia_%28Vachellia_tortilis%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-22%2C_DD_98.jpg",
-    "credit": "Wikimedia Commons (Acacia (Vachellia tortilis), parque nacional de )"
+    "url": "/academy/icraf-kenya-local-names.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "syntropic-farming-guide-gotsch": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/KaffrineAgroforestry.jpg/960px-KaffrineAgroforestry.jpg",
-    "credit": "Wikimedia Commons (KaffrineAgroforestry.jpg)"
+    "url": "/academy/syntropic-farming-guide-gotsch.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "fao-africa-agroecology-2024": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Women_smallholder_farmers_in_Kenya.jpg/960px-Women_smallholder_farmers_in_Kenya.jpg",
-    "credit": "Wikimedia Commons (Women smallholder farmers in Kenya.jpg)"
+    "url": "/academy/fao-africa-agroecology-2024.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "fao-120-studies-soil-health": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Biochar_applied_to_crop_fields.png/960px-Biochar_applied_to_crop_fields.png",
-    "credit": "Wikimedia Commons (Biochar applied to crop fields.png)"
+    "url": "/academy/fao-120-studies-soil-health.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "life-in-syntropy-youtube": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg/960px-Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg",
-    "credit": "Wikimedia Commons (Agroforesterie (ma\u00efs et ch\u00e2taigner)(2).jpg)"
+    "url": "/academy/life-in-syntropy-youtube.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   },
   "life-in-syntropy-film": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Reforestation_style.jpg",
-    "credit": "Wikimedia Commons (Reforestation style.jpg)"
+    "url": "/academy/life-in-syntropy-film.webp",
+    "credit": "KISAHOMI Knowledge Hub"
   }
 };
