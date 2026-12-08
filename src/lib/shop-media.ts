@@ -128,24 +128,24 @@ export const SERVICE_MEDIA: Record<string, MediaAsset> = {
     "credit": "Wikimedia Commons (Training women farmers on climate smart innovati)"
   },
   "training_syntropic_regenerative": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg/960px-Agroforesterie_%28ma%C3%AFs_et_ch%C3%A2taigner%29%282%29.jpg",
-    "credit": "Wikimedia Commons (Agroforesterie (ma\u00efs et ch\u00e2taigner)(2).jpg)"
+    "url": "/services/syntropic-agroforestry.webp",
+    "credit": "KISAHOMI Agronomy"
   },
   "crop_advisory": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Gajendra_Singh_Shekhawat_interacting_with_the_women_farmer_after_inspecting_the_condition_of_standing_paddy_crops_affected_by_pest-attack_in_Tarusingh_and_Champapur_village_of_Boudh_district%2C_in_Odisha.jpg/960px-thumbnail.jpg",
-    "credit": "Wikimedia Commons (Gajendra Singh Shekhawat interacting with the wo)"
+    "url": "/services/crop-advisory.webp",
+    "credit": "KISAHOMI Agronomy"
   },
   "mechanised_land_prep": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg/960px-Tractor_New_Holland_T6.165_plowing_%28Zadobrova%2C_Ljubljana%29.jpg",
-    "credit": "Wikimedia Commons (Tractor New Holland T6.165 plowing (Zadobrova, L)"
+    "url": "/services/mechanised-land-prep.webp",
+    "credit": "KISAHOMI Mechanisation"
   },
   "circular_apiary": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Beekeeping_hive_tool.jpg/960px-Beekeeping_hive_tool.jpg",
-    "credit": "Wikimedia Commons (Beekeeping hive tool.jpg)"
+    "url": "/services/circular-apiary.webp",
+    "credit": "KISAHOMI Circular Systems"
   },
   "farm_management": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Organic_Tomato_Farm.jpg/960px-Organic_Tomato_Farm.jpg",
-    "credit": "Wikimedia Commons (Organic Tomato Farm.jpg)"
+    "url": "/services/farm-management.webp",
+    "credit": "KISAHOMI Farm Operations"
   },
   "buzzing_safari_school": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/DeWitt_Clinton_Park_School_Garden.jpg/960px-DeWitt_Clinton_Park_School_Garden.jpg",

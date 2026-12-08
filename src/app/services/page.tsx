@@ -62,12 +62,6 @@ const SERVICES = [
     summary: 'Turnkey supervision, labour scheduling, input supply, and harvest aggregation under KISAHOMI production standards.',
     icon: Wrench,
   },
-  {
-    code: 'buzzing_safari_school',
-    title: 'Buzzing Safari — Institutional School Farming',
-    summary: 'Replicable 3-phase, 5-module school agroecology and beekeeping program for primary and secondary schools across the four counties.',
-    icon: School,
-  },
 ];
 
 export default function ServicesPage() {
