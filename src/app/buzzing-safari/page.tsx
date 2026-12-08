@@ -12,18 +12,21 @@ const PHASES = [
   {
     phase: 'Phase 1',
     title: 'Foundation, Living Soil & Garden Setup',
+    image: '/buzzing/phase-1-soil.webp',
     detail:
       'Demarcate a 0.25-acre school plot, run baseline soil pH/NPK tests, establish compost & vermiculture pits, and plant fast-growing indigenous leafy vegetables (Kunde, Apoth, Mrenda, Osuga) alongside pollinator strips.',
   },
   {
     phase: 'Phase 2',
     title: 'Pollinator Integration, Apiculture & Syntropic Trees',
+    image: '/buzzing/phase-2-pollinators.webp',
     detail:
       'Introduce safe school-perimeter Langstroth beehives, hibiscus and moringa agroforestry rows, and student-led biodiversity observation journals studying Africa’s pollinators and tiny wonders.',
   },
   {
     phase: 'Phase 3',
     title: 'Student-Led Harvest, School Nutrition & Micro-Enterprise',
+    image: '/buzzing/phase-3-harvest.webp',
     detail:
       'Students harvest nutrient-dense produce for school feeding programs, record yields and Leaf Brix, and aggregate surplus botanicals and honey through KISAHOMI to fund ongoing school farm operations.',
   },
@@ -33,26 +36,31 @@ const MODULES = [
   {
     num: '01',
     title: 'Sustainable Vegetable Production & Indigenous Greens',
+    image: '/buzzing/mod-1-greens.webp',
     desc: 'Hands-on bed preparation, mulching, and organic cultivation of Kunde, Apoth, Mrenda, Osuga, and hibiscus.',
   },
   {
     num: '02',
     title: 'Apiculture, Pollination Ecology & Safe Hive Stewardship',
+    image: '/buzzing/mod-2-apiculture.webp',
     desc: 'Understanding bees, butterflies, and pollinators — how Africa’s tiny wonders multiply crop yields and biodiversity.',
   },
   {
     num: '03',
     title: 'Living Soils, Composting & Biochar Making',
+    image: '/buzzing/mod-3-compost.webp',
     desc: 'Turning school kitchen and garden waste into rich organic vermicompost and biochar soil amendments.',
   },
   {
     num: '04',
     title: 'Water Harvesting & Syntropic School Food Forests',
+    image: '/buzzing/mod-4-water.webp',
     desc: 'Contour swales, rainwater retention, and multi-strata fruit and medicinal tree planting around school compounds.',
   },
   {
     num: '05',
     title: 'Youth Agribusiness, Record-Keeping & Nutrition',
+    image: '/buzzing/mod-5-agribusiness.webp',
     desc: 'Harvest weighing, Brix nutrient testing, transparent record-keeping, and connecting school farms to community nutrition.',
   },
 ];
@@ -119,9 +127,9 @@ export default function BuzzingSafariPage() {
               Yala Township Primary School (Gem, Siaya County)
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
-              Supervised on-site with partner school educators with KISAHOMI Production Specialists, our 0.25-acre pilot plot at Yala Township Primary School
-              serves as the replicable blueprint for institutional school farming across all four
-              counties.
+              Supervised on-site with partner school educators and KISAHOMI Production Specialists,
+              our 0.25-acre pilot plot at Yala Township Primary School serves as the replicable
+              blueprint for institutional school farming across all four counties.
             </p>
             <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-kisahomi-forest">
               <span className="inline-flex items-center gap-1.5 rounded-lg bg-kisahomi-cream px-3 py-2">
@@ -155,14 +163,53 @@ export default function BuzzingSafariPage() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-kisahomi-leaf" />
-                <span><strong>Migori County:</strong> Uriri &amp; Rongo partner school gardens linked to local outgrowers.</span>
+                <span><strong>Migori County:</strong> Uriri &amp; Rongo partner school gardens linked to local farms.</span>
               </li>
             </ul>
           </div>
         </div>
+
+        {/* Real Flagship Pilot Field & Classroom Gallery */}
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              img: '/buzzing/pilot-classroom-teach.webp',
+              cap: 'Interactive Agribusiness & Record-Keeping Lesson',
+            },
+            {
+              img: '/buzzing/pilot-classroom-group.webp',
+              cap: 'Student Group Work — Farm Management & Finance',
+            },
+            {
+              img: '/buzzing/pilot-compound.webp',
+              cap: 'Active School Plot & Expansion Beds',
+            },
+            {
+              img: '/buzzing/pilot-classrooms.webp',
+              cap: 'Living Classroom & Crop Rows',
+            },
+            {
+              img: '/buzzing/pilot-rows.webp',
+              cap: 'Thriving Indigenous Vegetable Lines',
+            },
+            {
+              img: '/buzzing/pilot-sacks.webp',
+              cap: 'School Compost & Harvest Sacks',
+            },
+          ].map((g) => (
+            <div key={g.img} className="kisahomi-card overflow-hidden">
+              <img
+                src={g.img}
+                alt={g.cap}
+                className="aspect-video w-full object-cover"
+              />
+              <p className="px-3 py-2 text-xs font-semibold text-kisahomi-forest">{g.cap}</p>
+            </div>
+          ))}
+        </div>
       </section>
 
-      {/* 3-Phase Rollout */}
+      {/* 3-Phase Rollout with Realistic Photos */}
       <section className="border-y border-kisahomi-forest/10 bg-kisahomi-sand/50 py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
@@ -173,19 +220,28 @@ export default function BuzzingSafariPage() {
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {PHASES.map((p) => (
-              <div key={p.phase} className="kisahomi-card p-6">
-                <span className="inline-block rounded-full bg-kisahomi-forest px-3 py-1 text-xs font-bold text-kisahomi-gold">
-                  {p.phase}
-                </span>
-                <h3 className="mt-3 font-serif text-xl font-bold text-kisahomi-forest">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{p.detail}</p>
+              <div key={p.phase} className="kisahomi-card group flex flex-col overflow-hidden">
+                <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
+                  <img
+                    src={p.image}
+                    alt={`${p.phase} — ${p.title}`}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute left-3 top-3 rounded-full bg-kisahomi-forest/95 px-3 py-1 text-xs font-bold text-kisahomi-gold shadow-sm">
+                    {p.phase}
+                  </span>
+                </div>
+                <div className="p-6">
+                  <h3 className="font-serif text-xl font-bold text-kisahomi-forest">{p.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{p.detail}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 5 Core Curriculum Modules */}
+      {/* 5 Core Curriculum Modules with Realistic Photos */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
           Practical Learning
@@ -193,12 +249,23 @@ export default function BuzzingSafariPage() {
         <h2 className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
           Five Core Buzzing Safari Curriculum Modules
         </h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {MODULES.map((m) => (
-            <div key={m.num} className="kisahomi-card p-6">
-              <span className="font-serif text-3xl font-bold text-kisahomi-gold">{m.num}</span>
-              <h3 className="mt-2 font-serif text-lg font-bold text-kisahomi-forest">{m.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{m.desc}</p>
+            <div key={m.num} className="kisahomi-card group flex flex-col overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
+                <img
+                  src={m.image}
+                  alt={`Module ${m.num} — ${m.title}`}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute left-3 top-3 rounded-full bg-kisahomi-gold px-2.5 py-0.5 text-xs font-bold text-kisahomi-ink shadow-sm">
+                  Module {m.num}
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="font-serif text-lg font-bold text-kisahomi-forest">{m.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{m.desc}</p>
+              </div>
             </div>
           ))}
         </div>
