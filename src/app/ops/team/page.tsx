@@ -37,6 +37,7 @@ const ALL_ROLES = [
 export default function OpsTeamPage() {
   const [members, setMembers] = useState<StaffMember[]>([]);
   const [saving, setSaving] = useState(false);
+  const [provisioning, setProvisioning] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -63,6 +64,24 @@ export default function OpsTeamPage() {
   useEffect(() => {
     refresh();
   }, []);
+
+  async function handleProvisionCoreAccounts() {
+    setProvisioning(true);
+    setNotice(null);
+    setError(null);
+    const res = await fetch('/api/v1/ops/team/provision-accounts', { method: 'POST' });
+    const data = await res.json();
+    setProvisioning(false);
+    if (!res.ok) {
+      setError(data.error || 'Batch provisioning failed.');
+      return;
+    }
+    const summary = (data.results || [])
+      .map((r: { email: string; status: string }) => `${r.email} (${r.status})`)
+      .join(', ');
+    setNotice(`All 6 accounts provisioned with first-login password change enforced: ${summary}`);
+    refresh();
+  }
 
   async function handleCreateStaff(e: React.FormEvent) {
     e.preventDefault();
@@ -158,6 +177,25 @@ export default function OpsTeamPage() {
           centre admins, and farm managers. Non-executive roles are automatically restricted from
           private farm/manager identities, financial ledgers, and audit logs.
         </p>
+      </div>
+
+      <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-forest p-5 text-white shadow-sm flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-wider text-kisahomi-gold">
+            1-Click Core Account Provisioning (First-Login Password Change Enforced)
+          </p>
+          <p className="mt-1 text-xs text-white/90">
+            Creates/activates Management (Maria, Ben, Churchill) and Outgrowers (Regina, Kentice, Dorothy) in Supabase Auth, links their Soil Reports, and requires a password change on first login.
+          </p>
+        </div>
+        <button
+          type="button"
+          disabled={provisioning}
+          onClick={handleProvisionCoreAccounts}
+          className="shrink-0 rounded-full bg-kisahomi-gold px-4 py-2.5 text-xs font-bold text-kisahomi-ink hover:bg-amber-300 disabled:opacity-50"
+        >
+          {provisioning ? 'Provisioning...' : 'Provision All 6 Accounts'}
+        </button>
       </div>
 
       {notice && (

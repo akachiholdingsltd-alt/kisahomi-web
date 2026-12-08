@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import InstallAppBanner from '@/components/InstallAppBanner';
+import FirstLoginPasswordPrompt from '@/components/FirstLoginPasswordPrompt';
 
 export const viewport: Viewport = {
   themeColor: '#133f2f',
@@ -37,6 +38,7 @@ export default function RootLayout({
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
+        <FirstLoginPasswordPrompt />
         <InstallAppBanner />
       </body>
     </html>
