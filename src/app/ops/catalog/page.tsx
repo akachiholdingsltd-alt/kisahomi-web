@@ -1,31 +1,20 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import {
-  PackagePlus,
-  Tag,
-  Trash2,
-  Upload,
-  QrCode,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Save,
-} from 'lucide-react';
+import { Tag, PlusCircle, Trash2, Edit3, CheckCircle2, Image as ImageIcon, X } from 'lucide-react';
 
 interface ProductRow {
   id: string;
   sku: string;
   name: string;
-  catalog_group: string;
+  catalog_group: 'produce' | 'input' | 'seedling';
   category: string;
   unit: string;
   description: string;
   base_retail_price_kes: number;
-  image_url?: string | null;
-  member_discount_pct?: number | null;
-  qr_batch_code?: string | null;
+  image_url: string | null;
+  member_discount_pct: number | null;
+  qr_batch_code: string | null;
   is_published: boolean;
 }
 
@@ -38,470 +27,419 @@ interface CouponRow {
   min_order_kes: number;
   valid_until: string | null;
   max_uses: number | null;
-  used_count: number;
   is_active: boolean;
 }
 
 export default function OpsCatalogPage() {
-  const [tab, setTab] = useState<'products' | 'coupons'>('products');
   const [products, setProducts] = useState<ProductRow[]>([]);
   const [coupons, setCoupons] = useState<CouponRow[]>([]);
+  const [tab, setTab] = useState<'products' | 'coupons'>('products');
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
+  const [editingCouponId, setEditingCouponId] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [saving, setSaving] = useState(false);
 
-  const [newProd, setNewProd] = useState({
+  const emptyProduct = {
     sku: '',
     name: '',
-    catalog_group: 'produce',
-    category: 'Botanicals & Herbs',
-    unit: '500g Pack',
+    catalog_group: 'produce' as 'produce' | 'input' | 'seedling',
+    category: 'Botanicals',
+    unit: 'kg',
     description: '',
     base_retail_price_kes: '',
-    member_discount_pct: '',
-    qr_batch_code: '',
     image_url: '',
-  });
+    member_discount_pct: '25',
+    qr_batch_code: '',
+    is_published: true,
+  };
+  const [prodForm, setProdForm] = useState(emptyProduct);
 
-  const [newCoupon, setNewCoupon] = useState({
+  const emptyCoupon = {
     code: '',
     description: '',
-    discount_type: 'percent',
+    discount_type: 'percent' as 'percent' | 'fixed_kes',
     discount_value: '10',
     min_order_kes: '0',
     valid_until: '',
     max_uses: '',
-  });
+    is_active: true,
+  };
+  const [coupForm, setCoupForm] = useState(emptyCoupon);
 
-  async function refresh() {
+  async function loadCatalog() {
     const res = await fetch('/api/v1/ops/catalog');
-    if (res.ok) {
-      const d = await res.json();
-      setProducts(d.products || []);
-      setCoupons(d.coupons || []);
-    } else if (res.status === 403) {
-      setError('Super Admin or Director access required.');
-    }
+    if (!res.ok) return;
+    const d = await res.json();
+    setProducts(d.products || []);
+    setCoupons(d.coupons || []);
   }
 
   useEffect(() => {
-    refresh();
+    loadCatalog();
   }, []);
 
-  async function uploadImageFile(file: File): Promise<string | null> {
-    const fd = new FormData();
-    fd.append('file', file);
-    fd.append('folder', 'catalog');
-    const res = await fetch('/api/v1/ops/evidence', { method: 'POST', body: fd });
-    const d = await res.json();
-    if (!res.ok) {
-      setError(d.error || 'Image upload failed.');
-      return null;
-    }
-    return d.url || null;
+  function startEditProduct(p: ProductRow) {
+    setEditingProductId(p.id);
+    setProdForm({
+      sku: p.sku,
+      name: p.name,
+      catalog_group: p.catalog_group,
+      category: p.category,
+      unit: p.unit,
+      description: p.description,
+      base_retail_price_kes: String(p.base_retail_price_kes),
+      image_url: p.image_url || '',
+      member_discount_pct: p.member_discount_pct !== null ? String(p.member_discount_pct) : '',
+      qr_batch_code: p.qr_batch_code || '',
+      is_published: p.is_published,
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  async function handleCreateProduct(e: React.FormEvent) {
+  function startEditCoupon(c: CouponRow) {
+    setEditingCouponId(c.id);
+    setCoupForm({
+      code: c.code,
+      description: c.description || '',
+      discount_type: c.discount_type,
+      discount_value: String(c.discount_value),
+      min_order_kes: String(c.min_order_kes || 0),
+      valid_until: c.valid_until ? c.valid_until.slice(0, 10) : '',
+      max_uses: c.max_uses ? String(c.max_uses) : '',
+      is_active: c.is_active,
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function handleSaveProduct(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     setNotice(null);
     setError(null);
+    const payload = {
+      kind: 'product',
+      id: editingProductId || undefined,
+      sku: prodForm.sku,
+      name: prodForm.name,
+      catalog_group: prodForm.catalog_group,
+      category: prodForm.category,
+      unit: prodForm.unit,
+      description: prodForm.description,
+      base_retail_price_kes: Number(prodForm.base_retail_price_kes || 0),
+      image_url: prodForm.image_url.trim() || null,
+      member_discount_pct: prodForm.member_discount_pct ? Number(prodForm.member_discount_pct) : null,
+      qr_batch_code: prodForm.qr_batch_code.trim() || null,
+      is_published: prodForm.is_published,
+    };
 
     const res = await fetch('/api/v1/ops/catalog', {
-      method: 'POST',
+      method: editingProductId ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'product',
-        ...newProd,
-        base_retail_price_kes: Number(newProd.base_retail_price_kes || 0),
-        member_discount_pct: newProd.member_discount_pct ? Number(newProd.member_discount_pct) : null,
-        qr_batch_code: newProd.qr_batch_code || null,
-        image_url: newProd.image_url || null,
-      }),
+      body: JSON.stringify(payload),
     });
     const d = await res.json();
     setSaving(false);
     if (!res.ok) {
-      setError(d.error || 'Could not add product.');
+      setError(d.error || 'Could not save product.');
       return;
     }
-    setNotice(`Added "${newProd.name}" to CHIRO Marketplace.`);
-    setNewProd({
-      sku: '',
-      name: '',
-      catalog_group: 'produce',
-      category: 'Botanicals & Herbs',
-      unit: '500g Pack',
-      description: '',
-      base_retail_price_kes: '',
-      member_discount_pct: '',
-      qr_batch_code: '',
-      image_url: '',
-    });
-    refresh();
+    setNotice(editingProductId ? `Updated "${prodForm.name}" across the storefront!` : `Added "${prodForm.name}" to catalog!`);
+    setEditingProductId(null);
+    setProdForm(emptyProduct);
+    loadCatalog();
   }
 
-  async function handleQuickSaveProduct(p: ProductRow) {
-    setNotice(null);
-    const res = await fetch('/api/v1/ops/catalog', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'product',
-        id: p.id,
-        name: p.name,
-        description: p.description,
-        base_retail_price_kes: Number(p.base_retail_price_kes),
-        member_discount_pct: p.member_discount_pct ?? null,
-        qr_batch_code: p.qr_batch_code || null,
-        image_url: p.image_url || null,
-        is_published: p.is_published,
-      }),
-    });
-    if (res.ok) {
-      setNotice(`Saved changes for ${p.name}.`);
-    } else {
-      const d = await res.json();
-      setError(d.error || 'Update failed.');
-    }
-  }
-
-  async function handleDeleteProduct(id: string, name: string) {
-    if (!confirm(`Delete "${name}" permanently from CHIRO?`)) return;
-    const res = await fetch(`/api/v1/ops/catalog?kind=product&id=${id}`, { method: 'DELETE' });
-    if (res.ok) {
-      setNotice(`Removed "${name}".`);
-      refresh();
-    }
-  }
-
-  async function handleCreateCoupon(e: React.FormEvent) {
+  async function handleSaveCoupon(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
     setNotice(null);
     setError(null);
+    const payload = {
+      kind: 'coupon',
+      id: editingCouponId || undefined,
+      code: coupForm.code,
+      description: coupForm.description,
+      discount_type: coupForm.discount_type,
+      discount_value: Number(coupForm.discount_value),
+      min_order_kes: Number(coupForm.min_order_kes || 0),
+      valid_until: coupForm.valid_until || null,
+      max_uses: coupForm.max_uses ? Number(coupForm.max_uses) : null,
+      is_active: coupForm.is_active,
+    };
+
     const res = await fetch('/api/v1/ops/catalog', {
-      method: 'POST',
+      method: editingCouponId ? 'PATCH' : 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'coupon',
-        code: newCoupon.code,
-        description: newCoupon.description,
-        discount_type: newCoupon.discount_type,
-        discount_value: Number(newCoupon.discount_value),
-        min_order_kes: Number(newCoupon.min_order_kes || 0),
-        valid_until: newCoupon.valid_until ? new Date(newCoupon.valid_until).toISOString() : null,
-        max_uses: newCoupon.max_uses ? Number(newCoupon.max_uses) : null,
-      }),
+      body: JSON.stringify(payload),
     });
     const d = await res.json();
     setSaving(false);
     if (!res.ok) {
-      setError(d.error || 'Could not create coupon.');
+      setError(d.error || 'Could not save coupon.');
       return;
     }
-    setNotice(`Seasonal coupon "${newCoupon.code.toUpperCase()}" created.`);
-    setNewCoupon({
-      code: '',
-      description: '',
-      discount_type: 'percent',
-      discount_value: '10',
-      min_order_kes: '0',
-      valid_until: '',
-      max_uses: '',
-    });
-    refresh();
+    setNotice(editingCouponId ? `Updated coupon ${coupForm.code.toUpperCase()}!` : `Created coupon ${coupForm.code.toUpperCase()}!`);
+    setEditingCouponId(null);
+    setCoupForm(emptyCoupon);
+    loadCatalog();
   }
 
-  async function handleToggleCoupon(c: CouponRow) {
-    const res = await fetch('/api/v1/ops/catalog', {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kind: 'coupon', id: c.id, is_active: !c.is_active }),
-    });
-    if (res.ok) refresh();
+  async function handleDelete(kind: 'product' | 'coupon', id: string) {
+    if (!window.confirm(`Permanently delete this ${kind}?`)) return;
+    const res = await fetch(`/api/v1/ops/catalog?kind=${kind}&id=${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      setNotice(`Deleted ${kind}.`);
+      loadCatalog();
+    }
   }
 
-  async function handleDeleteCoupon(id: string) {
-    if (!confirm('Delete this coupon permanently?')) return;
-    const res = await fetch(`/api/v1/ops/catalog?kind=coupon&id=${id}`, { method: 'DELETE' });
-    if (res.ok) refresh();
+  async function handleImageFile(file: File | null) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => setProdForm((prev) => ({ ...prev, image_url: String(reader.result || '') }));
+    reader.readAsDataURL(file);
   }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-            Super Admin Full Store Control
-          </p>
-          <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-            Catalog, Images, Discounts, QR Codes &amp; Coupons
-          </h1>
-          <p className="mt-1 text-sm text-kisahomi-muted">
-            Add, edit, or delete CHIRO products, upload or remove item images, set discounts &amp;
-            seasonal coupon codes, and link Scan-to-Soil product QR batches.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setTab('products')}
-            className={`rounded-xl px-4 py-2 text-xs font-bold ${
-              tab === 'products'
-                ? 'bg-kisahomi-forest text-kisahomi-cream'
-                : 'border border-kisahomi-forest/20 bg-white text-kisahomi-forest'
-            }`}
-          >
-            Products &amp; Images ({products.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('coupons')}
-            className={`rounded-xl px-4 py-2 text-xs font-bold ${
-              tab === 'coupons'
-                ? 'bg-kisahomi-forest text-kisahomi-cream'
-                : 'border border-kisahomi-forest/20 bg-white text-kisahomi-forest'
-            }`}
-          >
-            Seasonal Coupons ({coupons.length})
-          </button>
-        </div>
+      <div>
+        <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
+          Super Admin Storefront CMS
+        </p>
+        <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
+          Catalog, Images, Discounts, QR Codes &amp; Coupons
+        </h1>
+        <p className="mt-1 text-sm text-kisahomi-muted">
+          Full Super Admin control: add or edit EVERY field on existing products (SKU, price,
+          category, unit, member discount, QR batch, image) and edit existing coupons.
+        </p>
+      </div>
+
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setTab('products')}
+          className={`rounded-xl px-4 py-2 text-xs font-bold ${
+            tab === 'products' ? 'bg-kisahomi-forest text-white' : 'border border-kisahomi-forest/15 bg-white text-kisahomi-forest'
+          }`}
+        >
+          Products, Seedlings &amp; Inputs ({products.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('coupons')}
+          className={`rounded-xl px-4 py-2 text-xs font-bold ${
+            tab === 'coupons' ? 'bg-kisahomi-forest text-white' : 'border border-kisahomi-forest/15 bg-white text-kisahomi-forest'
+          }`}
+        >
+          Discount Coupons ({coupons.length})
+        </button>
       </div>
 
       {notice && (
         <div className="flex items-center gap-2 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
-          <CheckCircle2 className="h-4 w-4 text-kisahomi-leaf" />
-          {notice}
+          <CheckCircle2 className="h-4 w-4 text-kisahomi-leaf" /> {notice}
         </div>
       )}
       {error && (
-        <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
           {error}
         </div>
       )}
 
       {tab === 'products' ? (
-        <div className="space-y-6">
-          {/* Add New Product Form */}
-          <form onSubmit={handleCreateProduct} className="kisahomi-card space-y-3 p-6">
-            <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
-              <PackagePlus className="h-5 w-5 text-kisahomi-leaf" /> Add New Product, Seedling or Input
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-4">
+        <div className="grid gap-6 lg:grid-cols-12">
+          <form onSubmit={handleSaveProduct} className="kisahomi-card space-y-3 p-6 lg:col-span-5">
+            <div className="flex items-center justify-between">
+              <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
+                {editingProductId ? <Edit3 className="h-5 w-5 text-kisahomi-leaf" /> : <PlusCircle className="h-5 w-5 text-kisahomi-leaf" />}
+                {editingProductId ? 'Edit Existing Product' : 'Add New Product'}
+              </h2>
+              {editingProductId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingProductId(null);
+                    setProdForm(emptyProduct);
+                  }}
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-red-600"
+                >
+                  <X className="h-3.5 w-3.5" /> Cancel Edit
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
                 required
-                placeholder="SKU (e.g. KSH-PRD-NEW)"
-                value={newProd.sku}
-                onChange={(e) => setNewProd({ ...newProd, sku: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs font-mono"
-              />
-              <input
-                type="text"
-                required
-                placeholder="Product Name"
-                value={newProd.name}
-                onChange={(e) => setNewProd({ ...newProd, name: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs sm:col-span-2"
+                placeholder="SKU / Code (e.g. KSH-PRD-HIB)"
+                value={prodForm.sku}
+                onChange={(e) => setProdForm({ ...prodForm, sku: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs"
               />
               <select
-                value={newProd.catalog_group}
-                onChange={(e) => setNewProd({ ...newProd, catalog_group: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold"
+                value={prodForm.catalog_group}
+                onChange={(e) =>
+                  setProdForm({ ...prodForm, catalog_group: e.target.value as 'produce' | 'input' | 'seedling' })
+                }
+                className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
               >
-                <option value="produce">Produce</option>
-                <option value="seedling">Seedling</option>
-                <option value="input">Farm Input</option>
+                <option value="produce">Farm Produce</option>
+                <option value="seedling">Nursery Seedlings</option>
+                <option value="input">Regenerative Bio-Inputs</option>
               </select>
             </div>
-            <div className="grid gap-3 sm:grid-cols-4">
+
+            <input
+              type="text"
+              required
+              placeholder="Product Name"
+              value={prodForm.name}
+              onChange={(e) => setProdForm({ ...prodForm, name: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+
+            <div className="grid grid-cols-2 gap-2">
               <input
                 type="text"
                 required
                 placeholder="Category"
-                value={newProd.category}
-                onChange={(e) => setNewProd({ ...newProd, category: e.target.value })}
+                value={prodForm.category}
+                onChange={(e) => setProdForm({ ...prodForm, category: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
               />
               <input
                 type="text"
                 required
-                placeholder="Unit (e.g. 500g Pack)"
-                value={newProd.unit}
-                onChange={(e) => setNewProd({ ...newProd, unit: e.target.value })}
+                placeholder="Unit (kg, g, ml, L, seedling)"
+                value={prodForm.unit}
+                onChange={(e) => setProdForm({ ...prodForm, unit: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+              />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <input
+                type="number"
+                required
+                placeholder="Price (KES)"
+                value={prodForm.base_retail_price_kes}
+                onChange={(e) => setProdForm({ ...prodForm, base_retail_price_kes: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
               />
               <input
                 type="number"
-                required
-                placeholder="Retail Price (KES)"
-                value={newProd.base_retail_price_kes}
-                onChange={(e) => setNewProd({ ...newProd, base_retail_price_kes: e.target.value })}
+                placeholder="Member Disc %"
+                value={prodForm.member_discount_pct}
+                onChange={(e) => setProdForm({ ...prodForm, member_discount_pct: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
               />
               <input
                 type="text"
-                placeholder="QR Batch Code (optional)"
-                value={newProd.qr_batch_code}
-                onChange={(e) => setNewProd({ ...newProd, qr_batch_code: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs font-mono"
+                placeholder="QR Batch Code"
+                value={prodForm.qr_batch_code}
+                onChange={(e) => setProdForm({ ...prodForm, qr_batch_code: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs"
               />
             </div>
+
             <textarea
               rows={2}
               required
-              placeholder="Product description..."
-              value={newProd.description}
-              onChange={(e) => setNewProd({ ...newProd, description: e.target.value })}
+              placeholder="Product Description"
+              value={prodForm.description}
+              onChange={(e) => setProdForm({ ...prodForm, description: e.target.value })}
               className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
             />
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-kisahomi-forest/20 bg-kisahomi-cream px-3 py-2 text-xs font-semibold text-kisahomi-forest">
-                <Upload className="h-3.5 w-3.5" />
-                {newProd.image_url ? 'Image Uploaded (Replace)' : 'Upload Product Image'}
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0];
-                    if (!f) return;
-                    const url = await uploadImageFile(f);
-                    if (url) setNewProd((prev) => ({ ...prev, image_url: url }));
-                  }}
-                />
-              </label>
-              <button type="submit" disabled={saving} className="kisahomi-btn-primary">
-                {saving ? 'Saving...' : 'Add Product to CHIRO'}
-              </button>
+
+            <div className="space-y-1.5 rounded-xl border border-kisahomi-forest/15 bg-kisahomi-cream/40 p-3">
+              <div className="flex items-center justify-between">
+                <label className="flex items-center gap-1 text-xs font-semibold text-kisahomi-forest">
+                  <ImageIcon className="h-3.5 w-3.5 text-kisahomi-leaf" /> Product Image URL or Upload
+                </label>
+                {prodForm.image_url && (
+                  <button
+                    type="button"
+                    onClick={() => setProdForm({ ...prodForm, image_url: '' })}
+                    className="text-[11px] font-semibold text-red-600 hover:underline"
+                  >
+                    Remove Image
+                  </button>
+                )}
+              </div>
+              <input
+                type="text"
+                placeholder="Image URL or upload file below"
+                value={prodForm.image_url}
+                onChange={(e) => setProdForm({ ...prodForm, image_url: e.target.value })}
+                className="w-full rounded-lg border border-kisahomi-forest/20 bg-white px-2.5 py-1.5 text-xs"
+              />
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleImageFile(e.target.files?.[0] || null)}
+                className="block w-full text-xs text-kisahomi-muted"
+              />
             </div>
+
+            <label className="flex items-center gap-2 text-xs font-semibold text-kisahomi-forest">
+              <input
+                type="checkbox"
+                checked={prodForm.is_published}
+                onChange={(e) => setProdForm({ ...prodForm, is_published: e.target.checked })}
+              />
+              Published on Live CHIRO Storefront
+            </label>
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full rounded-full bg-kisahomi-forest py-2.5 text-xs font-bold text-white hover:bg-kisahomi-forest-light disabled:opacity-50"
+            >
+              {saving ? 'Saving...' : editingProductId ? 'Save Changes to Product' : 'Publish New Product'}
+            </button>
           </form>
 
-          {/* Existing Products Inline Editor */}
-          <div className="space-y-3">
+          <div className="space-y-2.5 lg:col-span-7">
+            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+              All Catalog Entries ({products.length})
+            </h2>
             {products.map((p) => (
-              <div key={p.id} className="kisahomi-card p-4">
-                <div className="grid gap-3 md:grid-cols-12 md:items-center">
-                  <div className="md:col-span-3">
-                    <p className="font-mono text-[11px] font-bold text-kisahomi-leaf">{p.sku}</p>
-                    <input
-                      type="text"
-                      value={p.name}
-                      onChange={(e) =>
-                        setProducts((prev) =>
-                          prev.map((x) => (x.id === p.id ? { ...x, name: e.target.value } : x))
-                        )
-                      }
-                      className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5 text-xs font-semibold text-kisahomi-forest"
-                    />
-                  </div>
-                  <div className="md:col-span-3">
-                    <textarea
-                      rows={2}
-                      value={p.description || ''}
-                      onChange={(e) =>
-                        setProducts((prev) =>
-                          prev.map((x) => (x.id === p.id ? { ...x, description: e.target.value } : x))
-                        )
-                      }
-                      className="w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1 text-[11px]"
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-2 md:col-span-3">
-                    <div>
-                      <label className="text-[10px] font-semibold text-kisahomi-muted">Price (KES)</label>
-                      <input
-                        type="number"
-                        value={p.base_retail_price_kes}
-                        onChange={(e) =>
-                          setProducts((prev) =>
-                            prev.map((x) =>
-                              x.id === p.id
-                                ? { ...x, base_retail_price_kes: Number(e.target.value) }
-                                : x
-                            )
-                          )
-                        }
-                        className="w-full rounded-lg border border-kisahomi-forest/20 px-2 py-1 text-xs font-bold"
-                      />
-                    </div>
-                    <div>
-                      <label className="text-[10px] font-semibold text-kisahomi-muted">QR Batch</label>
-                      <input
-                        type="text"
-                        placeholder="KSH-2026-..."
-                        value={p.qr_batch_code || ''}
-                        onChange={(e) =>
-                          setProducts((prev) =>
-                            prev.map((x) =>
-                              x.id === p.id ? { ...x, qr_batch_code: e.target.value } : x
-                            )
-                          )
-                        }
-                        className="w-full rounded-lg border border-kisahomi-forest/20 px-2 py-1 font-mono text-[11px]"
-                      />
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap items-center justify-end gap-1.5 md:col-span-3">
-                    <label
-                      title="Upload custom photo"
-                      className="cursor-pointer rounded-lg border border-kisahomi-forest/20 bg-kisahomi-cream p-1.5 text-kisahomi-forest hover:bg-kisahomi-sand"
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={async (e) => {
-                          const f = e.target.files?.[0];
-                          if (!f) return;
-                          const url = await uploadImageFile(f);
-                          if (url) {
-                            const updated = { ...p, image_url: url };
-                            setProducts((prev) => prev.map((x) => (x.id === p.id ? updated : x)));
-                            await handleQuickSaveProduct(updated);
-                          }
-                        }}
-                      />
-                    </label>
-                    {p.qr_batch_code && (
-                      <Link
-                        href={`/trace/${p.qr_batch_code}`}
-                        target="_blank"
-                        title="Open QR Passport"
-                        className="rounded-lg border border-kisahomi-forest/20 bg-white p-1.5 text-kisahomi-forest"
-                      >
-                        <QrCode className="h-3.5 w-3.5" />
-                      </Link>
+              <div key={p.id} className="kisahomi-card flex items-center justify-between gap-3 p-3.5">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded bg-kisahomi-forest/10 px-1.5 py-0.5 font-mono text-[10px] font-bold text-kisahomi-forest">
+                      {p.sku}
+                    </span>
+                    <span className="text-xs font-bold text-kisahomi-forest">{p.name}</span>
+                    {!p.is_published && (
+                      <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+                        Draft
+                      </span>
                     )}
-                    <button
-                      type="button"
-                      title={p.is_published ? 'Hide from CHIRO' : 'Publish to CHIRO'}
-                      onClick={() => {
-                        const updated = { ...p, is_published: !p.is_published };
-                        setProducts((prev) => prev.map((x) => (x.id === p.id ? updated : x)));
-                        handleQuickSaveProduct(updated);
-                      }}
-                      className="rounded-lg border border-kisahomi-forest/20 bg-white p-1.5 text-kisahomi-forest"
-                    >
-                      {p.is_published ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5 text-amber-600" />}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleQuickSaveProduct(p)}
-                      className="inline-flex items-center gap-1 rounded-lg bg-kisahomi-forest px-2.5 py-1.5 text-[11px] font-bold text-white"
-                    >
-                      <Save className="h-3 w-3" /> Save
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteProduct(p.id, p.name)}
-                      className="rounded-lg bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
                   </div>
+                  <p className="mt-0.5 text-[11px] text-kisahomi-muted">
+                    KES {Number(p.base_retail_price_kes).toLocaleString()} / {p.unit} &bull; {p.catalog_group} &bull; QR:{' '}
+                    {p.qr_batch_code || 'None'}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => startEditProduct(p)}
+                    className="inline-flex items-center gap-1 rounded-full bg-kisahomi-forest px-3 py-1.5 text-[11px] font-bold text-white hover:bg-kisahomi-forest-light"
+                  >
+                    <Edit3 className="h-3 w-3" /> Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete('product', p.id)}
+                    className="rounded-full border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             ))}
@@ -509,113 +447,126 @@ export default function OpsCatalogPage() {
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-12">
-          <form onSubmit={handleCreateCoupon} className="kisahomi-card space-y-3 p-6 lg:col-span-5">
-            <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
-              <Tag className="h-5 w-5 text-kisahomi-leaf" /> Create Seasonal Coupon
-            </h2>
+          <form onSubmit={handleSaveCoupon} className="kisahomi-card space-y-3 p-6 lg:col-span-5">
+            <div className="flex items-center justify-between">
+              <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
+                <Tag className="h-5 w-5 text-kisahomi-leaf" />
+                {editingCouponId ? 'Edit Existing Coupon' : 'Create Seasonal Coupon'}
+              </h2>
+              {editingCouponId && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingCouponId(null);
+                    setCoupForm(emptyCoupon);
+                  }}
+                  className="text-xs font-semibold text-red-600"
+                >
+                  Cancel
+                </button>
+              )}
+            </div>
+
             <input
               type="text"
               required
               placeholder="Coupon Code (e.g. HARVEST15)"
-              value={newCoupon.code}
-              onChange={(e) => setNewCoupon({ ...newCoupon, code: e.target.value.toUpperCase() })}
-              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-sm uppercase"
+              value={coupForm.code}
+              onChange={(e) => setCoupForm({ ...coupForm, code: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 font-mono text-xs uppercase"
             />
             <input
               type="text"
-              placeholder="Description (e.g. Long Rains Planting Promo)"
-              value={newCoupon.description}
-              onChange={(e) => setNewCoupon({ ...newCoupon, description: e.target.value })}
-              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+              placeholder="Description"
+              value={coupForm.description}
+              onChange={(e) => setCoupForm({ ...coupForm, description: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
             />
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-2 gap-2">
               <select
-                value={newCoupon.discount_type}
-                onChange={(e) => setNewCoupon({ ...newCoupon, discount_type: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold"
+                value={coupForm.discount_type}
+                onChange={(e) => setCoupForm({ ...coupForm, discount_type: e.target.value as 'percent' | 'fixed_kes' })}
+                className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
               >
-                <option value="percent">% Off Order</option>
-                <option value="fixed_kes">Fixed KES Off</option>
+                <option value="percent">Percent (%)</option>
+                <option value="fixed_kes">Fixed KES</option>
               </select>
               <input
                 type="number"
                 required
-                placeholder="Value (e.g. 15)"
-                value={newCoupon.discount_value}
-                onChange={(e) => setNewCoupon({ ...newCoupon, discount_value: e.target.value })}
-                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <input
-                type="date"
-                value={newCoupon.valid_until}
-                onChange={(e) => setNewCoupon({ ...newCoupon, valid_until: e.target.value })}
+                placeholder="Value"
+                value={coupForm.discount_value}
+                onChange={(e) => setCoupForm({ ...coupForm, discount_value: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
               />
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               <input
                 type="number"
-                placeholder="Max Uses (optional)"
-                value={newCoupon.max_uses}
-                onChange={(e) => setNewCoupon({ ...newCoupon, max_uses: e.target.value })}
+                placeholder="Min Order (KES)"
+                value={coupForm.min_order_kes}
+                onChange={(e) => setCoupForm({ ...coupForm, min_order_kes: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+              />
+              <input
+                type="date"
+                value={coupForm.valid_until}
+                onChange={(e) => setCoupForm({ ...coupForm, valid_until: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
               />
             </div>
-            <button type="submit" disabled={saving} className="kisahomi-btn-primary w-full">
-              {saving ? 'Creating...' : 'Activate Seasonal Coupon'}
+            <label className="flex items-center gap-2 text-xs font-semibold text-kisahomi-forest">
+              <input
+                type="checkbox"
+                checked={coupForm.is_active}
+                onChange={(e) => setCoupForm({ ...coupForm, is_active: e.target.checked })}
+              />
+              Active Coupon
+            </label>
+            <button
+              type="submit"
+              disabled={saving}
+              className="w-full rounded-full bg-kisahomi-forest py-2.5 text-xs font-bold text-white hover:bg-kisahomi-forest-light"
+            >
+              {saving ? 'Saving...' : editingCouponId ? 'Update Coupon' : 'Create Coupon'}
             </button>
           </form>
 
-          <div className="kisahomi-card p-6 lg:col-span-7">
+          <div className="space-y-2.5 lg:col-span-7">
             <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Active &amp; Paused Coupons ({coupons.length})
+              Existing Coupons ({coupons.length})
             </h2>
-            <div className="mt-4 space-y-2.5">
-              {coupons.length === 0 ? (
-                <p className="rounded-xl bg-kisahomi-cream p-6 text-center text-xs text-kisahomi-muted">
-                  No seasonal coupons yet. Create one on the left.
-                </p>
-              ) : (
-                coupons.map((c) => (
-                  <div
-                    key={c.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-kisahomi-cream px-4 py-3 text-xs"
+            {coupons.map((c) => (
+              <div key={c.id} className="kisahomi-card flex items-center justify-between gap-3 p-4 text-xs">
+                <div>
+                  <span className="rounded bg-kisahomi-forest/10 px-2 py-0.5 font-mono font-bold text-kisahomi-forest">
+                    {c.code}
+                  </span>
+                  <span className="ml-2 font-semibold text-kisahomi-leaf">
+                    {c.discount_type === 'percent' ? `${c.discount_value}% OFF` : `KES ${c.discount_value} OFF`}
+                  </span>
+                  <p className="mt-1 text-kisahomi-muted">
+                    {c.description || 'Storefront promotion'} &bull; Status: {c.is_active ? 'Active' : 'Paused'}
+                  </p>
+                </div>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => startEditCoupon(c)}
+                    className="inline-flex items-center gap-1 rounded-full bg-kisahomi-forest px-3 py-1.5 text-[11px] font-bold text-white"
                   >
-                    <div>
-                      <p className="font-mono text-sm font-bold text-kisahomi-forest">{c.code}</p>
-                      <p className="text-kisahomi-muted">
-                        {c.discount_type === 'percent'
-                          ? `${c.discount_value}% Off`
-                          : `KES ${c.discount_value} Off`}{' '}
-                        &bull; Used {c.used_count}
-                        {c.max_uses ? `/${c.max_uses}` : ''}
-                        {c.description ? ` • ${c.description}` : ''}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => handleToggleCoupon(c)}
-                        className={`rounded-lg px-2.5 py-1 font-bold ${
-                          c.is_active
-                            ? 'bg-kisahomi-leaf/15 text-kisahomi-forest'
-                            : 'bg-amber-100 text-amber-800'
-                        }`}
-                      >
-                        {c.is_active ? 'Active (Pause)' : 'Paused (Resume)'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteCoupon(c.id)}
-                        className="rounded-lg bg-red-50 p-1.5 text-red-700"
-                      >
-                        <Trash2 className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
+                    <Edit3 className="h-3 w-3" /> Edit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete('coupon', c.id)}
+                    className="rounded-full border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       )}

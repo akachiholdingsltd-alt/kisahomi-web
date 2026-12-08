@@ -46,25 +46,25 @@ export default async function OpsOverviewPage() {
 
       {/* KPI Cards */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="kisahomi-card p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            Active Cultivated Acreage
+        <div className="rounded-2xl border border-kisahomi-leaf/40 bg-kisahomi-forest p-5 text-white shadow-md">
+          <p className="text-xs font-bold uppercase tracking-wider text-kisahomi-gold">
+            Live Total Cultivated Acreage
           </p>
-          <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">
-            {totalCultivated.toFixed(3)} ac
+          <p className="mt-2 font-serif text-3xl font-bold text-white">
+            {totalCultivated.toFixed(3)} Acres
           </p>
-          <p className="mt-1 text-xs text-kisahomi-muted">
-            0.875 ac Akachi Block + 6.100 ac Outgrowers
+          <p className="mt-1 text-xs font-medium text-white/95">
+            0.875 Acres Core Block + 6.100 Acres Outgrowers
           </p>
         </div>
 
         <div className="kisahomi-card p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            KISAHOMI HQ (Ogero)
+            KISAHOMI HQ &amp; Siaya Hub
           </p>
           <p className="mt-2 font-serif text-3xl font-bold text-kisahomi-forest">30.0 ac</p>
           <p className="mt-1 text-xs text-kisahomi-muted">
-            Processing, Demo &amp; Training (Excluded from cultivated)
+            Main HQ + Siaya County Aggregation Centre (Excluded from cultivated)
           </p>
         </div>
 

@@ -163,15 +163,15 @@ export default function OpsSitesPage() {
             {outgrowerAcres.toFixed(3)} ac
           </p>
         </div>
-        <div className="kisahomi-card bg-kisahomi-forest p-5 text-kisahomi-cream">
+        <div className="rounded-2xl border border-kisahomi-leaf/40 bg-kisahomi-forest p-5 text-white shadow-md">
           <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-gold">
             Live Total Cultivated Acreage
           </p>
-          <p className="mt-1 font-serif text-3xl font-bold">
+          <p className="mt-1 font-serif text-3xl font-bold text-white">
             {(akachiAcres + outgrowerAcres).toFixed(3)} ac
           </p>
-          <p className="mt-1 text-[11px] text-kisahomi-cream/80">
-            Excludes 30-acre Ogero HQ (Processing, Demo &amp; Training)
+          <p className="mt-1 text-xs font-medium text-white/95">
+            Excludes KISAHOMI HQ &amp; Siaya County Aggregation Centre (Processing, Demo &amp; Training)
           </p>
         </div>
       </div>

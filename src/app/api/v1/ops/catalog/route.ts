@@ -194,6 +194,8 @@ export async function PATCH(request: Request) {
     if (body.kind === 'product' && body.id) {
       const updates: Record<string, unknown> = {};
       for (const k of [
+        'sku',
+        'catalog_group',
         'name',
         'category',
         'unit',
@@ -204,7 +206,9 @@ export async function PATCH(request: Request) {
         'qr_batch_code',
         'is_published',
       ]) {
-        if (k in body) updates[k] = body[k];
+        if (k in body) {
+          updates[k] = k === 'sku' && typeof body[k] === 'string' ? body[k].toUpperCase().trim() : body[k];
+        }
       }
 
       const { error } = await admin.from('products').update(updates).eq('id', body.id);
@@ -226,22 +230,35 @@ export async function PATCH(request: Request) {
     }
 
     if (body.kind === 'coupon' && body.id) {
-      const { error } = await admin
-        .from('coupons')
-        .update({ is_active: Boolean(body.is_active) })
-        .eq('id', body.id);
+      const updates: Record<string, unknown> = {};
+      for (const k of [
+        'code',
+        'description',
+        'discount_type',
+        'discount_value',
+        'min_order_kes',
+        'valid_until',
+        'max_uses',
+        'is_active',
+      ]) {
+        if (k in body) {
+          updates[k] = k === 'code' && typeof body[k] === 'string' ? body[k].toUpperCase().trim() : body[k];
+        }
+      }
+
+      const { error } = await admin.from('coupons').update(updates).eq('id', body.id);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
       await logAuditEvent({
         actorId: gate.user.id,
         actorEmail: gate.user.email || 'admin',
         actorRole: gate.role,
-        action: 'cms_toggle_coupon',
+        action: 'cms_update_coupon',
         resourceType: 'coupons',
         resourceId: body.id,
         severity: 'info',
         ipAddress: getClientIp(request),
-        metadata: { is_active: Boolean(body.is_active) },
+        metadata: updates,
       });
 
       return NextResponse.json({ ok: true });

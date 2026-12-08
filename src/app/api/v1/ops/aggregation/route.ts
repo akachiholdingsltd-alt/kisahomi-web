@@ -32,11 +32,19 @@ const MovementSchema = z.object({
 
 const DEFAULT_CENTERS = [
   {
+    code: 'KSH-AGG-SYA',
+    county_name: 'Siaya',
+    sub_county: 'Siaya County HQ',
+    public_label: 'KISAHOMI HQ & Siaya County Aggregation Centre',
+    private_host_note: 'Dual-role hub: Serves as BOTH the Main HQ Processing/Aggregation Hub AND the Siaya County Aggregation Centre.',
+    status: 'active',
+  },
+  {
     code: 'KSH-AGG-MGR',
     county_name: 'Migori',
     sub_county: 'Uriri',
     public_label: 'Migori County Aggregation Centre (Uriri)',
-    private_host_note: 'Hosted at Dorcas Farm receiving, storage & dispatch point (Uriri) — executive eyes only.',
+    private_host_note: 'Hosted at Uriri receiving, storage & dispatch point — executive eyes only.',
     status: 'active',
   },
   {
@@ -88,8 +96,15 @@ export async function GET() {
         .limit(100),
     ]);
 
-    const rawCenters = centersRes.data && centersRes.data.length > 0 ? centersRes.data : DEFAULT_CENTERS;
-    const centers = rawCenters.map((c) => ({
+    const dbCenters = centersRes.data || [];
+    const hasSiayaHq = dbCenters.some((c) => c.code === 'KSH-AGG-SYA');
+    const mergedCenters = dbCenters.length > 0
+      ? hasSiayaHq
+        ? dbCenters
+        : [DEFAULT_CENTERS[0], ...dbCenters]
+      : DEFAULT_CENTERS;
+
+    const centers = mergedCenters.map((c) => ({
       ...c,
       private_host_note: canSeePrivate ? c.private_host_note : null,
     }));

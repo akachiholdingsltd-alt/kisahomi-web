@@ -26,6 +26,11 @@ export function canSeePrivateFarmDetails(role?: string | null): boolean {
   return EXECUTIVE_PRIVACY_ROLES.includes(role);
 }
 
+export function canUploadFarmerDocuments(role?: string | null): boolean {
+  // Super Admin, Director, Operations (Ms. Otieno), Production (Mr. Walgwe), Data Analytics (Mr. Audi)
+  return canSeePrivateFarmDetails(role);
+}
+
 export function canManageTeam(role?: string | null): boolean {
   return role === 'super_admin' || role === 'director';
 }
@@ -35,16 +40,7 @@ export function canViewAuditLogs(role?: string | null): boolean {
 }
 
 export function canAddressSoilAndLeafQueries(role?: string | null): boolean {
-  return Boolean(
-    role &&
-      [
-        'super_admin',
-        'director',
-        'operations_manager',
-        'field_officer',
-        'processing_manager',
-      ].includes(role)
-  );
+  return canSeePrivateFarmDetails(role);
 }
 
 export const ROLE_NAV_ACCESS: Record<string, string[]> = {
@@ -55,7 +51,9 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
     '/ops/orders',
     '/ops/inquiries',
     '/ops/aggregation',
+    '/ops/dispatch',
     '/ops/sites',
+    '/ops/documents',
     '/ops/field',
     '/ops/inventory',
     '/ops/payouts',
@@ -64,7 +62,9 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   field_officer: [
     '/ops',
     '/ops/sites',
+    '/ops/documents',
     '/ops/aggregation',
+    '/ops/dispatch',
     '/ops/field',
     '/ops/livestock',
     '/ops/inquiries',
@@ -74,6 +74,8 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
     '/ops',
     '/ops/processing',
     '/ops/aggregation',
+    '/ops/dispatch',
+    '/ops/documents',
     '/ops/field',
     '/ops/traceability',
     '/ops/inventory',
@@ -81,10 +83,10 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
     '/ops/inquiries',
     '/ops/governance',
   ],
-  aggregation_admin: ['/ops', '/ops/aggregation', '/ops/inventory', '/ops/traceability', '/ops/sites'],
-  storekeeper: ['/ops', '/ops/orders', '/ops/inventory', '/ops/aggregation', '/ops/traceability'],
+  aggregation_admin: ['/ops', '/ops/aggregation', '/ops/dispatch', '/ops/inventory', '/ops/traceability', '/ops/sites'],
+  storekeeper: ['/ops', '/ops/orders', '/ops/inventory', '/ops/aggregation', '/ops/dispatch', '/ops/traceability'],
   sales_marketing: ['/ops', '/ops/orders', '/ops/inquiries'],
-  site_supervisor: ['/ops', '/ops/sites', '/ops/field', '/ops/aggregation'],
+  site_supervisor: ['/ops', '/ops/sites', '/ops/field', '/ops/aggregation', '/ops/dispatch'],
   livestock_officer: ['/ops', '/ops/livestock', '/ops/field', '/ops/sites'],
   finance_reviewer: ['/ops', '/ops/finance', '/ops/payouts', '/ops/governance', '/ops/orders'],
   auditor: ['/ops', '/ops/audit', '/ops/finance', '/ops/governance', '/ops/inventory', '/ops/payouts'],
@@ -111,49 +113,49 @@ export const ROLE_RESTRICTIONS: RoleRestrictionSpec[] = [
     role: 'super_admin',
     label: 'Super Admin',
     department: 'executive',
-    canDo: 'Full ERP access, team provisioning, private farm/manager directory, financial ledgers, and immutable audit logs.',
+    canDo: 'Full ERP access, catalog/coupon editing, farmer document uploads, team provisioning, private farm/manager directory, financial ledgers, and immutable audit logs.',
     cannotDo: 'Cannot delete or edit immutable security audit log entries.',
   },
   {
     role: 'director',
     label: 'Director (JSC)',
     department: 'executive',
-    canDo: 'Full visibility across operations, settlements, private farm/manager directory, and audit logs.',
+    canDo: 'Full visibility across operations, settlements, farmer documents, private farm/manager directory, and audit logs.',
     cannotDo: 'Cannot alter immutable audit history.',
   },
   {
     role: 'operations_manager',
     label: 'Head of Operations (Ms. Otieno)',
     department: 'operations_sales',
-    canDo: 'Triages all incoming inquiries & orders, views private farm/manager names, oversees aggregation, soil/leaf queries, inventory, and payouts.',
+    canDo: 'Triages all incoming inquiries & orders, uploads farmer documents, views private farm/manager names, oversees aggregation, GPS dispatch, soil/leaf queries, inventory, and payouts.',
     cannotDo: 'Cannot create/delete super admin users or modify JSC profit-share governance.',
   },
   {
     role: 'field_officer',
     label: 'Head of Production (Mr. Walgwe)',
     department: 'production',
-    canDo: 'Views private farm/manager directory, manages field logs, soil/leaf lab queries, livestock, and farm-to-aggregation schedules.',
+    canDo: 'Views private farm/manager directory, uploads farmer documents, manages field logs, auto-captured soil/Brix readings, livestock, and farm-to-aggregation schedules.',
     cannotDo: 'Cannot access financial accounts, payout approvals, or team role provisioning.',
   },
   {
     role: 'processing_manager',
     label: 'Head of Processing & Analytics (Mr. Audi)',
     department: 'processing_analytics',
-    canDo: 'Views private farm/manager directory, manages HQ processing, QR traceability, soil/leaf lab data analysis, aggregation intake, and JSC reports.',
+    canDo: 'Views private farm/manager directory, uploads farmer documents, manages HQ multi-unit processing, QR traceability, soil/leaf lab data analysis, aggregation intake, and JSC reports.',
     cannotDo: 'Cannot edit financial bank ledgers or delete audit trails.',
   },
   {
     role: 'aggregation_admin',
     label: 'County Aggregation Centre Admin',
     department: 'operations_sales',
-    canDo: 'Logs farm receiving, QC grading, weighing, storage bays, and dispatch to KISAHOMI HQ.',
+    canDo: 'Logs farm receiving, produce quality photos, QC grading, weighing, storage bays, and GPS transport dispatches to KISAHOMI HQ.',
     cannotDo: 'Cannot view private farm manager names, financial ledgers, payouts, or other users’ personal data.',
   },
   {
     role: 'storekeeper',
     label: 'Nairobi Hub Packaging & Dispatch (Brenda)',
     department: 'operations_sales',
-    canDo: 'Manages Nairobi hub inventory, order fulfilment, export dispatch, and QR lot verification.',
+    canDo: 'Manages Nairobi hub inventory, live GPS receiving/delivery notes, order fulfilment, export dispatch, and QR lot verification.',
     cannotDo: 'Cannot view private farm/manager names, farmer payouts, finance periods, or team settings.',
   },
   {
@@ -167,21 +169,21 @@ export const ROLE_RESTRICTIONS: RoleRestrictionSpec[] = [
     role: 'site_supervisor',
     label: 'Farm Manager / Outgrower Supervisor',
     department: 'production',
-    canDo: 'Logs field activities and views anonymized network proximity & County Aggregation Centres.',
+    canDo: 'Logs field activities, tracks assigned GPS pickups, and views anonymized network proximity & County Aggregation Centres.',
     cannotDo: 'Cannot view other farms’ private names or manager names, orders, finance, or team settings.',
   },
   {
     role: 'livestock_officer',
     label: 'Livestock & Circular Officer',
     department: 'production',
-    canDo: 'Logs apiary, vermiculture, BSF, and rabbitry metrics.',
+    canDo: 'Logs poultry/hatchery, apiary, vermiculture, BSF, and rabbitry metrics.',
     cannotDo: 'Cannot view private farm manager identities, orders, payouts, or finance.',
   },
   {
     role: 'finance_reviewer',
     label: 'Finance Reviewer',
     department: 'executive',
-    canDo: 'Reviews finance periods, farmer payout statements, and JSC profit-share ledgers.',
+    canDo: 'Reviews finance periods, order job profitability, unit production cost sheets, farmer payout statements, and JSC profit-share ledgers.',
     cannotDo: 'Cannot alter field data, private farm directories, or user roles.',
   },
   {

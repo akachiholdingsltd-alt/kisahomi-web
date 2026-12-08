@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { ShoppingBag, LogOut, LayoutDashboard, Printer, User } from 'lucide-react';
+import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, ExternalLink } from 'lucide-react';
 
 interface BuyerOrder {
   id: string;
@@ -46,6 +46,16 @@ export default function BuyerAccountPage() {
   const [txInputs, setTxInputs] = useState<Record<string, string>>({});
   const [payoutMsg, setPayoutMsg] = useState<string | null>(null);
   const [payoutErr, setPayoutErr] = useState<string | null>(null);
+  const [farmerDocs, setFarmerDocs] = useState<Array<{
+    id: string;
+    farmer_code: string;
+    title: string;
+    doc_type: string;
+    file_url: string;
+    notes: string | null;
+    auto_shared: boolean;
+    created_at: string;
+  }>>([]);
 
   useEffect(() => {
     async function loadAccount() {
@@ -53,6 +63,10 @@ export default function BuyerAccountPage() {
         fetch('/api/v1/account/confirm-payout')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
+        .catch(() => {});
+      fetch('/api/v1/ops/documents?scope=mine')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
         .catch(() => {});
       setLoading(false);
         return;
@@ -89,6 +103,10 @@ export default function BuyerAccountPage() {
       fetch('/api/v1/account/confirm-payout')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
+        .catch(() => {});
+      fetch('/api/v1/ops/documents?scope=mine')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
         .catch(() => {});
       setLoading(false);
     }
@@ -202,6 +220,62 @@ export default function BuyerAccountPage() {
         </div>
       </div>
 
+
+
+      {/* Private Farm Reports & Documents Section */}
+      <section className="mt-10">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+              My Farm Reports &amp; Documents
+            </h2>
+            <p className="mt-1 text-xs text-kisahomi-muted">
+              Soil &amp; Brix test reports, farm development plans, and official KISAHOMI documents shared with your account.
+            </p>
+          </div>
+          {isStaff && (
+            <Link href="/ops/documents" className="text-xs font-bold text-kisahomi-leaf hover:underline">
+              Manage All Farmer Documents &rarr;
+            </Link>
+          )}
+        </div>
+        {farmerDocs.length === 0 ? (
+          <div className="kisahomi-card mt-4 p-5 text-xs text-kisahomi-muted">
+            No private documents have been linked to your email yet. Completed Soil &amp; Brix tests and farm development reports will automatically appear here.
+          </div>
+        ) : (
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            {farmerDocs.map((doc) => (
+              <div key={doc.id} className="kisahomi-card flex flex-col justify-between gap-3 p-5">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="rounded bg-kisahomi-forest/10 px-2 py-0.5 font-mono text-[10px] font-bold text-kisahomi-forest">
+                      {doc.farmer_code}
+                    </span>
+                    {doc.auto_shared && (
+                      <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                        Auto-Shared
+                      </span>
+                    )}
+                  </div>
+                  <p className="mt-2 flex items-center gap-1.5 font-serif text-base font-bold text-kisahomi-forest">
+                    <FileText className="h-4 w-4 text-kisahomi-leaf" /> {doc.title}
+                  </p>
+                  {doc.notes && <p className="mt-1 text-xs text-kisahomi-muted">{doc.notes}</p>}
+                </div>
+                <a
+                  href={doc.file_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full bg-kisahomi-forest px-4 py-2 text-xs font-bold text-white hover:bg-kisahomi-forest-light"
+                >
+                  Open / Download Report <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Outgrower Payment Confirmation Section */}
       {payouts.length > 0 && (

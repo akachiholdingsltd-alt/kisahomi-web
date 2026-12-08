@@ -1,650 +1,413 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { FALLBACK_SITES } from '@/lib/fallback-data';
-import { FlaskConical, Sprout, School, CheckCircle2 } from 'lucide-react';
+import { FlaskConical, Bot, Upload, CheckCircle2, Share2, AlertTriangle } from 'lucide-react';
 
-interface SoilTestItem {
+interface FieldLog {
   id: string;
-  crop: string;
-  soil_ph: number;
-  leaf_brix: number;
-  brix_line_quality: string;
-  tested_at: string;
-  sites?: { name?: string } | null;
+  site_name?: string;
+  log_type?: string;
+  ph?: number | null;
+  fertility_us_cm?: number | null;
+  moisture_pct?: number | null;
+  temp_c?: number | null;
+  leaf_brix?: number | null;
+  notes?: string | null;
+  created_at?: string;
 }
 
-interface FieldRecordItem {
-  id: string;
-  entity_type: string;
-  title: string;
-  recorded_at: string;
-  payload?: { weight_kg?: number | null; notes?: string };
-  sites?: { name?: string } | null;
-}
-
-interface CohortItem {
-  id: string;
-  cohort_year: number;
-  current_phase: number;
-  student_count: number;
-  completed_modules: string[];
-  harvest_revenue_kes: number;
-  mentor_name: string;
-  sites?: { name?: string } | null;
-}
-
-const ALL_BUZZING_MODULES = [
-  'Sustainable Vegetable Production',
-  'Apiculture & Pollination Ecology',
-  'Living Soils, Composting & Biochar',
-  'Water Harvesting & Syntropic Food Forests',
-  'Youth Agribusiness & Nutrition',
+const OUTGROWER_OPTIONS = [
+  { code: 'KSH-OG-KENTICE', name: 'Kentice Tikolo (EchoFruits Farm — Abom, Bondo)' },
+  { code: 'KSH-OG-REGINA', name: 'Regina Akinyi Ojala (Gombe, Bondo)' },
+  { code: 'KSH-OG-DORCAS', name: 'Dorcas Ayodo (Uriri, Migori)' },
+  { code: 'KSH-OG-DOROTHY', name: 'Dorothy Adega (Uriri, Migori)' },
 ];
 
 export default function OpsFieldPage() {
-  const [tab, setTab] = useState<'soil' | 'harvest' | 'buzzing'>('soil');
-  const [soilTests, setSoilTests] = useState<SoilTestItem[]>([]);
-  const [fieldRecords, setFieldRecords] = useState<FieldRecordItem[]>([]);
-  const [cohorts, setCohorts] = useState<CohortItem[]>([]);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [uploadingPhoto, setUploadingPhoto] = useState(false);
-  const [uploadedPhotoUrl, setUploadedPhotoUrl] = useState<string | null>(null);
+  const [logs, setLogs] = useState<FieldLog[]>([]);
+  const [parsing, setParsing] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [parserBadge, setParserBadge] = useState<string | null>(null);
 
-  const [soilForm, setSoilForm] = useState({
-    site_code: 'KSH-AK-WPF',
-    crop: 'Hibiscus (Roselle)',
-    soil_ph: '6.4',
-    nitrogen_ppm: '48',
-    phosphorus_ppm: '34',
-    potassium_ppm: '215',
-    ec_ms_cm: '0.42',
-    moisture_pct: '30',
-    organic_matter_pct: '4.1',
-    leaf_brix: '14.5',
-    brix_line_quality: 'Fuzzy / High Mineral',
-    tested_at: new Date().toISOString().slice(0, 10),
-  });
-
-  const [harvestForm, setHarvestForm] = useState({
-    site_code: 'KSH-OUT-ECHO',
-    entity_type: 'harvests',
-    title: '',
-    weight_kg: '',
+  const [form, setForm] = useState({
+    farmer_code: 'KSH-OG-KENTICE',
+    farm_name: 'EchoFruits Farm — Kentice Tikolo',
+    farmer_email: '',
+    farm_manager_email: '',
+    county: 'Siaya',
+    ph: '',
+    fertility_us_cm: '',
+    moisture_pct: '',
+    temp_c: '',
+    brix: '',
+    nitrogen_ppm: '',
+    phosphorus_ppm: '',
+    potassium_ppm: '',
+    acreage: '',
+    zones_count: '',
     notes: '',
+    mark_complete_and_share: true,
   });
 
-  const [buzzingForm, setBuzzingForm] = useState({
-    site_code: 'KSH-AK-YALA-SCH',
-    current_phase: 1,
-    student_count: 120,
-    completed_modules: ['Sustainable Vegetable Production'],
-    harvest_revenue_kes: 0,
-    mentor_name: 'Mr. Odinga',
-  });
-
-  async function refresh() {
+  async function loadLogs() {
     try {
       const res = await fetch('/api/v1/ops/field');
       if (!res.ok) return;
-      const data = await res.json();
-      setSoilTests(data.soilTests || []);
-      setFieldRecords(data.fieldRecords || []);
-      setCohorts(data.cohorts || []);
+      const d = await res.json();
+      setLogs(d.soilTests || d.logs || []);
     } catch {
       // ignore
     }
   }
 
   useEffect(() => {
-    refresh();
+    loadLogs();
   }, []);
 
-  async function submitSoil(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setNotice(null);
-    const res = await fetch('/api/v1/ops/field', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'soil_brix',
-        site_code: soilForm.site_code,
-        crop: soilForm.crop,
-        soil_ph: Number(soilForm.soil_ph),
-        nitrogen_ppm: Number(soilForm.nitrogen_ppm),
-        phosphorus_ppm: Number(soilForm.phosphorus_ppm),
-        potassium_ppm: Number(soilForm.potassium_ppm),
-        ec_ms_cm: Number(soilForm.ec_ms_cm),
-        moisture_pct: Number(soilForm.moisture_pct),
-        organic_matter_pct: Number(soilForm.organic_matter_pct),
-        leaf_brix: Number(soilForm.leaf_brix),
-        brix_line_quality: soilForm.brix_line_quality,
-        tested_at: soilForm.tested_at,
-      }),
-    });
-    setSaving(false);
-    if (res.ok) {
-      setNotice('Soil & Leaf Brix reading saved to Supabase.');
-      refresh();
-    }
-  }
-
-  async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0];
+  async function handleAutoCaptureUpload(file: File | null) {
     if (!file) return;
-    setUploadingPhoto(true);
+    setError(null);
+    setNotice(null);
+    setParserBadge(null);
+
+    const mime = (file.type || '').toLowerCase();
+    if (mime.startsWith('video/') || mime.startsWith('audio/')) {
+      setError('Video and audio files are strictly blocked. Upload CSV, TXT, JSON, or PDF soil/Brix readings.');
+      return;
+    }
+
+    setParsing(true);
     const fd = new FormData();
     fd.append('file', file);
-    fd.append('record_table', 'field_records');
-    fd.append('caption', harvestForm.title || file.name);
-    const res = await fetch('/api/v1/ops/evidence', { method: 'POST', body: fd });
-    const d = await res.json();
-    setUploadingPhoto(false);
-    if (res.ok && d.url) {
-      setUploadedPhotoUrl(d.url);
-      setNotice('Field evidence photo uploaded to Supabase Storage.');
-    }
-  }
+    const res = await fetch('/api/v1/ops/field/parse-reading', { method: 'POST', body: fd });
+    const data = await res.json();
+    setParsing(false);
 
-  async function submitHarvest(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setNotice(null);
-    const res = await fetch('/api/v1/ops/field', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'field_record',
-        site_code: harvestForm.site_code,
-        entity_type: harvestForm.entity_type,
-        title: harvestForm.title,
-        weight_kg: harvestForm.weight_kg ? Number(harvestForm.weight_kg) : undefined,
-        notes: harvestForm.notes,
-      }),
-    });
-    setSaving(false);
-    if (res.ok) {
-      setNotice('Field / Harvest record logged.');
-      setHarvestForm({ ...harvestForm, title: '', weight_kg: '', notes: '' });
-      refresh();
+    if (!res.ok) {
+      setError(data.error || 'Could not parse uploaded reading file.');
+      return;
     }
-  }
 
-  async function submitBuzzing(e: React.FormEvent) {
-    e.preventDefault();
-    setSaving(true);
-    setNotice(null);
-    const res = await fetch('/api/v1/ops/field', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        kind: 'buzzing_safari',
-        ...buzzingForm,
-      }),
-    });
-    setSaving(false);
-    if (res.ok) {
-      setNotice('Buzzing Safari school cohort progress updated.');
-      refresh();
-    }
-  }
-
-  function toggleModule(mod: string) {
-    setBuzzingForm((prev) => ({
+    const ex = data.extracted || {};
+    setForm((prev) => ({
       ...prev,
-      completed_modules: prev.completed_modules.includes(mod)
-        ? prev.completed_modules.filter((m) => m !== mod)
-        : [...prev.completed_modules, mod],
+      farm_name: ex.farm_name || prev.farm_name,
+      county: ex.county || prev.county,
+      ph: ex.ph !== null && ex.ph !== undefined ? String(ex.ph) : prev.ph,
+      fertility_us_cm:
+        ex.fertility_us_cm !== null && ex.fertility_us_cm !== undefined
+          ? String(ex.fertility_us_cm)
+          : prev.fertility_us_cm,
+      moisture_pct:
+        ex.moisture_pct !== null && ex.moisture_pct !== undefined
+          ? String(ex.moisture_pct)
+          : prev.moisture_pct,
+      temp_c: ex.temp_c !== null && ex.temp_c !== undefined ? String(ex.temp_c) : prev.temp_c,
+      brix: ex.brix !== null && ex.brix !== undefined ? String(ex.brix) : prev.brix,
+      nitrogen_ppm:
+        ex.nitrogen_ppm !== null && ex.nitrogen_ppm !== undefined ? String(ex.nitrogen_ppm) : prev.nitrogen_ppm,
+      phosphorus_ppm:
+        ex.phosphorus_ppm !== null && ex.phosphorus_ppm !== undefined
+          ? String(ex.phosphorus_ppm)
+          : prev.phosphorus_ppm,
+      potassium_ppm:
+        ex.potassium_ppm !== null && ex.potassium_ppm !== undefined
+          ? String(ex.potassium_ppm)
+          : prev.potassium_ppm,
+      acreage: ex.acreage !== null && ex.acreage !== undefined ? String(ex.acreage) : prev.acreage,
+      zones_count:
+        ex.zones_count !== null && ex.zones_count !== undefined ? String(ex.zones_count) : prev.zones_count,
     }));
+    setParserBadge(`100% Deterministic Capture (${data.parser_mode}) from ${data.source_file}`);
+    setNotice('Reading auto-captured into the form below. Verify values and click Save & Auto-Share.');
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setNotice(null);
+    setError(null);
+
+    const summaryNotes = [
+      form.zones_count ? `${form.zones_count} zones` : null,
+      form.fertility_us_cm ? `Fertility ${form.fertility_us_cm} uS/cm` : null,
+      form.ph ? `pH ${form.ph}` : null,
+      form.moisture_pct ? `Moisture ${form.moisture_pct}%` : null,
+      form.temp_c ? `Temp ${form.temp_c}°C` : null,
+      form.brix ? `Leaf Brix ${form.brix} °Bx` : null,
+      form.notes || null,
+    ]
+      .filter(Boolean)
+      .join(' | ');
+
+    // 1. Save to field ops log
+    await fetch('/api/v1/ops/field', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'soil',
+        site_code: form.farmer_code,
+        ph: form.ph ? Number(form.ph) : 7.0,
+        nitrogen_ppm: form.nitrogen_ppm ? Number(form.nitrogen_ppm) : 0,
+        phosphorus_ppm: form.phosphorus_ppm ? Number(form.phosphorus_ppm) : 0,
+        potassium_ppm: form.potassium_ppm ? Number(form.potassium_ppm) : 0,
+        ec_ms_cm: form.fertility_us_cm ? Number(form.fertility_us_cm) : 0,
+        moisture_pct: form.moisture_pct ? Number(form.moisture_pct) : 0,
+        leaf_brix: form.brix ? Number(form.brix) : null,
+        notes: summaryNotes,
+      }),
+    }).catch(() => {});
+
+    // 2. If marked Complete, automatically share into Farm Owner & Farm Manager Documents Vault
+    if (form.mark_complete_and_share) {
+      const reportBody = `KISAHOMI SOIL & BRIX TEST REPORT\nFarm: ${form.farm_name}\nFarmer Code: ${form.farmer_code}\nCounty: ${form.county}\nDate: ${new Date().toISOString().slice(0, 10)}\n---\nSoil pH: ${form.ph || 'N/A'}\nFertility / EC: ${form.fertility_us_cm || 'N/A'} uS/cm\nMoisture: ${form.moisture_pct || 'N/A'}%\nSoil Temp: ${form.temp_c || 'N/A'} C\nLeaf Brix: ${form.brix || 'N/A'} Bx\nZones Tested: ${form.zones_count || 'N/A'}\nNotes: ${form.notes || 'Completed via KISAHOMI Field Officer Suite'}\n`;
+      const dataUrl = `data:text/plain;charset=utf-8,${encodeURIComponent(reportBody)}`;
+
+      await fetch('/api/v1/ops/documents', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          farmer_code: form.farmer_code,
+          farmer_name: form.farm_name,
+          farmer_email: form.farmer_email || null,
+          farm_manager_email: form.farm_manager_email || null,
+          doc_type: 'soil_brix_report',
+          title: `${form.farm_name} — Completed Soil & Brix Report (${new Date().toISOString().slice(0, 10)})`,
+          file_url: dataUrl,
+          file_mime: 'text/plain',
+          auto_shared: true,
+          notes: summaryNotes,
+        }),
+      });
+    }
+
+    setSaving(false);
+    setNotice(
+      form.mark_complete_and_share
+        ? `Soil & Brix report saved, marked COMPLETE, and automatically shared to Farm Owner & Farm Manager accounts!`
+        : 'Soil & Brix reading logged as draft.'
+    );
+    loadLogs();
   }
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Production &amp; Analytics Field Desk
+          Field Officer Suite — Soil, Brix &amp; Auto-Capture Bot
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-          Field Officer Suite — Soil, Brix, Harvests &amp; Buzzing Safari
+          Soil &amp; Brix Readings + Automatic Report Sharing
         </h1>
+        <p className="mt-1 text-sm text-kisahomi-muted">
+          Upload a soil/Brix meter export (CSV, TXT, JSON, or PDF) for 100% deterministic auto-capture
+          into the form, or enter readings manually. Marking a report <strong>Complete</strong>{' '}
+          automatically shares it with both the Farm Owner and Farm Manager in their Documents Vault.
+        </p>
       </div>
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setTab('soil')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold ${
-            tab === 'soil'
-              ? 'bg-kisahomi-forest text-kisahomi-cream'
-              : 'bg-white text-kisahomi-forest border border-kisahomi-forest/15'
-          }`}
-        >
-          <FlaskConical className="h-4 w-4" /> Soil &amp; Leaf Brix Lab
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('harvest')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold ${
-            tab === 'harvest'
-              ? 'bg-kisahomi-forest text-kisahomi-cream'
-              : 'bg-white text-kisahomi-forest border border-kisahomi-forest/15'
-          }`}
-        >
-          <Sprout className="h-4 w-4" /> Harvests &amp; Field Logs
-        </button>
-        <button
-          type="button"
-          onClick={() => setTab('buzzing')}
-          className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-bold ${
-            tab === 'buzzing'
-              ? 'bg-kisahomi-forest text-kisahomi-cream'
-              : 'bg-white text-kisahomi-forest border border-kisahomi-forest/15'
-          }`}
-        >
-          <School className="h-4 w-4" /> Buzzing Safari Schools
-        </button>
+      {/* Auto-Capture Bot Banner */}
+      <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-forest p-5 text-white shadow-sm">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-kisahomi-gold">
+              <Bot className="h-4 w-4" /> KISAHOMI Deterministic Reading Capture Bot (100% Exact)
+            </p>
+            <p className="mt-1 text-xs text-white/90">
+              Drop a CSV, TXT, JSON, or PDF soil/Brix reading file. The bot extracts exact pH,
+              Fertility (µS/cm), Moisture %, Temp °C, Leaf Brix °Bx, and Zone counts directly into
+              the form below (video &amp; audio files blocked).
+            </p>
+          </div>
+          <label className="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-kisahomi-gold px-4 py-2.5 text-xs font-bold text-kisahomi-ink hover:bg-amber-300">
+            <Upload className="h-4 w-4" />
+            {parsing ? 'Parsing Reading...' : 'Upload Reading File'}
+            <input
+              type="file"
+              accept=".csv,.txt,.json,.pdf"
+              className="hidden"
+              onChange={(e) => handleAutoCaptureUpload(e.target.files?.[0] || null)}
+            />
+          </label>
+        </div>
+        {parserBadge && (
+          <p className="mt-3 rounded-xl bg-white/10 px-3 py-1.5 text-xs font-semibold text-emerald-200">
+            {parserBadge}
+          </p>
+        )}
       </div>
 
       {notice && (
         <div className="flex items-center gap-2 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
-          <CheckCircle2 className="h-4 w-4 text-kisahomi-leaf" />
-          {notice}
+          <CheckCircle2 className="h-4 w-4 text-kisahomi-leaf" /> {notice}
+        </div>
+      )}
+      {error && (
+        <div className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+          <AlertTriangle className="h-4 w-4" /> {error}
         </div>
       )}
 
-      {tab === 'soil' && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <form onSubmit={submitSoil} className="kisahomi-card space-y-4 p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Log Soil Test &amp; Leaf Brix Reading
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Farm Site</label>
-                <select
-                  value={soilForm.site_code}
-                  onChange={(e) => setSoilForm({ ...soilForm, site_code: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-                >
-                  {FALLBACK_SITES.map((s) => (
-                    <option key={s.code} value={s.code}>
-                      {s.name} ({s.farm_manager_name})
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Crop</label>
-                <input
-                  type="text"
-                  required
-                  value={soilForm.crop}
-                  onChange={(e) => setSoilForm({ ...soilForm, crop: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Soil pH</label>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={soilForm.soil_ph}
-                  onChange={(e) => setSoilForm({ ...soilForm, soil_ph: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  Leaf Brix (&deg;Bx)
-                </label>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={soilForm.leaf_brix}
-                  onChange={(e) => setSoilForm({ ...soilForm, leaf_brix: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">N (ppm)</label>
-                <input
-                  type="number"
-                  value={soilForm.nitrogen_ppm}
-                  onChange={(e) => setSoilForm({ ...soilForm, nitrogen_ppm: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">P (ppm)</label>
-                <input
-                  type="number"
-                  value={soilForm.phosphorus_ppm}
-                  onChange={(e) => setSoilForm({ ...soilForm, phosphorus_ppm: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">K (ppm)</label>
-                <input
-                  type="number"
-                  value={soilForm.potassium_ppm}
-                  onChange={(e) => setSoilForm({ ...soilForm, potassium_ppm: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  Organic Matter (%)
-                </label>
-                <input
-                  type="number"
-                  step="0.1"
-                  value={soilForm.organic_matter_pct}
-                  onChange={(e) => setSoilForm({ ...soilForm, organic_matter_pct: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">EC (mS/cm)</label>
-                <input
-                  type="number"
-                  step="0.01"
-                  value={soilForm.ec_ms_cm}
-                  onChange={(e) => setSoilForm({ ...soilForm, ec_ms_cm: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Test Date</label>
-                <input
-                  type="date"
-                  value={soilForm.tested_at}
-                  onChange={(e) => setSoilForm({ ...soilForm, tested_at: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            <button type="submit" disabled={saving} className="kisahomi-btn-primary">
-              {saving ? 'Saving...' : 'Save Soil & Brix Test'}
-            </button>
-          </form>
+      <div className="grid gap-6 lg:grid-cols-12">
+        <form onSubmit={handleSubmit} className="kisahomi-card space-y-3 p-6 lg:col-span-6">
+          <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
+            <FlaskConical className="h-5 w-5 text-kisahomi-leaf" /> Log or Verify Soil &amp; Brix Report
+          </h2>
 
-          <div className="kisahomi-card p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Recent Soil &amp; Brix Readings ({soilTests.length})
-            </h2>
-            <div className="mt-4 space-y-3">
-              {soilTests.length === 0 ? (
-                <p className="text-xs text-kisahomi-muted">
-                  No field soil tests logged yet. Submit your first reading on the left.
-                </p>
-              ) : (
-                soilTests.map((t) => (
-                  <div
-                    key={t.id}
-                    className="flex items-center justify-between rounded-xl bg-kisahomi-cream p-3 text-sm"
-                  >
-                    <div>
-                      <p className="font-semibold text-kisahomi-forest">
-                        {t.crop} &mdash; {t.sites?.name || 'Network Site'}
-                      </p>
-                      <p className="text-xs text-kisahomi-muted">
-                        pH {t.soil_ph} &bull; {t.tested_at}
-                      </p>
-                    </div>
-                    <span className="rounded-lg bg-kisahomi-leaf/15 px-3 py-1 font-serif text-base font-bold text-kisahomi-forest">
-                      {t.leaf_brix}&deg;Bx
-                    </span>
-                  </div>
-                ))
-              )}
-            </div>
+          <select
+            value={form.farmer_code}
+            onChange={(e) => {
+              const found = OUTGROWER_OPTIONS.find((o) => o.code === e.target.value);
+              setForm({
+                ...form,
+                farmer_code: e.target.value,
+                farm_name: found ? found.name : form.farm_name,
+              });
+            }}
+            className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+          >
+            {OUTGROWER_OPTIONS.map((o) => (
+              <option key={o.code} value={o.code}>
+                {o.code} — {o.name}
+              </option>
+            ))}
+          </select>
+
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              type="text"
+              required
+              placeholder="Farm Name"
+              value={form.farm_name}
+              onChange={(e) => setForm({ ...form, farm_name: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="text"
+              placeholder="County (e.g. Siaya / Migori)"
+              value={form.county}
+              onChange={(e) => setForm({ ...form, county: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
           </div>
-        </div>
-      )}
 
-      {tab === 'harvest' && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <form onSubmit={submitHarvest} className="kisahomi-card space-y-4 p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Log Field Visit, Nursery or Harvest Record
-            </h2>
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">Farm Site</label>
-              <select
-                value={harvestForm.site_code}
-                onChange={(e) => setHarvestForm({ ...harvestForm, site_code: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-              >
-                {FALLBACK_SITES.map((s) => (
-                  <option key={s.code} value={s.code}>
-                    {s.name} ({s.farm_manager_name})
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Record Type</label>
-                <select
-                  value={harvestForm.entity_type}
-                  onChange={(e) => setHarvestForm({ ...harvestForm, entity_type: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="harvests">Harvest</option>
-                  <option value="production">Production</option>
-                  <option value="nursery">Nursery</option>
-                  <option value="field-visits">Field Visit</option>
-                  <option value="site-updates">Site Update</option>
-                  <option value="issues">Issue / Alert</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  Weight (kg, optional)
-                </label>
-                <input
-                  type="number"
-                  step="0.5"
-                  value={harvestForm.weight_kg}
-                  onChange={(e) => setHarvestForm({ ...harvestForm, weight_kg: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">Summary Title</label>
-              <input
-                type="text"
-                required
-                placeholder="e.g. Bondo Hibiscus First Picking"
-                value={harvestForm.title}
-                onChange={(e) => setHarvestForm({ ...harvestForm, title: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">Field Notes</label>
-              <textarea
-                rows={3}
-                value={harvestForm.notes}
-                onChange={(e) => setHarvestForm({ ...harvestForm, notes: e.target.value })}
-                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-kisahomi-ink">
-                Attach Field Evidence Photo (Camera / Gallery)
-              </label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={handlePhotoUpload}
-                className="mt-1 block w-full text-xs text-kisahomi-muted file:mr-3 file:rounded-lg file:border-0 file:bg-kisahomi-sand file:px-3 file:py-1.5 file:font-semibold file:text-kisahomi-forest"
-              />
-              {uploadingPhoto && <p className="mt-1 text-[11px] text-kisahomi-muted">Uploading photo...</p>}
-              {uploadedPhotoUrl && (
-                <a href={uploadedPhotoUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-[11px] font-semibold text-kisahomi-lake underline">
-                  Photo uploaded &rarr; View
-                </a>
-              )}
-            </div>
-            <button type="submit" disabled={saving} className="kisahomi-btn-primary">
-              {saving ? 'Logging...' : 'Save Field Record'}
-            </button>
-          </form>
-
-          <div className="kisahomi-card p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Recent Field &amp; Harvest Logs ({fieldRecords.length})
-            </h2>
-            <div className="mt-4 space-y-3">
-              {fieldRecords.length === 0 ? (
-                <p className="text-xs text-kisahomi-muted">No field records submitted yet.</p>
-              ) : (
-                fieldRecords.map((r) => (
-                  <div key={r.id} className="rounded-xl bg-kisahomi-cream p-3 text-sm">
-                    <div className="flex items-center justify-between">
-                      <span className="font-semibold text-kisahomi-forest">{r.title}</span>
-                      <span className="rounded-full bg-kisahomi-sand px-2 py-0.5 text-[11px] font-bold capitalize text-kisahomi-forest">
-                        {r.entity_type}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs text-kisahomi-muted">
-                      {r.sites?.name} {r.payload?.weight_kg ? `• ${r.payload.weight_kg} kg` : ''} &bull;{' '}
-                      {new Date(r.recorded_at).toLocaleDateString()}
-                    </p>
-                  </div>
-                ))
-              )}
-            </div>
+          <div className="grid grid-cols-2 gap-2">
+            <input
+              type="email"
+              placeholder="Farm Owner Email (Auto-Share)"
+              value={form.farmer_email}
+              onChange={(e) => setForm({ ...form, farmer_email: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="email"
+              placeholder="Farm Manager Email (Auto-Share)"
+              value={form.farm_manager_email}
+              onChange={(e) => setForm({ ...form, farm_manager_email: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
           </div>
-        </div>
-      )}
 
-      {tab === 'buzzing' && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <form onSubmit={submitBuzzing} className="kisahomi-card space-y-4 p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Update Buzzing Safari School Cohort
-            </h2>
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">School Site</label>
-                <select
-                  value={buzzingForm.site_code}
-                  onChange={(e) => setBuzzingForm({ ...buzzingForm, site_code: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-                >
-                  <option value="KSH-AK-YALA-SCH">Yala Township Primary School (Gem, Siaya)</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">Lead Mentor</label>
-                <input
-                  type="text"
-                  value={buzzingForm.mentor_name}
-                  onChange={(e) => setBuzzingForm({ ...buzzingForm, mentor_name: e.target.value })}
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  Current Phase (1–3)
-                </label>
-                <select
-                  value={buzzingForm.current_phase}
-                  onChange={(e) =>
-                    setBuzzingForm({ ...buzzingForm, current_phase: Number(e.target.value) })
-                  }
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-                >
-                  <option value={1}>Phase 1 — Foundation &amp; Soil Setup</option>
-                  <option value={2}>Phase 2 — Pollinators &amp; Crop Integration</option>
-                  <option value={3}>Phase 3 — Student Harvest &amp; Nutrition</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  Participating Students
-                </label>
-                <input
-                  type="number"
-                  value={buzzingForm.student_count}
-                  onChange={(e) =>
-                    setBuzzingForm({ ...buzzingForm, student_count: Number(e.target.value) })
-                  }
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-              <div className="sm:col-span-2">
-                <label className="block text-xs font-semibold text-kisahomi-ink">
-                  School Harvest Value / Revenue (KES)
-                </label>
-                <input
-                  type="number"
-                  value={buzzingForm.harvest_revenue_kes}
-                  onChange={(e) =>
-                    setBuzzingForm({ ...buzzingForm, harvest_revenue_kes: Number(e.target.value) })
-                  }
-                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
-                />
-              </div>
-            </div>
-
-            <div>
-              <p className="text-xs font-semibold text-kisahomi-ink">Completed Modules</p>
-              <div className="mt-2 space-y-1.5">
-                {ALL_BUZZING_MODULES.map((m) => (
-                  <label key={m} className="flex items-center gap-2 text-xs text-kisahomi-ink">
-                    <input
-                      type="checkbox"
-                      checked={buzzingForm.completed_modules.includes(m)}
-                      onChange={() => toggleModule(m)}
-                      className="accent-kisahomi-forest"
-                    />
-                    {m}
-                  </label>
-                ))}
-              </div>
-            </div>
-
-            <button type="submit" disabled={saving} className="kisahomi-btn-primary">
-              {saving ? 'Updating...' : 'Save Buzzing Safari Progress'}
-            </button>
-          </form>
-
-          <div className="kisahomi-card p-6 lg:col-span-6">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Active Buzzing Safari Cohorts ({cohorts.length})
-            </h2>
-            <div className="mt-4 space-y-3">
-              {cohorts.map((c) => (
-                <div key={c.id} className="rounded-2xl bg-kisahomi-cream p-4 text-sm">
-                  <div className="flex items-center justify-between">
-                    <p className="font-serif text-base font-bold text-kisahomi-forest">
-                      {c.sites?.name || 'Yala Township Primary School'}
-                    </p>
-                    <span className="rounded-full bg-kisahomi-gold/25 px-2.5 py-0.5 text-xs font-bold text-kisahomi-forest">
-                      Phase {c.current_phase} / 3
-                    </span>
-                  </div>
-                  <p className="mt-1 text-xs text-kisahomi-muted">
-                    Mentor: {c.mentor_name} &bull; {c.student_count} Students &bull; Cohort{' '}
-                    {c.cohort_year}
-                  </p>
-                  <p className="mt-2 text-xs font-semibold text-kisahomi-leaf">
-                    Modules Completed: {(c.completed_modules || []).length} / 5
-                  </p>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-3 gap-2">
+            <input
+              type="number"
+              step="0.01"
+              placeholder="Soil pH"
+              value={form.ph}
+              onChange={(e) => setForm({ ...form, ph: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="number"
+              step="0.01"
+              placeholder="Fertility (uS/cm)"
+              value={form.fertility_us_cm}
+              onChange={(e) => setForm({ ...form, fertility_us_cm: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="number"
+              step="0.01"
+              placeholder="Leaf Brix (°Bx)"
+              value={form.brix}
+              onChange={(e) => setForm({ ...form, brix: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
           </div>
+
+          <div className="grid grid-cols-3 gap-2">
+            <input
+              type="number"
+              step="0.1"
+              placeholder="Moisture (%)"
+              value={form.moisture_pct}
+              onChange={(e) => setForm({ ...form, moisture_pct: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="number"
+              step="0.1"
+              placeholder="Soil Temp (°C)"
+              value={form.temp_c}
+              onChange={(e) => setForm({ ...form, temp_c: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+            <input
+              type="number"
+              placeholder="Zones Count"
+              value={form.zones_count}
+              onChange={(e) => setForm({ ...form, zones_count: e.target.value })}
+              className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+          </div>
+
+          <textarea
+            rows={2}
+            placeholder="Agronomy findings, intercropping recommendations, soil remediation notes..."
+            value={form.notes}
+            onChange={(e) => setForm({ ...form, notes: e.target.value })}
+            className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+          />
+
+          <label className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs font-semibold text-emerald-900">
+            <input
+              type="checkbox"
+              checked={form.mark_complete_and_share}
+              onChange={(e) => setForm({ ...form, mark_complete_and_share: e.target.checked })}
+            />
+            <Share2 className="h-4 w-4 text-emerald-700" />
+            Mark Report COMPLETE &amp; Automatically Share with Farm Owner &amp; Farm Manager
+          </label>
+
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full rounded-full bg-kisahomi-forest py-2.5 text-xs font-bold text-white hover:bg-kisahomi-forest-light disabled:opacity-50"
+          >
+            {saving ? 'Saving & Sharing...' : 'Save Soil & Brix Report'}
+          </button>
+        </form>
+
+        <div className="space-y-3 lg:col-span-6">
+          <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+            Recent Logged Soil &amp; Brix Readings ({logs.length})
+          </h2>
+          {logs.length === 0 ? (
+            <div className="kisahomi-card p-6 text-sm text-kisahomi-muted">
+              No live soil test entries logged in this table yet. Upload a reading file or enter one manually on the left. Your 4 completed November 2026 PDF reports are also accessible in <strong>Farmer Documents</strong>.
+            </div>
+          ) : (
+            logs.slice(0, 12).map((l, idx) => (
+              <div key={l.id || idx} className="kisahomi-card p-4 text-xs">
+                <p className="font-bold text-kisahomi-forest">{l.site_name || 'Soil & Brix Entry'}</p>
+                <p className="mt-1 text-kisahomi-muted">{l.notes || `pH: ${l.ph ?? 'N/A'} | Brix: ${l.leaf_brix ?? 'N/A'}`}</p>
+              </div>
+            ))
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

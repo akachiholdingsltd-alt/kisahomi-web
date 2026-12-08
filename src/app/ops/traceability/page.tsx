@@ -118,6 +118,18 @@ export default function OpsTraceabilityPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
+      <div className="rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-forest p-5 text-white shadow-sm">
+        <p className="text-xs font-bold uppercase tracking-wider text-kisahomi-gold">
+          How the PNG Image Works with Your QR Code Sticker
+        </p>
+        <p className="mt-1 text-xs leading-relaxed text-white/95">
+          Every batch generates a high-resolution <strong>PNG QR Sticker</strong> pointing directly to its live
+          Scan-to-Soil Passport (<code className="rounded bg-white/15 px-1">/trace/BATCH-CODE</code>). You can
+          (1) download the PNG to send straight to your packaging/label printer, or (2) upload a transparent PNG
+          logo/product label in <strong>Catalog &amp; Coupons</strong> so your printed packaging and digital passport
+          carry identical KISAHOMI branding and batch verification.
+        </p>
+      </div>
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
           Scan-to-Soil &amp; Packaging Labels

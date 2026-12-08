@@ -50,7 +50,7 @@ export default function OpsAggregationPage() {
 
   const [form, setForm] = useState({
     stage: 'farm_to_aggregation',
-    aggregation_center_code: 'KSH-AGG-MGR',
+    aggregation_center_code: 'KSH-AGG-SYA',
     source_county: 'Migori',
     source_site_code: '',
     crop_or_product: 'Organic Dried Hibiscus (Roselle)',
@@ -210,7 +210,8 @@ export default function OpsAggregationPage() {
                 onChange={(e) => setForm({ ...form, aggregation_center_code: e.target.value })}
                 className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold"
               >
-                <option value="KSH-AGG-MGR">Migori (Uriri — Active)</option>
+                <option value="KSH-AGG-SYA">KSH-AGG-SYA — KISAHOMI HQ &amp; Siaya County Aggregation Centre</option>
+              <option value="KSH-AGG-MGR">Migori (Uriri — Active)</option>
                 <option value="KSH-AGG-KSM">Kisumu (Planned)</option>
                 <option value="KSH-AGG-HMB">Homa Bay (Planned)</option>
                 <option value="KSH-HQ">KISAHOMI HQ Direct</option>

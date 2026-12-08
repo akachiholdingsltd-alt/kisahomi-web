@@ -29,7 +29,7 @@ interface MovementRow {
 }
 
 const HUB_OPTIONS = [
-  { code: 'KSH-HQ-OGERO', label: 'KISAHOMI HQ (Ogero — Processing & Store)' },
+  { code: 'KSH-HQ-OGERO', label: 'KISAHOMI HQ & Siaya County Aggregation Centre' },
   { code: 'KSH-HUB-NBO', label: 'Nairobi Hub (Ruai — Packaging & Distribution)' },
   { code: 'KSH-HUB-KSM', label: 'Kisumu County Hub' },
   { code: 'KSH-HUB-HBY', label: 'Homa Bay County Hub' },
@@ -95,15 +95,32 @@ export default function OpsInventoryPage() {
     <div className="mx-auto max-w-6xl space-y-8">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Ogero HQ &harr; Nairobi Ruai Stock Control
+          County Hubs &harr; KISAHOMI HQ (Siaya) &harr; Nairobi Distribution
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
           Live Inventory Ledger
         </h1>
         <p className="mt-1 text-sm text-kisahomi-muted">
-          Track finished produce, organic farm inputs, and seedlings across KISAHOMI HQ (Ogero) and
+          Track finished produce, organic farm inputs, and seedlings across KISAHOMI HQ &amp; Siaya County Aggregation Centre and
           Nairobi Ruai distribution.
         </p>
+      </div>
+
+      <div className="rounded-2xl border border-kisahomi-forest/15 bg-white p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div className="text-xs text-kisahomi-muted">
+          <p className="font-bold text-kisahomi-forest">Live GPS Movement &amp; Open Processing Tickets</p>
+          <p className="mt-0.5">
+            Track farm-to-hub collections with quality photos &amp; live driver GPS in <strong>GPS Transport &amp; Dispatch</strong>, and log raw intake that closes once final processed output is entered in <strong>HQ Processing</strong>.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <a href="/ops/dispatch" className="rounded-full bg-kisahomi-forest px-3.5 py-1.5 text-xs font-bold text-white hover:bg-kisahomi-forest-light">
+            Open Live GPS Dispatch
+          </a>
+          <a href="/ops/processing" className="rounded-full border border-kisahomi-forest/25 bg-white px-3.5 py-1.5 text-xs font-bold text-kisahomi-forest hover:bg-kisahomi-cream">
+            Open Processing Tickets
+          </a>
+        </div>
       </div>
 
       {notice && (
