@@ -194,7 +194,7 @@ export default function BuzzingSafariPage() {
             },
             {
               img: '/buzzing/pilot-sacks.webp',
-              cap: 'School Compost & Harvest Sacks',
+              cap: 'Harvested Produce',
             },
           ].map((g) => (
             <div key={g.img} className="kisahomi-card overflow-hidden">
