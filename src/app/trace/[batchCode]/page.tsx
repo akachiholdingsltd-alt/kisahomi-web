@@ -319,8 +319,8 @@ export default async function TraceBatchPage({
           <Link href="/trace/KSH-2026-HIB-001" className="kisahomi-btn-primary">
             View Roselle Hibiscus Passport
           </Link>
-          <Link href="/shop" className="kisahomi-btn-secondary">
-            Return to CHIRO Market
+          <Link href="/" className="kisahomi-btn-secondary">
+            Back to Home
           </Link>
         </div>
       </div>
@@ -332,11 +332,11 @@ export default async function TraceBatchPage({
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
-        href="/shop"
+        href="/"
         className="inline-flex items-center gap-1.5 text-xs font-semibold text-kisahomi-muted hover:text-kisahomi-forest"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
-        Back to CHIRO Market
+        Back to Home
       </Link>
 
       {/* Passport Hero with Realistic Crop Photo */}

@@ -97,6 +97,65 @@ export default async function AcademyPage() {
         </div>
       </section>
 
+
+      {/* MIZIZI YA KENYA — National 3D Ethnobotanical Atlas */}
+      <section className="mt-8 overflow-hidden rounded-3xl border border-kisahomi-forest/20 bg-gradient-to-br from-[#0e2a1f] via-[#133f2f] to-[#1f513b] text-kisahomi-cream shadow-lg">
+        <div className="flex h-1.5 w-full">
+          <span className="w-1/4 bg-[#111111]" />
+          <span className="w-1/4 bg-[#b91c1c]" />
+          <span className="w-1/4 bg-[#15803d]" />
+          <span className="w-1/4 bg-[#eab308]" />
+        </div>
+        <div className="grid items-center gap-6 p-6 sm:p-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-gold/20 px-3 py-1 text-xs font-bold uppercase tracking-wider text-kisahomi-gold">
+              One Land &bull; Many Tongues &bull; Shared Roots
+            </span>
+            <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">
+              MIZIZI YA KENYA &mdash; 3D Kenya Trees &amp; Shrubs Atlas
+            </h2>
+            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-kisahomi-cream/85">
+              Uniting 42 Kenyan communities through our shared indigenous trees and shrubs. Rotate
+              Kenya in 360&deg; 3D satellite terrain, search any local name across Swahili, Kikuyu,
+              Luo, Luhya, Kamba, Maasai, Kalenjin, Meru, Giriama, Boran, Samburu, Turkana, Somali
+              &amp; more, and explore traditional uses alongside commercial value potential.
+            </p>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <Link
+                href="/academy/mizizi"
+                className="inline-flex items-center gap-2 rounded-xl bg-kisahomi-gold px-5 py-2.5 text-sm font-bold text-kisahomi-ink hover:bg-[#d8aa3e]"
+              >
+                Launch 360&deg; 3D Kenya Map
+              </Link>
+              <Link
+                href="/academy/mizizi?view=list"
+                className="inline-flex items-center gap-2 rounded-xl border border-kisahomi-cream/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20"
+              >
+                Open Full Tree &amp; Shrub List
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 text-center lg:col-span-4">
+            <div className="rounded-2xl bg-white/10 p-4">
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">36</p>
+              <p className="text-xs text-kisahomi-cream/80">Iconic Trees &amp; Shrubs</p>
+            </div>
+            <div className="rounded-2xl bg-white/10 p-4">
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">42</p>
+              <p className="text-xs text-kisahomi-cream/80">Kenyan Languages</p>
+            </div>
+            <div className="rounded-2xl bg-white/10 p-4">
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">360&deg;</p>
+              <p className="text-xs text-kisahomi-cream/80">Rotatable 3D Kenya</p>
+            </div>
+            <div className="rounded-2xl bg-white/10 p-4">
+              <p className="font-serif text-2xl font-bold text-kisahomi-gold">100%</p>
+              <p className="text-xs text-kisahomi-cream/80">Uses &amp; Value Potential</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Branded Buzzing Safari Feature */}
       <section className="mt-10 overflow-hidden rounded-3xl border border-kisahomi-gold/40 bg-gradient-to-br from-[#133f2f] via-[#1c543c] to-[#2e6b44] p-6 text-kisahomi-cream shadow-lg sm:p-10">
         <div className="grid items-center gap-8 lg:grid-cols-12">

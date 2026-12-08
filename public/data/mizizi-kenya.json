@@ -1,0 +1,2717 @@
+[
+  {
+    "id": 1,
+    "slug": "adansonia-digitata",
+    "en": "African Baobab",
+    "sci": "Adansonia digitata",
+    "form": "Iconic Tree",
+    "region": "Coast & Eastern",
+    "counties": [
+      "Kilifi",
+      "Kwale",
+      "Taita Taveta",
+      "Makueni",
+      "Kitui"
+    ],
+    "lat": -3.22,
+    "lng": 39.85,
+    "habitat": "Coastal woodland & dry savannah",
+    "traditional": "Vitamin-C rich fruit pulp ('mabuyu') eaten fresh or brewed into porridge; leaves cooked as leafy greens; inner bark woven into ropes and baskets; hollow trunks used as water reservoirs and community meeting landmarks.",
+    "value": "High-demand organic superfood powder for European/US nutraceuticals, cold-pressed baobab seed oil for luxury skincare cosmetics, functional beverages, and heritage eco-tourism.",
+    "communities_count": 17,
+    "local_names": {
+      "Bajun": [
+        "Muyu"
+      ],
+      "Boni": [
+        "Jah"
+      ],
+      "Chonyi": [
+        "Muyu"
+      ],
+      "Digo": [
+        "Muuyu"
+      ],
+      "Embu": [
+        "Musemba",
+        "Baobab"
+      ],
+      "Giriama": [
+        "Muuyu"
+      ],
+      "Kamba": [
+        "Mwaamba",
+        "Namba (fruit)"
+      ],
+      "Maasai": [
+        "Olmesera"
+      ],
+      "Malakote": [
+        "Mubuyu"
+      ],
+      "Mbeere": [
+        "Muramba"
+      ],
+      "Meru": [
+        "Muiramba",
+        "Muramba"
+      ],
+      "Orma": [
+        "Yak"
+      ],
+      "Samburu": [
+        "Lamai"
+      ],
+      "Sanya": [
+        "Yak"
+      ],
+      "Taita": [
+        "Mlamba"
+      ],
+      "Teso": [
+        "una kirindi"
+      ],
+      "Tharaka": [
+        "Muramba"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Baobab_and_elephant%2C_Tanzania.jpg/800px-Baobab_and_elephant%2C_Tanzania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Adansonia digitata)"
+  },
+  {
+    "id": 2,
+    "slug": "tamarindus-indica",
+    "en": "Tamarind",
+    "sci": "Tamarindus indica",
+    "form": "Fruit & Shade Tree",
+    "region": "Coast & Eastern",
+    "counties": [
+      "Kilifi",
+      "Mombasa",
+      "Kitui",
+      "Tharaka Nithi",
+      "Siaya",
+      "Baringo"
+    ],
+    "lat": -3.63,
+    "lng": 39.85,
+    "habitat": "Riverine woodland, coastal lowlands & semi-arid plains",
+    "traditional": "Sweet-sour pod pulp ('ukwaju') used in coastal cuisine, refreshing drinks, and digestive tonics; dense heartwood for mortars and tool handles; shade tree for homesteads and markets.",
+    "value": "Bottled artisanal tamarind juices, culinary sauces/pastes, pectin extraction, herbal digestive syrups, and premium export spice concentrates.",
+    "communities_count": 29,
+    "local_names": {
+      "Swahili": [
+        "Mkwaju",
+        "Msisi",
+        "Ukwaju (fruit)"
+      ],
+      "Bajun": [
+        "Ukwaju"
+      ],
+      "Boni": [
+        "Mukai"
+      ],
+      "Boran": [
+        "Groha",
+        "Roqa"
+      ],
+      "Digo": [
+        "Mkwadzu"
+      ],
+      "Embu": [
+        "Muthithi"
+      ],
+      "Kamba": [
+        "Kithumula",
+        "fruit)",
+        "humula (fruit)",
+        "zumula (fruit)"
+      ],
+      "Kipsigis": [
+        "Lemechwet"
+      ],
+      "Luhya": [
+        "Kumukhuwa"
+      ],
+      "Luhya (Marachi)": [
+        "Chwaa",
+        "Ochwaa"
+      ],
+      "Maasai": [
+        "Oloisijoi"
+      ],
+      "Malakote": [
+        "Morhoqa"
+      ],
+      "Marakwet": [
+        "Aron",
+        "Oron"
+      ],
+      "Mbeere": [
+        "Muthithi"
+      ],
+      "Meru": [
+        "Muthithi"
+      ],
+      "Nandi": [
+        "Lamayuet",
+        "Limaiyua"
+      ],
+      "Orma": [
+        "Roqa"
+      ],
+      "Pokomo": [
+        "Mkwayu"
+      ],
+      "Pokot": [
+        "Arol (plural)",
+        "Oron"
+      ],
+      "Sabaot": [
+        "Lemaiyua"
+      ],
+      "Samburu": [
+        "Rogei"
+      ],
+      "Sanya": [
+        "Roka"
+      ],
+      "Somali": [
+        "Hamaar",
+        "Hamar",
+        "na River)",
+        "Mkwadju",
+        "Tamarind"
+      ],
+      "Taita": [
+        "achu"
+      ],
+      "Taveta": [
+        "Mase",
+        "Muzumura"
+      ],
+      "Teso": [
+        "Epeduru"
+      ],
+      "Tharaka": [
+        "Muthithi"
+      ],
+      "Tugen": [
+        "Arwe (tree)",
+        "Aryek (fruit)"
+      ],
+      "Turkana": [
+        "Epeduru"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tamarindus_indica_pods.JPG/800px-Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Tamarindus indica)"
+  },
+  {
+    "id": 3,
+    "slug": "kigelia-africana",
+    "en": "Sausage Tree",
+    "sci": "Kigelia africana",
+    "form": "Sacred & Medicinal Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Murang'a",
+      "Nyeri",
+      "Siaya",
+      "Migori",
+      "Narok",
+      "Meru"
+    ],
+    "lat": -0.72,
+    "lng": 37.15,
+    "habitat": "Riverbanks, open woodland & moist savannah",
+    "traditional": "Roasted sliced fruits ferment traditional honey beer ('muratina'); bark and fruit poultices treat skin conditions, ulcers, and rheumatism; sacred ceremonial shade tree across Kikuyu, Luo, and Maasai communities.",
+    "value": "High-value cosmeceutical skin-firming and anti-aging botanical extracts (global luxury skincare ingredient), craft fermented heritage beverages, and bee forage.",
+    "communities_count": 20,
+    "local_names": {
+      "Swahili": [
+        "ngunya",
+        "egea"
+      ],
+      "Boni": [
+        "Shelola",
+        "Shelole"
+      ],
+      "Giriama": [
+        "Muratina"
+      ],
+      "Kamba": [
+        "ine (tree/fruit)"
+      ],
+      "Kikuyu": [
+        "Muratina"
+      ],
+      "Kipsigis": [
+        "Ratuinet"
+      ],
+      "Luhya": [
+        "Kumufungu"
+      ],
+      "Luo": [
+        "Yago"
+      ],
+      "Maasai": [
+        "Oldarpoi",
+        "Oltarpoi"
+      ],
+      "Marakwet": [
+        "Rotio"
+      ],
+      "Meru": [
+        "Muratina"
+      ],
+      "Nandi": [
+        "Ratinuet"
+      ],
+      "Orma": [
+        "Bogh",
+        "woka"
+      ],
+      "Pokot": [
+        "Rotin",
+        "Muun"
+      ],
+      "Samburu": [
+        "Imombi"
+      ],
+      "Somali": [
+        "Bukuraal"
+      ],
+      "Taita": [
+        "Mwasina"
+      ],
+      "Taveta": [
+        "Mukisha"
+      ],
+      "Tharaka": [
+        "Muratina"
+      ],
+      "Turkana": [
+        "Edot"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kigelia_africana_compose.jpg/800px-Kigelia_africana_compose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Kigelia africana)"
+  },
+  {
+    "id": 4,
+    "slug": "warburgia-ugandensis",
+    "en": "East African Greenheart",
+    "sci": "Warburgia ugandensis",
+    "form": "Medicinal Forest Tree",
+    "region": "Rift Valley",
+    "counties": [
+      "Kericho",
+      "Nandi",
+      "Nakuru",
+      "Kiambu",
+      "Kakamega"
+    ],
+    "lat": -0.37,
+    "lng": 35.28,
+    "habitat": "Afromontane rainforest & highland valleys",
+    "traditional": "Revered 'Muthaiga' / 'Sogoet' — peppery bark and leaves chewed or brewed for respiratory ailments, coughs, malaria, and toothaches; resin used as natural adhesive; durable aromatic timber.",
+    "value": "Standardized phytomedicines (drimane sesquiterpenes), natural immune-support herbal teas, organic botanical antimicrobials, and commercial agroforestry plantations.",
+    "communities_count": 14,
+    "local_names": {
+      "Embu": [
+        "East African greenheart"
+      ],
+      "Kikuyu": [
+        "Muthaiga",
+        "Muthiga"
+      ],
+      "Kipsigis": [
+        "Moissot",
+        "Sogoet",
+        "Soke"
+      ],
+      "Kisii": [
+        "Omenyakige"
+      ],
+      "Luhya": [
+        "Abaki",
+        "Apachi"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumusikhu"
+      ],
+      "Luo": [
+        "Soko"
+      ],
+      "Maasai": [
+        "Osogonoi",
+        "Osokonoi"
+      ],
+      "Marakwet": [
+        "Sekwan"
+      ],
+      "Meru": [
+        "Musunui"
+      ],
+      "Nandi": [
+        "utwa Soget"
+      ],
+      "Ogiek": [
+        "Marut"
+      ],
+      "Somali": [
+        "ican greenheart"
+      ],
+      "Tugen": [
+        "Soke",
+        "Sorget"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg/800px-Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Warburgia ugandensis)"
+  },
+  {
+    "id": 5,
+    "slug": "prunus-africana",
+    "en": "African Cherry (Red Stinkwood)",
+    "sci": "Prunus africana",
+    "form": "Highland Forest Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Nyeri",
+      "Kiambu",
+      "Nandi",
+      "Elgeyo Marakwet",
+      "Kakamega"
+    ],
+    "lat": -0.42,
+    "lng": 36.95,
+    "habitat": "Montane rainforests (1,500–2,500 m)",
+    "traditional": "CITES-protected highland medicinal tree whose bark infusions treat urinary, prostate, and fever conditions; dense reddish timber for furniture, bridges, and mortars; key bird and primate food tree.",
+    "value": "Sustainably farmed, CITES-certified medicinal bark extracts for global prostate-health nutraceuticals, watershed carbon credits, and high-value hardwood timber.",
+    "communities_count": 13,
+    "local_names": {
+      "Swahili": [
+        "Kiburabura"
+      ],
+      "Kamba": [
+        "Mumbaume",
+        "mailu"
+      ],
+      "Keiyo": [
+        "Tenduet"
+      ],
+      "Kikuyu": [
+        "Muiri",
+        "reut"
+      ],
+      "Kisii": [
+        "Omoiri"
+      ],
+      "Luhya": [
+        "Mwiritsa"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumuturu"
+      ],
+      "Maasai": [
+        "lkoijuk"
+      ],
+      "Marakwet": [
+        "Tenduet"
+      ],
+      "Meru": [
+        "Mweria"
+      ],
+      "Ogiek": [
+        "Tenduet"
+      ],
+      "Sabaot": [
+        "omoti"
+      ],
+      "Tugen": [
+        "wa"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Prunus_africana_MS_3588.jpg/800px-Prunus_africana_MS_3588.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Prunus africana)"
+  },
+  {
+    "id": 6,
+    "slug": "melia-volkensii",
+    "en": "Mukau (East African Mahogany)",
+    "sci": "Melia volkensii",
+    "form": "Dryland Timber Tree",
+    "region": "Eastern & Ukambani",
+    "counties": [
+      "Kitui",
+      "Makueni",
+      "Embu",
+      "Taita Taveta",
+      "Tharaka Nithi"
+    ],
+    "lat": -1.37,
+    "lng": 38.01,
+    "habitat": "Semi-arid bushland & dryland farms",
+    "traditional": "Drought-hardy dryland treasure providing termite-resistant mahogany-grade timber, dry-season goat fodder from fallen leaves and fruits, and natural leaf-extract insect repellent.",
+    "value": "Kenya's highest-return dryland commercial timber (fast 10–15 year rotation), high-end furniture, organic bio-pesticides, and dryland agroforestry carbon sequestration.",
+    "communities_count": 8,
+    "local_names": {
+      "Boran": [
+        "Bamba",
+        "Bamha"
+      ],
+      "Daasanach": [
+        "irumbuta"
+      ],
+      "Kamba": [
+        "Mukau"
+      ],
+      "Samburu": [
+        "Maramarui"
+      ],
+      "Somali": [
+        "Bamba",
+        "Mukau"
+      ],
+      "Taita": [
+        "Kirumbutu"
+      ],
+      "Taveta": [
+        "Mkowe",
+        "Mukowe"
+      ],
+      "Teso": [
+        "au"
+      ]
+    },
+    "img": "/mizizi/melia-volkensii.webp",
+    "img_credit": "Mizizi ya Kenya Botanical Library (Melia volkensii)"
+  },
+  {
+    "id": 7,
+    "slug": "vitex-keniensis",
+    "en": "Meru Oak",
+    "sci": "Vitex keniensis",
+    "form": "Endemic Timber Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Meru",
+      "Embu",
+      "Nyeri",
+      "Kirinyaga",
+      "Tharaka Nithi"
+    ],
+    "lat": 0.05,
+    "lng": 37.65,
+    "habitat": "Moist eastern slopes of Mt. Kenya & Nyambene Hills",
+    "traditional": "Prized Kenyan endemic hardwood used for heirloom furniture, panelling, and carvings; dark edible plum-like fruits enjoyed by children and birds; excellent bee-forage flowers.",
+    "value": "Premium sustainable luxury furniture and architectural veneer timber, wild plum jams/preserves, and Mt. Kenya watershed restoration plantings.",
+    "communities_count": 3,
+    "local_names": {
+      "Kikuyu": [
+        "Muhuru"
+      ],
+      "Meru": [
+        "Muuru"
+      ],
+      "Somali": [
+        "Kenya oak",
+        "Meru oak"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg/800px-Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Vitex keniensis)"
+  },
+  {
+    "id": 8,
+    "slug": "vitex-doniana",
+    "en": "Black Plum",
+    "sci": "Vitex doniana",
+    "form": "Indigenous Fruit Tree",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Kakamega",
+      "Bungoma",
+      "Migori",
+      "Kisii",
+      "Kilifi"
+    ],
+    "lat": 0.28,
+    "lng": 34.75,
+    "habitat": "Wooded grasslands, river valleys & coastal forests",
+    "traditional": "Sweet dark-purple fruits ('jwelu' / 'mfudu') eaten fresh or stewed; young leaves cooked as nutritious vegetables; bark boiled for stomach relief; durable boat and furniture wood.",
+    "value": "Artisanal black-plum jams, juices, natural food syrups, fermented wines, and nutrient-rich school-feeding agroforestry orchards.",
+    "communities_count": 14,
+    "local_names": {
+      "Swahili": [
+        "Mfudu"
+      ],
+      "Chonyi": [
+        "Fudu (fruit)"
+      ],
+      "Embu": [
+        "Black plum"
+      ],
+      "Kikuyu": [
+        "Muhuru"
+      ],
+      "Kipsigis": [
+        "elwet"
+      ],
+      "Kisii": [
+        "Mutahuru (fruit)"
+      ],
+      "Luhya": [
+        "Muholu",
+        "Chifutu (fruit)"
+      ],
+      "Luhya (Marachi)": [
+        "Chifutu (fruit)",
+        "Omufutu",
+        "Jwelu",
+        "Kalemba"
+      ],
+      "Luo": [
+        "Oyuelo"
+      ],
+      "Mbeere": [
+        "Muburu"
+      ],
+      "Pokot": [
+        "Tirkirwa"
+      ],
+      "Sabaot": [
+        "Bulgelwa",
+        "Pulgelwet"
+      ],
+      "Somali": [
+        "Vitex"
+      ],
+      "Teso": [
+        "Ekarikwei",
+        "Ekarukei",
+        "welo"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG/800px-Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Vitex doniana)"
+  },
+  {
+    "id": 9,
+    "slug": "cordia-africana",
+    "en": "East African Cordia (Muringa)",
+    "sci": "Cordia africana",
+    "form": "Agroforestry & Bee Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Meru",
+      "Embu",
+      "Kiambu",
+      "Kakamega",
+      "Nandi",
+      "Kisii"
+    ],
+    "lat": -0.53,
+    "lng": 37.45,
+    "habitat": "Highland coffee-tea agroforestry belts",
+    "traditional": "Beloved shade tree in coffee farms; clouds of white blossoms produce Kenya's finest monofloral honey; warm golden-brown timber carved into drums, beehives, and fine furniture.",
+    "value": "Specialty monofloral 'Muringa' gourmet honey, premium acoustic/furniture hardwood, shade-grown coffee carbon credits, and soil-building leaf litter.",
+    "communities_count": 12,
+    "local_names": {
+      "Swahili": [
+        "Mkobokobo"
+      ],
+      "Boran": [
+        "Waddessa"
+      ],
+      "Embu": [
+        "Muringa"
+      ],
+      "Kamba": [
+        "Muvutu"
+      ],
+      "Kikuyu": [
+        "Muringa"
+      ],
+      "Kisii": [
+        "Omokobokobo"
+      ],
+      "Luhya": [
+        "Mukamari",
+        "Mukomari",
+        "Kumukikhili",
+        "komari"
+      ],
+      "Meru": [
+        "Muringa"
+      ],
+      "Sabaot": [
+        "Mugunguret",
+        "Chibulukwa"
+      ],
+      "Samburu": [
+        "Lboringo"
+      ],
+      "Taita": [
+        "Mringaringa"
+      ],
+      "Taveta": [
+        "Muringaringa"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cordia_africana.jpg/800px-Cordia_africana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Cordia africana)"
+  },
+  {
+    "id": 10,
+    "slug": "markhamia-lutea",
+    "en": "Nile Tulip (Siala / Muu)",
+    "sci": "Markhamia lutea",
+    "form": "Agroforestry Timber Tree",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Kisumu",
+      "Kakamega",
+      "Vihiga",
+      "Homa Bay",
+      "Migori"
+    ],
+    "lat": 0.06,
+    "lng": 34.35,
+    "habitat": "Lake Victoria Basin & western highlands",
+    "traditional": "Cornerstone homestead tree of Nyanza and Western Kenya ('Siala' / 'Lusiola') — termite-resistant straight poles for building, tool handles, windbreaks, and rich leaf mulch that restores depleted soils.",
+    "value": "Fast-growing certified construction poles, regenerative syntropic windbreaks, ornamental yellow-flowering landscaping, and smallholder timber income.",
+    "communities_count": 8,
+    "local_names": {
+      "Embu": [
+        "Muu"
+      ],
+      "Luhya": [
+        "Lusiola"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumusoola"
+      ],
+      "Luo": [
+        "Siala"
+      ],
+      "Meru": [
+        "Mung'uani",
+        "Muu"
+      ],
+      "Nandi": [
+        "Mobet"
+      ],
+      "Teso": [
+        "Usuat"
+      ],
+      "Turkana": [
+        "Ekokwait"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Markhamia_lutea_blossoms_closeup.jpg/800px-Markhamia_lutea_blossoms_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Markhamia lutea)"
+  },
+  {
+    "id": 11,
+    "slug": "ficus-thonningii",
+    "en": "Strangler Fig (Mugumo)",
+    "sci": "Ficus thonningii",
+    "form": "Sacred Heritage Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Nyeri",
+      "Murang'a",
+      "Kiambu",
+      "Nandi",
+      "Siaya",
+      "Meru"
+    ],
+    "lat": -0.95,
+    "lng": 36.98,
+    "habitat": "Highland forests, farms & sacred groves",
+    "traditional": "Iconic sacred shrine tree ('Mugumo' / 'Pocho' / 'Simotuet') for prayers, peace treaties, and elders' councils; bark cloth, live fencing, livestock fodder, and deep roots that protect natural springs.",
+    "value": "Spring-protection & biodiversity corridor keystone species, high-biomass carbon sequestration, live-fence stakes, and cultural heritage eco-tourism.",
+    "communities_count": 18,
+    "local_names": {
+      "Swahili": [
+        "ndege"
+      ],
+      "Embu": [
+        "Mugumo"
+      ],
+      "Kamba": [
+        "Kiumo",
+        "Maumo (fruit)"
+      ],
+      "Kikuyu": [
+        "Mugumo"
+      ],
+      "Kipsigis": [
+        "Simotuet"
+      ],
+      "Kisii": [
+        "Omogumu"
+      ],
+      "Luhya": [
+        "Lutoto"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumutoto kumusecha"
+      ],
+      "Luo": [
+        "Pocho"
+      ],
+      "Maasai": [
+        "Olreteti",
+        "Oreteti"
+      ],
+      "Marakwet": [
+        "Simat",
+        "Simotuet",
+        "Simotwo"
+      ],
+      "Mbeere": [
+        "Mugumo"
+      ],
+      "Meru": [
+        "Mugumo"
+      ],
+      "Nandi": [
+        "Simotuet"
+      ],
+      "Pokot": [
+        "Simotwo"
+      ],
+      "Sabaot": [
+        "otuet"
+      ],
+      "Samburu": [
+        "Labuli",
+        "Reteti"
+      ],
+      "Somali": [
+        "Kalejeje"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mulemba.jpg/800px-Mulemba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Ficus thonningii)"
+  },
+  {
+    "id": 12,
+    "slug": "ficus-sycomorus",
+    "en": "Sycamore Fig (Mukuyu / Ng'owu)",
+    "sci": "Ficus sycomorus",
+    "form": "Riverine Keystone Tree",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Homa Bay",
+      "Migori",
+      "Baringo",
+      "Machakos",
+      "Turkana"
+    ],
+    "lat": -0.52,
+    "lng": 34.46,
+    "habitat": "Riverbanks, lakeshores & valley bottoms",
+    "traditional": "Abundant sweet fig clusters feed communities, birds, and livestock; broad canopy shades village gatherings; milky latex applied traditionally to soothe skin sores.",
+    "value": "Riverbank erosion stabilization, dried wild-fig snacks & preserves, wildlife/pollinator sanctuary corridors, and high-canopy carbon projects.",
+    "communities_count": 25,
+    "local_names": {
+      "Swahili": [
+        "uyu"
+      ],
+      "Boran": [
+        "Oda"
+      ],
+      "Chonyi": [
+        "Mukuyu"
+      ],
+      "Embu": [
+        "Mukuu"
+      ],
+      "Ilchamus": [
+        "Lnaboli"
+      ],
+      "Kamba": [
+        "u (fruit)",
+        "Mukuyu"
+      ],
+      "Kikuyu": [
+        "kuyu",
+        "Nguyu (fruit)"
+      ],
+      "Kipsigis": [
+        "Mogoiwet"
+      ],
+      "Kisii": [
+        "Omoku"
+      ],
+      "Luhya": [
+        "Karnakhuyu (fruit)",
+        "Kumukhuyu"
+      ],
+      "Luhya (Marachi)": [
+        "Amakhuyu (fruit)",
+        "Ng'owu",
+        "Odok (Ugenya)"
+      ],
+      "Luo": [
+        "Olam",
+        "Powo"
+      ],
+      "Malakote": [
+        "Mokoyo"
+      ],
+      "Marakwet": [
+        "Makany (plural)",
+        "okongwo"
+      ],
+      "Mbeere": [
+        "Mukuyu"
+      ],
+      "Meru": [
+        "Mukuu",
+        "Mukuyu",
+        "Nguyu (fruit)"
+      ],
+      "Orma": [
+        "Odha"
+      ],
+      "Pokot": [
+        "Mangang (plural)",
+        "Mokongwo",
+        "Ilmo (fruit)"
+      ],
+      "Samburu": [
+        "Lngaboli"
+      ],
+      "Sanya": [
+        "Odha"
+      ],
+      "Somali": [
+        "Bardah (Tana River)"
+      ],
+      "Taita": [
+        "Mku"
+      ],
+      "Teso": [
+        "Eborborei",
+        "Eduro"
+      ],
+      "Tugen": [
+        "(fruit)",
+        "Lokoiwo"
+      ],
+      "Turkana": [
+        "Echoke"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ficus_sycomorus_0003.jpg/800px-Ficus_sycomorus_0003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Ficus sycomorus)"
+  },
+  {
+    "id": 13,
+    "slug": "dalbergia-melanoxylon",
+    "en": "African Blackwood (Mpingo)",
+    "sci": "Dalbergia melanoxylon",
+    "form": "Precious Hardwood",
+    "region": "Coast & Eastern",
+    "counties": [
+      "Kwale",
+      "Kilifi",
+      "Taita Taveta",
+      "Kitui",
+      "Makueni"
+    ],
+    "lat": -4.18,
+    "lng": 39.45,
+    "habitat": "Coastal dry forests & savannah woodlands",
+    "traditional": "Jet-black, ultra-dense heartwood ('Mpingo') prized by Akamba and coastal master carvers for traditional sculptures, walking sticks, and ceremonial batons; roots used in herbal decoctions.",
+    "value": "World's most valuable musical-instrument wood (clarinets, oboes, bagpipes) and certified ethical fine woodcarving—huge long-term value in FSC-certified conservation plantations.",
+    "communities_count": 10,
+    "local_names": {
+      "Swahili": [
+        "go",
+        "Poyi"
+      ],
+      "Boni": [
+        "Samachi"
+      ],
+      "Digo": [
+        "Mpingo"
+      ],
+      "Duruma": [
+        "Maringo"
+      ],
+      "Embu": [
+        "African blackwood",
+        "African ebony"
+      ],
+      "Giriama": [
+        "ngo"
+      ],
+      "Kamba": [
+        "Muvingo"
+      ],
+      "Meru": [
+        "Mwengo"
+      ],
+      "Somali": [
+        "Mpingo"
+      ],
+      "Taita": [
+        "Myingo"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Dalbergia_melanoxylon.jpg/800px-Dalbergia_melanoxylon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Dalbergia melanoxylon)"
+  },
+  {
+    "id": 14,
+    "slug": "sclerocarya-birrea",
+    "en": "Marula",
+    "sci": "Sclerocarya birrea",
+    "form": "Wild Fruit & Oil Tree",
+    "region": "Eastern & Ukambani",
+    "counties": [
+      "Makueni",
+      "Kitui",
+      "Kwale",
+      "Migori",
+      "Baringo",
+      "West Pokot"
+    ],
+    "lat": -1.8,
+    "lng": 37.62,
+    "habitat": "Semi-arid wooded grasslands & rocky hillsides",
+    "traditional": "Juicy vitamin-C rich yellow fruits eaten fresh or fermented into traditional wine; nutrient-dense kernels cracked for cooking oil and protein; bark infusions for digestive health.",
+    "value": "Cold-pressed Marula cosmetic facial oil (high global export price), gourmet liqueurs/juices, roasted nut snacks, and women-led dryland cooperative value chains.",
+    "communities_count": 16,
+    "local_names": {
+      "Swahili": [
+        "Mongo",
+        "Mungango"
+      ],
+      "Boran": [
+        "Didissa"
+      ],
+      "Chonyi": [
+        "Fula (fruit)",
+        "Mfula"
+      ],
+      "Digo": [
+        "Mng'ongo"
+      ],
+      "Giriama": [
+        "Mfula",
+        "Mufula"
+      ],
+      "Ilchamus": [
+        "mang'wa"
+      ],
+      "Kamba": [
+        "Maua (fruit)",
+        "(fruit)",
+        "Muuw'a"
+      ],
+      "Luhya (Marachi)": [
+        "Mang'u",
+        "Ng'ongo"
+      ],
+      "Maasai": [
+        "Ilmanguai (Plural)",
+        "Olmang'uai"
+      ],
+      "Marakwet": [
+        "Arol",
+        "Oroluo"
+      ],
+      "Meru": [
+        "Mura"
+      ],
+      "Pokot": [
+        "Orolwo"
+      ],
+      "Sabaot": [
+        "Katetalam"
+      ],
+      "Teso": [
+        "Ekajikai"
+      ],
+      "Tugen": [
+        "Tololokwo"
+      ],
+      "Turkana": [
+        "Ekajiket"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Marula02.jpg/800px-Marula02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Sclerocarya birrea)"
+  },
+  {
+    "id": 15,
+    "slug": "balanites-aegyptiaca",
+    "en": "Desert Date (Othoo / Olng'oswa)",
+    "sci": "Balanites aegyptiaca",
+    "form": "Dryland Multipurpose Tree",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Turkana",
+      "Baringo",
+      "Kajiado",
+      "Siaya",
+      "Kitui",
+      "Garissa"
+    ],
+    "lat": 1.1,
+    "lng": 35.95,
+    "habitat": "Arid & semi-arid savannahs and black-cotton plains",
+    "traditional": "Drought-proof famine-reserve tree: sweet date-like fruits eaten raw or cooked; kernel oil for cooking and skin; shoots browsed by camels and goats; saponin-rich bark used as natural soap.",
+    "value": "Cold-pressed Desert Date oil for cosmetics and culinary markets, natural saponin bio-detergents, biodiesel feedstock, and dryland food-security agroforestry.",
+    "communities_count": 23,
+    "local_names": {
+      "Swahili": [
+        "Mjunju",
+        "hunju"
+      ],
+      "Boran": [
+        "Baddan"
+      ],
+      "Digo": [
+        "Mwambangoma"
+      ],
+      "Embu": [
+        "Desert date"
+      ],
+      "Giriama": [
+        "Konga (fruit)",
+        "Mkonga"
+      ],
+      "Ilchamus": [
+        "Lowa",
+        "wei"
+      ],
+      "Kamba": [
+        "Mulului",
+        "Ndului (fruit)"
+      ],
+      "Keiyo": [
+        "Ng'osonaik",
+        "Ng'oswet",
+        "Ng'osyet (fruit)"
+      ],
+      "Kipsigis": [
+        "Ng'oswet"
+      ],
+      "Maasai": [
+        "Ilokwa (fruit)",
+        "lng'oswa",
+        "Olokwai"
+      ],
+      "Malakote": [
+        "Mubadana"
+      ],
+      "Marakwet": [
+        "Ngoswa",
+        "Tuyunwa"
+      ],
+      "Mbeere": [
+        "Mububua"
+      ],
+      "Orma": [
+        "Baddan"
+      ],
+      "Pokot": [
+        "wo"
+      ],
+      "Sabaot": [
+        "Chuuandet"
+      ],
+      "Samburu": [
+        "Lowai"
+      ],
+      "Somali": [
+        "Kullan",
+        "Kulung (Mandera)"
+      ],
+      "Taita": [
+        "Kiwowa"
+      ],
+      "Taveta": [
+        "Lungoswa"
+      ],
+      "Teso": [
+        "Echomai",
+        "oobua"
+      ],
+      "Tugen": [
+        "Ng'oswo (tree)",
+        "oswa"
+      ],
+      "Turkana": [
+        "Eroronyit"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Balanites_aegyptiaca_0730.jpg/800px-Balanites_aegyptiaca_0730.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Balanites aegyptiaca)"
+  },
+  {
+    "id": 16,
+    "slug": "salvadora-persica",
+    "en": "Toothbrush Tree (Mswaki)",
+    "sci": "Salvadora persica",
+    "form": "Arid Medicinal Shrub",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Garissa",
+      "Wajir",
+      "Turkana",
+      "Marsabit",
+      "Tana River",
+      "Kajiado"
+    ],
+    "lat": 0.45,
+    "lng": 39.65,
+    "habitat": "Saline arid plains, dry riverbeds & coastal scrub",
+    "traditional": "Famous across East Africa and the Swahili coast as natural antimicrobial chewing sticks ('mswaki'); tiny sweet berries eaten by pastoralists; salt-tolerant camel forage.",
+    "value": "Packaged natural Miswak oral-care sticks, herbal antibacterial toothpastes and mouthwashes for domestic and Middle East/European natural-care exports.",
+    "communities_count": 19,
+    "local_names": {
+      "Swahili": [
+        "Mswaki"
+      ],
+      "Boran": [
+        "Huda"
+      ],
+      "Chonyi": [
+        "Mswaki",
+        "Mueza moyo"
+      ],
+      "Daasanach": [
+        "Nyaa (plural)",
+        "dhe"
+      ],
+      "Digo": [
+        "Mswaki"
+      ],
+      "Giriama": [
+        "Mjungumoto",
+        "Mswaki",
+        "ueza moyo"
+      ],
+      "Kamba": [
+        "Mukayau",
+        "ki",
+        "Mueza moyo"
+      ],
+      "Luhya (Marachi)": [
+        "swak",
+        "Nyamit amita"
+      ],
+      "Maasai": [
+        "Iremito (plural)",
+        "Olremit",
+        "Oremit"
+      ],
+      "Orma": [
+        "Adhe"
+      ],
+      "Pokomo": [
+        "Muade"
+      ],
+      "Pokot": [
+        "Asiokonion",
+        "Chokowo",
+        "Akhai (fruit)",
+        "Hayay"
+      ],
+      "Samburu": [
+        "Sokotei",
+        "Sokotu",
+        "Adhei"
+      ],
+      "Sanya": [
+        "Rigathu"
+      ],
+      "Somali": [
+        "Adhee (Mandera)",
+        "Adhei"
+      ],
+      "Taita": [
+        "Kizingumoto"
+      ],
+      "Teso": [
+        "yayu"
+      ],
+      "Tugen": [
+        "Barsute",
+        "Sogotaiwa"
+      ],
+      "Turkana": [
+        "ekon",
+        "Esokon"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Peelo_10.jpg/800px-Peelo_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Salvadora persica)"
+  },
+  {
+    "id": 17,
+    "slug": "acacia-senegal",
+    "en": "Gum Arabic Tree",
+    "sci": "Acacia senegal",
+    "form": "Gum & Nitrogen-Fixing Tree",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Isiolo",
+      "Samburu",
+      "Marsabit",
+      "Turkana",
+      "Garissa",
+      "Kitui"
+    ],
+    "lat": 0.35,
+    "lng": 37.58,
+    "habitat": "Arid acacia-commiphora bushland",
+    "traditional": "Exudes clear edible golden gum ('gum arabic') chewed for energy and used to soothe sore throats; fixes atmospheric nitrogen, enriches dryland soils, and yields tough fencing poles.",
+    "value": "Major global export commodity (E414 emulsifier/stabilizer in soft drinks, confectionery, pharmaceuticals, and organic prebiotic fiber) with huge Northern Kenya pastoralist income potential.",
+    "communities_count": 19,
+    "local_names": {
+      "Swahili": [
+        "Kikwata"
+      ],
+      "Bajun": [
+        "Mtengewa"
+      ],
+      "Boran": [
+        "Baabido (gum)",
+        "Burradiima",
+        "Iddaado",
+        "Sadeema"
+      ],
+      "Daasanach": [
+        "Dang'ite",
+        "Chikwata",
+        "ta"
+      ],
+      "Embu": [
+        "Gum arabic acacia",
+        "Gum arabic tree"
+      ],
+      "Ilchamus": [
+        "Lderkesi",
+        "Kikole"
+      ],
+      "Kamba": [
+        "King'ola (Mwingi)",
+        "King'ole (Machakos)",
+        "King'olola"
+      ],
+      "Luhya": [
+        "ng'ang'a"
+      ],
+      "Luhya (Marachi)": [
+        "Kiluor"
+      ],
+      "Luo": [
+        "Otiep",
+        "Enderkesi"
+      ],
+      "Maasai": [
+        "Interkes (plural)",
+        "Olterkesi"
+      ],
+      "Mbeere": [
+        "ng'ora"
+      ],
+      "Orma": [
+        "Buradiima"
+      ],
+      "Pokot": [
+        "Chemanga",
+        "Chemangayan",
+        "Hadhaadh",
+        "Mirgi"
+      ],
+      "Samburu": [
+        "Lderkesi",
+        "Manok (gum)"
+      ],
+      "Somali": [
+        "Adad",
+        "Edad"
+      ],
+      "Teso": [
+        "Ekodokodoi",
+        "Ekunoit",
+        "ng'oora"
+      ],
+      "Turkana": [
+        "Ekunoit"
+      ],
+      "Wardei": [
+        "Cadaad"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg/800px-Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Acacia senegal)"
+  },
+  {
+    "id": 18,
+    "slug": "acacia-tortilis",
+    "en": "Umbrella Thorn",
+    "sci": "Acacia tortilis",
+    "form": "Iconic Savannah Tree",
+    "region": "Rift Valley",
+    "counties": [
+      "Kajiado",
+      "Baringo",
+      "Samburu",
+      "Turkana",
+      "Narok",
+      "Laikipia"
+    ],
+    "lat": -1.85,
+    "lng": 36.78,
+    "habitat": "Iconic East African savannahs & Rift Valley floor",
+    "traditional": "Silhouetted emblem of the Kenyan savannah: protein-rich twisted seed pods sustain goats, sheep, and wildlife through dry seasons; shade for pastoralist homesteads; durable firewood and charcoal.",
+    "value": "Dryland silvopastoral livestock feed pellets (ground pods), acacia savannah honey production, soil stabilization, and arid-lands carbon credit projects.",
+    "communities_count": 17,
+    "local_names": {
+      "Swahili": [
+        "Mgunga",
+        "ga"
+      ],
+      "Boran": [
+        "Dadach",
+        "Dadacha"
+      ],
+      "Daasanach": [
+        "Seechgeebe",
+        "Siesgeebe (plural)"
+      ],
+      "Ilchamus": [
+        "Lkunyi",
+        "pes"
+      ],
+      "Kamba": [
+        "aa"
+      ],
+      "Kikuyu": [
+        "Chebitet"
+      ],
+      "Luo": [
+        "Otiep"
+      ],
+      "Maasai": [
+        "Oltepesi",
+        "Sagararam (fruit)"
+      ],
+      "Mbeere": [
+        "Mugaa"
+      ],
+      "Nandi": [
+        "Sesya"
+      ],
+      "Orma": [
+        "Dabaso",
+        "Dadech"
+      ],
+      "Pokot": [
+        "Ses",
+        "Dahar",
+        "Gahar"
+      ],
+      "Samburu": [
+        "Ltepes"
+      ],
+      "Somali": [
+        "Abaa"
+      ],
+      "Teso": [
+        "Mugaa"
+      ],
+      "Tugen": [
+        "Sesiet",
+        "Sesya",
+        "Sisiet"
+      ],
+      "Turkana": [
+        "Etir (young)",
+        "Ewoi"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vachellia_%28ex_Acacia%29_tortilis.jpg/800px-Vachellia_%28ex_Acacia%29_tortilis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Acacia tortilis)"
+  },
+  {
+    "id": 19,
+    "slug": "acacia-xanthophloea",
+    "en": "Fever Tree (Naivasha Thorn)",
+    "sci": "Acacia xanthophloea",
+    "form": "Wetland & Riparian Tree",
+    "region": "Rift Valley",
+    "counties": [
+      "Nakuru",
+      "Kajiado",
+      "Narok",
+      "Laikipia",
+      "Machakos"
+    ],
+    "lat": -0.72,
+    "lng": 36.43,
+    "habitat": "Lakeshores, seasonal swamps & high-water-table valleys",
+    "traditional": "Luminous yellow-green powdery bark signals underground water tables; fragrant golden puffball flowers feed bees; bark infusions used traditionally for fevers and eye washes.",
+    "value": "Fast-growing riparian restoration & ornamental landscaping tree, high-yield golden acacia honey, nitrogen fixation, and eco-lodge visual branding.",
+    "communities_count": 10,
+    "local_names": {
+      "Boran": [
+        "Hwachodima"
+      ],
+      "Embu": [
+        "Fever tree",
+        "thorn"
+      ],
+      "Kamba": [
+        "Kimweya",
+        "wa",
+        "Mwea",
+        "Mweya"
+      ],
+      "Kikuyu": [
+        "Murera"
+      ],
+      "Kipsigis": [
+        "Ochmnyaliliet"
+      ],
+      "Luhya (Marachi)": [
+        "Kuth ataro"
+      ],
+      "Maasai": [
+        "Olerai"
+      ],
+      "Marakwet": [
+        "Reno"
+      ],
+      "Meru": [
+        "Murera"
+      ],
+      "Taveta": [
+        "Mwelela"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ngorongoro_Acacia_xanthophloea.jpg/800px-Ngorongoro_Acacia_xanthophloea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Acacia xanthophloea)"
+  },
+  {
+    "id": 20,
+    "slug": "boswellia-neglecta",
+    "en": "Kenyan Frankincense",
+    "sci": "Boswellia neglecta",
+    "form": "Aromatic Resin Tree",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Wajir",
+      "Mandera",
+      "Marsabit",
+      "Isiolo",
+      "Samburu",
+      "Kitui"
+    ],
+    "lat": 2.33,
+    "lng": 37.98,
+    "habitat": "Rocky arid hills & dry Commiphora bushland",
+    "traditional": "Wild-harvested aromatic resin ('ubani' / 'hancha lubadin') burned as sacred incense in homes, mosques, and ceremonies; chewed to freshen breath and relieve coughs.",
+    "value": "Steam-distilled organic Frankincense essential oil (alpha-pinene/thujene rich) for global aromatherapy, perfumery, and anti-inflammatory cosmetics.",
+    "communities_count": 11,
+    "local_names": {
+      "Swahili": [
+        "Ubani"
+      ],
+      "Boran": [
+        "Dakkar",
+        "Dakkar gurate",
+        "Hancha dakkara (resin)",
+        "Hancha lubadin (incense)"
+      ],
+      "Daasanach": [
+        "Dong' od nee dhieroka",
+        "ncha dakkara (gum)"
+      ],
+      "Embu": [
+        "Frankincense"
+      ],
+      "Kamba": [
+        "Kinondo"
+      ],
+      "Orma": [
+        "Dakar"
+      ],
+      "Pokot": [
+        "Halale",
+        "Hanja (resin)"
+      ],
+      "Samburu": [
+        "Lecholoo",
+        "Lkinoo"
+      ],
+      "Somali": [
+        "Magafur",
+        "Tana River)"
+      ],
+      "Taita": [
+        "Mtungu"
+      ],
+      "Turkana": [
+        "Ekinyaate"
+      ]
+    },
+    "img": "/mizizi/boswellia-neglecta.webp",
+    "img_credit": "Mizizi ya Kenya Botanical Library (Boswellia neglecta)"
+  },
+  {
+    "id": 21,
+    "slug": "commiphora-myrrha",
+    "en": "True Myrrh Tree",
+    "sci": "Commiphora myrrha",
+    "form": "Aromatic Resin Shrub",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Wajir",
+      "Mandera",
+      "Garissa",
+      "Marsabit"
+    ],
+    "lat": 1.75,
+    "lng": 40.06,
+    "habitat": "Dry rocky limestone ridges of North-Eastern Kenya",
+    "traditional": "Precious reddish-brown bitter resin ('malmal' / 'khumbi') used for centuries in wound healing, oral hygiene, incense, and traditional Somali and Borana medicine.",
+    "value": "High-value export Myrrh essential oil and tinctures for international perfumery, natural dentistry, and botanical skincare formulations.",
+    "communities_count": 3,
+    "local_names": {
+      "Boran": [
+        "Khumbi"
+      ],
+      "Embu": [
+        "Gum myrrh tree"
+      ],
+      "Somali": [
+        "Malmal",
+        "Myrrh"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg/800px-Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Commiphora myrrha)"
+  },
+  {
+    "id": 22,
+    "slug": "olea-europaea",
+    "en": "African Wild Olive (Mutamaiyu)",
+    "sci": "Olea europaea",
+    "form": "Highland Evergreen Tree",
+    "region": "Rift Valley",
+    "counties": [
+      "Narok",
+      "Laikipia",
+      "Nyeri",
+      "Nakuru",
+      "Elgeyo Marakwet",
+      "Bomet"
+    ],
+    "lat": 0.02,
+    "lng": 36.75,
+    "habitat": "Dry highland forests & wooded escarpments",
+    "traditional": "Aromatic smoke from 'Mutamaiyu' / 'Oloirien' / 'Yemit' embers sterilizes and flavors traditional fermented milk gourds ('mursik'); ultra-hard wood for clubs, carvings, and fence posts; antioxidant leaf teas.",
+    "value": "Antioxidant wild-olive leaf herbal teas (oleuropein), artisan olive-wood kitchenware & carvings, gourmet mursik/fermented dairy branding, and highland reforestation.",
+    "communities_count": 17,
+    "local_names": {
+      "Boran": [
+        "Ejarse"
+      ],
+      "Embu": [
+        "Mutero",
+        "can wild olive"
+      ],
+      "Kamba": [
+        "ata"
+      ],
+      "Keiyo": [
+        "Yemit"
+      ],
+      "Kikuyu": [
+        "Mutamaiyu"
+      ],
+      "Kipsigis": [
+        "Emitiot"
+      ],
+      "Luhya (Marachi)": [
+        "Kang'o"
+      ],
+      "Maasai": [
+        "Oloirien",
+        "Olorien"
+      ],
+      "Marakwet": [
+        "Yemit"
+      ],
+      "Meru": [
+        "Mutero",
+        "Muthata"
+      ],
+      "Nandi": [
+        "Emidit"
+      ],
+      "Ogiek": [
+        "Yemdit"
+      ],
+      "Samburu": [
+        "Tamiyai"
+      ],
+      "Somali": [
+        "ive",
+        "Wild olive"
+      ],
+      "Taita": [
+        "Mkumbi"
+      ],
+      "Tugen": [
+        "Yemit"
+      ],
+      "Turkana": [
+        "Euriepei"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Olea_europaea_cuspidata-africana_Cape_Town.JPG/800px-Olea_europaea_cuspidata-africana_Cape_Town.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Olea europaea)"
+  },
+  {
+    "id": 23,
+    "slug": "olea-capensis",
+    "en": "Elgon Teak (East African Olive)",
+    "sci": "Olea capensis",
+    "form": "Canopy Hardwood",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Trans Nzoia",
+      "Bungoma",
+      "Nandi",
+      "Kakamega",
+      "Nyeri",
+      "Meru"
+    ],
+    "lat": 1.05,
+    "lng": 34.8,
+    "habitat": "Mt. Elgon, Kakamega & Mt. Kenya moist forests",
+    "traditional": "Towering forest giant ('Elgon Olive' / 'Loliondet') providing heavy, beautifully grained timber for flooring, bridges, and fine joinery; fruits sustain hornbills and monkeys.",
+    "value": "High-value sustainable plantation hardwood for architectural parquet flooring and luxury joinery, plus watershed conservation carbon credits.",
+    "communities_count": 13,
+    "local_names": {
+      "Embu": [
+        "East African olive",
+        "Elgonolive"
+      ],
+      "Kamba": [
+        "Bomondet",
+        "Loliondet"
+      ],
+      "Kikuyu": [
+        "Mucarage"
+      ],
+      "Kipsigis": [
+        "Msaita"
+      ],
+      "Luhya": [
+        "Mutukuyu",
+        "Omutukuyu"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumutamaywa"
+      ],
+      "Maasai": [
+        "Ololiondo",
+        "Ololiondoi"
+      ],
+      "Meru": [
+        "Mucharage",
+        "Muukuru"
+      ],
+      "Nandi": [
+        "Murguiwet",
+        "Murguiywet"
+      ],
+      "Ogiek": [
+        "Masaieta",
+        "Mosaita",
+        "Muruguguyet"
+      ],
+      "Pokot": [
+        "Muruuguyet"
+      ],
+      "Samburu": [
+        "iontoi"
+      ],
+      "Turkana": [
+        "Eikwangat"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg/800px-Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Olea capensis)"
+  },
+  {
+    "id": 24,
+    "slug": "juniperus-procera",
+    "en": "East African Pencil Cedar",
+    "sci": "Juniperus procera",
+    "form": "Highland Conifer",
+    "region": "Rift Valley",
+    "counties": [
+      "Nakuru",
+      "Nyandarua",
+      "Laikipia",
+      "Elgeyo Marakwet",
+      "Narok",
+      "Nyeri"
+    ],
+    "lat": -0.28,
+    "lng": 36.07,
+    "habitat": "High-altitude montane forests (1,800–3,000 m)",
+    "traditional": "Fragrant, termite-proof reddish timber ('Mutarakwa' / 'Tarakwet') used for roofing shingles, durable posts, chests, and cedarwood oil; iconic canopy of the Mau, Aberdares, and Cherangany.",
+    "value": "Cedarwood essential oil (distilled from sawdust/prunings) for perfumery and natural moth-repellents, sustainable timber, and water-tower carbon restoration.",
+    "communities_count": 13,
+    "local_names": {
+      "Boran": [
+        "Aru"
+      ],
+      "Embu": [
+        "East African cedar",
+        "edar"
+      ],
+      "Kamba": [
+        "Mukuu"
+      ],
+      "Kikuyu": [
+        "Mutarakwa"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumutarakwa"
+      ],
+      "Maasai": [
+        "Entaralcwai",
+        "Oltarakwai"
+      ],
+      "Marakwet": [
+        "Tarakwet",
+        "Tarokwa"
+      ],
+      "Meru": [
+        "Muraana",
+        "Mutarakwa"
+      ],
+      "Nandi": [
+        "arakwet"
+      ],
+      "Ogiek": [
+        "Teet"
+      ],
+      "Sabaot": [
+        "Torokio"
+      ],
+      "Tugen": [
+        "Tarokwa"
+      ],
+      "Turkana": [
+        "minet",
+        "Esaiyeiit"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Juniperus_procera_Kenya1.jpg/800px-Juniperus_procera_Kenya1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Juniperus procera)"
+  },
+  {
+    "id": 25,
+    "slug": "ocotea-usambarensis",
+    "en": "East African Camphorwood",
+    "sci": "Ocotea usambarensis",
+    "form": "Ancient Montane Hardwood",
+    "region": "Central Highlands",
+    "counties": [
+      "Nyeri",
+      "Kirinyaga",
+      "Embu",
+      "Meru",
+      "Taita Taveta"
+    ],
+    "lat": -0.16,
+    "lng": 37.31,
+    "habitat": "High-rainfall montane forests of Mt. Kenya & Taita Hills",
+    "traditional": "Aromatic camphor-scented giant ('Muthaiti' / 'Muzura') renowned for heirloom furniture and carved chests; bark decoctions traditionally used for chest congestion and colds.",
+    "value": "Endangered heritage species ideal for certified conservation agroforestry, aromatic camphor leaf essential oil research, and high-integrity biodiversity credits.",
+    "communities_count": 3,
+    "local_names": {
+      "Embu": [
+        "Muzura",
+        "East African camphor wood"
+      ],
+      "Meru": [
+        "Muura"
+      ],
+      "Taita": [
+        "Mkongo"
+      ]
+    },
+    "img": "/mizizi/ocotea-usambarensis.webp",
+    "img_credit": "Mizizi ya Kenya Botanical Library (Ocotea usambarensis)"
+  },
+  {
+    "id": 26,
+    "slug": "zanthoxylum-chalybeum",
+    "en": "Knobwood",
+    "sci": "Zanthoxylum chalybeum",
+    "form": "Spiny Medicinal Tree",
+    "region": "Eastern & Ukambani",
+    "counties": [
+      "Kitui",
+      "Makueni",
+      "Kajiado",
+      "Baringo",
+      "Kilifi",
+      "Siaya"
+    ],
+    "lat": -1.52,
+    "lng": 37.9,
+    "habitat": "Dry woodlands, termite mounds & rocky savannahs",
+    "traditional": "Distinctive conical-spined trunk; fragrant citrus-pepper leaves and seeds flavor traditional tea; root and bark decoctions widely used across Kenya for malaria, coughs, and dental care.",
+    "value": "Artisanal spiced herbal teas (natural citrus-pepper botanical), natural oral-care extracts, essential oils, and dryland medicinal agroforestry.",
+    "communities_count": 18,
+    "local_names": {
+      "Boran": [
+        "Gadda"
+      ],
+      "Chonyi": [
+        "Mdungu"
+      ],
+      "Digo": [
+        "Mdungu",
+        "Mudhungu"
+      ],
+      "Embu": [
+        "Mugucua"
+      ],
+      "Giriama": [
+        "Mjafari",
+        "hungu"
+      ],
+      "Ilchamus": [
+        "Loisuki",
+        "Lousukui"
+      ],
+      "Kamba": [
+        "Mukenea"
+      ],
+      "Kipsigis": [
+        "Sagawaita"
+      ],
+      "Luo": [
+        "Roko"
+      ],
+      "Maasai": [
+        "Oloisugi",
+        "Oloisuki"
+      ],
+      "Marakwet": [
+        "Songoiywa",
+        "Songorurwa"
+      ],
+      "Mbeere": [
+        "Mugucwa",
+        "Mukenenga",
+        "Muruguci"
+      ],
+      "Meru": [
+        "Mugucua"
+      ],
+      "Pokot": [
+        "oogh (plural)",
+        "Songowo"
+      ],
+      "Samburu": [
+        "Loisugi",
+        "Loisuki",
+        "Gadhayu konn"
+      ],
+      "Teso": [
+        "usuk",
+        "Muguuchwa"
+      ],
+      "Tugen": [
+        "ian",
+        "Kokiin (plural)"
+      ],
+      "Turkana": [
+        "Eusugu"
+      ]
+    },
+    "img": "/mizizi/zanthoxylum-chalybeum.webp",
+    "img_credit": "Mizizi ya Kenya Botanical Library (Zanthoxylum chalybeum)"
+  },
+  {
+    "id": 27,
+    "slug": "erythrina-abyssinica",
+    "en": "Red-Hot Poker Tree (Murembe)",
+    "sci": "Erythrina abyssinica",
+    "form": "Flowering Nitrogen-Fixer",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Kakamega",
+      "Kisii",
+      "Nandi",
+      "Nyeri",
+      "Kiambu"
+    ],
+    "lat": -0.68,
+    "lng": 34.77,
+    "habitat": "Wooded grasslands & highland farms nationwide",
+    "traditional": "Blazing scarlet blossoms ('Murembe' / 'Muhuti') herald planting seasons; bright red-and-black seeds strung into cultural ornaments; soft wood carved into drums and beehives; fixes soil nitrogen.",
+    "value": "Nitrogen-fixing nurse tree for syntropic food forests, ornamental urban greening, sustainable carved crafts, and pollinator/sunbird habitat.",
+    "communities_count": 16,
+    "local_names": {
+      "Swahili": [
+        "Mbambangoma",
+        "Mwambangoma"
+      ],
+      "Duruma": [
+        "Mgala"
+      ],
+      "Embu": [
+        "Muvuti",
+        "Abyssinian coral tree"
+      ],
+      "Kamba": [
+        "Muvuti"
+      ],
+      "Kikuyu": [
+        "Muhuti"
+      ],
+      "Kipsigis": [
+        "Kogoruet"
+      ],
+      "Kisii": [
+        "Omotembe"
+      ],
+      "Luhya": [
+        "Mrembe",
+        "Murembe",
+        "Ornurembe",
+        "Umtembe",
+        "Kumurukuru"
+      ],
+      "Luhya (Marachi)": [
+        "Mrembe",
+        "Murembe"
+      ],
+      "Luo": [
+        "Orembe",
+        "Enkoponi"
+      ],
+      "Maasai": [
+        "Olepangi",
+        "Oloponi"
+      ],
+      "Meru": [
+        "Muuti"
+      ],
+      "Nandi": [
+        "Kagaruet",
+        "Kakaruet"
+      ],
+      "Pokot": [
+        "Karkar (plural)",
+        "orkorwo"
+      ],
+      "Sabaot": [
+        "Kaborte",
+        "Garacha"
+      ],
+      "Taita": [
+        "Mulungu"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/MCBG_Erythrina_abyssinica%2C_crop.jpg/800px-MCBG_Erythrina_abyssinica%2C_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Erythrina abyssinica)"
+  },
+  {
+    "id": 28,
+    "slug": "calodendrum-capense",
+    "en": "Cape Chestnut",
+    "sci": "Calodendrum capense",
+    "form": "Flowering Timber & Oil Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Kiambu",
+      "Nairobi",
+      "Nyeri",
+      "Meru",
+      "Taita Taveta",
+      "Kericho"
+    ],
+    "lat": -1.22,
+    "lng": 36.82,
+    "habitat": "Highland evergreen forests & riverine groves",
+    "traditional": "Spectacular pink-flowering crown ('Muraracii' / 'Yangu'); tough pale timber for tool handles and yokes; oil-rich black seeds pressed for skin and hair care.",
+    "value": "Yangu Oil (Cape Chestnut seed oil) — a sought-after African luxury natural hair-care and UV-protecting cosmetic oil with strong international export demand.",
+    "communities_count": 12,
+    "local_names": {
+      "Embu": [
+        "Cape chestnut"
+      ],
+      "Kamba": [
+        "Yangu"
+      ],
+      "Kikuyu": [
+        "Muraracii",
+        "Muroroa"
+      ],
+      "Kipsigis": [
+        "Kipkaria",
+        "Sasuriet"
+      ],
+      "Luo": [
+        "Enkarashi"
+      ],
+      "Maasai": [
+        "rashi"
+      ],
+      "Meru": [
+        "Mujai",
+        "Mujura",
+        "Mutimueru"
+      ],
+      "Nandi": [
+        "Kipkarkuriat"
+      ],
+      "Pokot": [
+        "Ocharasliit"
+      ],
+      "Samburu": [
+        "Larachi"
+      ],
+      "Taita": [
+        "Mogorusi"
+      ],
+      "Taveta": [
+        "Murei"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Calodendrum_capense.jpg/800px-Calodendrum_capense.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Calodendrum capense)"
+  },
+  {
+    "id": 29,
+    "slug": "hyphaene-compressa",
+    "en": "East African Doum Palm (Mkoma)",
+    "sci": "Hyphaene compressa",
+    "form": "Branching Palm",
+    "region": "Northern & Arid Lands",
+    "counties": [
+      "Turkana",
+      "Tana River",
+      "Kilifi",
+      "Lamu",
+      "Garissa",
+      "Samburu"
+    ],
+    "lat": 3.12,
+    "lng": 35.6,
+    "habitat": "Coastal plains & arid river oases (Turkwel, Tana)",
+    "traditional": "Distinctive Y-branching palm: gingerbread-flavored fruit husks eaten by pastoralists; tough fronds woven by Turkana and coastal women into iconic baskets, mats, and roofing; sap tapped for palm wine.",
+    "value": "Fair-trade woven palm-fiber home decor and fashion baskets for export, natural fruit-pulp beverage syrups, and arid-riverbank stabilization.",
+    "communities_count": 15,
+    "local_names": {
+      "Swahili": [
+        "Mkoche",
+        "Mkoma",
+        "Mlala",
+        "nyaa"
+      ],
+      "Boni": [
+        "Kone",
+        "Medi",
+        "Qoone"
+      ],
+      "Chonyi": [
+        "Koma",
+        "Mkoma"
+      ],
+      "Daasanach": [
+        "Kulidhe"
+      ],
+      "Embu": [
+        "Doum palm"
+      ],
+      "Giriama": [
+        "Mkoma",
+        "Mlala"
+      ],
+      "Kamba": [
+        "Mukoma"
+      ],
+      "Orma": [
+        "Kone",
+        "ala (plural)"
+      ],
+      "Pokomo": [
+        "Mkoma (tree)",
+        "Mlala (leaf)"
+      ],
+      "Pokot": [
+        "Gey-i-khoona"
+      ],
+      "Samburu": [
+        "Iparwa",
+        "Lparwai"
+      ],
+      "Sanya": [
+        "Mungaa"
+      ],
+      "Somali": [
+        "Baar",
+        "ell (young tree)",
+        "uit)"
+      ],
+      "Taveta": [
+        "Irara"
+      ],
+      "Tharaka": [
+        "Muruguyu"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/East_African_Doum_palm.jpg/800px-East_African_Doum_palm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Hyphaene compressa)"
+  },
+  {
+    "id": 30,
+    "slug": "moringa-oleifera",
+    "en": "Moringa (Drumstick Tree)",
+    "sci": "Moringa oleifera",
+    "form": "Superfood Agroforestry Tree",
+    "region": "Coast & Eastern",
+    "counties": [
+      "Kilifi",
+      "Kwale",
+      "Siaya",
+      "Homa Bay",
+      "Makueni",
+      "Baringo"
+    ],
+    "lat": -3.95,
+    "lng": 39.67,
+    "habitat": "Warm lowlands, coastal farms & Lake Victoria Basin",
+    "traditional": "Fast-growing miracle tree ('Muzungi' / 'Mrongo'): iron- and protein-rich leaves cooked as greens or dried into nutritional powder; crushed seeds purify turbid drinking water naturally.",
+    "value": "Shade-dried organic Moringa leaf powder, herbal infusions, cold-pressed Ben Oil for luxury cosmetics, natural water-flocculant seed cake, and KISAHOMI certified seedlings.",
+    "communities_count": 8,
+    "local_names": {
+      "Swahili": [
+        "Mrongo",
+        "Mzunze"
+      ],
+      "Chonyi": [
+        "Muzungi"
+      ],
+      "Daasanach": [
+        "Hocholoch"
+      ],
+      "Embu": [
+        "il tree",
+        "Horse-radish tree"
+      ],
+      "Giriama": [
+        "Muzungi"
+      ],
+      "Kamba": [
+        "Muzungwi"
+      ],
+      "Sanya": [
+        "Muzungwa"
+      ],
+      "Teso": [
+        "guunda"
+      ]
+    },
+    "img": "/seedlings/moringa.webp",
+    "img_credit": "KISAHOMI / Akachi Nursery"
+  },
+  {
+    "id": 31,
+    "slug": "azadirachta-indica",
+    "en": "Neem (Mwarubaini)",
+    "sci": "Azadirachta indica",
+    "form": "Botanical Bio-Input Tree",
+    "region": "Coast & Eastern",
+    "counties": [
+      "Kilifi",
+      "Mombasa",
+      "Kwale",
+      "Siaya",
+      "Migori",
+      "Kitui"
+    ],
+    "lat": -4.05,
+    "lng": 39.66,
+    "habitat": "Coastal belt, semi-arid lowlands & Lake Basin farms",
+    "traditional": "Known across Kenya as 'Mwarubaini' (tree of forty cures): bitter leaf teas, skin washes, toothbrushes, mosquito-repelling smoke, and drought-tolerant village shade.",
+    "value": "Cold-pressed Neem oil (azadirachtin) for certified organic bio-pesticides, neem-cake organic soil nematicide fertiliser, herbal soaps, and export botanical extracts.",
+    "communities_count": 6,
+    "local_names": {
+      "Swahili": [
+        "Mkilifi",
+        "baini"
+      ],
+      "Digo": [
+        "Mkilifi",
+        "Muarubaini",
+        "Mwarobaini"
+      ],
+      "Giriama": [
+        "Mkilifi"
+      ],
+      "Luhya": [
+        "Mwarubaini"
+      ],
+      "Samburu": [
+        "Mklifi"
+      ],
+      "Somali": [
+        "Get kharerow"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Neem_Tree_in_Rajasthan%2C_India.jpg/800px-Neem_Tree_in_Rajasthan%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Azadirachta indica)"
+  },
+  {
+    "id": 32,
+    "slug": "carissa-spinarum",
+    "en": "Simple-Spined Num-Num (Ochuoga / Mukawa)",
+    "sci": "Carissa spinarum",
+    "form": "Wild Berry & Medicinal Shrub",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Homa Bay",
+      "Kajiado",
+      "Machakos",
+      "Nyeri",
+      "Baringo"
+    ],
+    "lat": -0.1,
+    "lng": 34.42,
+    "habitat": "Bushlands, rocky slopes & farm hedgerows nationwide",
+    "traditional": "Sweet dark-purple berries ('Ochuoga' / 'Mukawa' / 'Legetetuet') eaten fresh; aromatic root decoctions prized in bone-soup broths and tonics across Luo, Maasai, Kamba, and Kalenjin homes.",
+    "value": "Artisanal wild-berry jams, antioxidant chutneys and wines, standardized herbal tonic infusions, and thorny wildlife-proof organic living hedges.",
+    "communities_count": 30,
+    "local_names": {
+      "Swahili": [
+        "Mtandamboo"
+      ],
+      "Boni": [
+        "Mulimuli"
+      ],
+      "Boran": [
+        "Dagams"
+      ],
+      "Chonyi": [
+        "Mtandamboo"
+      ],
+      "Digo": [
+        "Mtambuu"
+      ],
+      "Duruma": [
+        "Mulowe"
+      ],
+      "Embu": [
+        "Mukawa",
+        "gu (seeds)"
+      ],
+      "Giriama": [
+        "Mtandamboo"
+      ],
+      "Kamba": [
+        "te (Kitui)",
+        "Ngaawa (fruit)",
+        "boo"
+      ],
+      "Kikuyu": [
+        "wa"
+      ],
+      "Kipsigis": [
+        "Legetetyet",
+        "Legetiet"
+      ],
+      "Kisii": [
+        "Omonyangateti"
+      ],
+      "Kuria": [
+        "Omunyoke"
+      ],
+      "Luhya": [
+        "Shikata",
+        "Burwa (fruit)",
+        "rwa (plant)"
+      ],
+      "Luhya (Bukusu)": [
+        "Sirwa"
+      ],
+      "Luhya (Marachi)": [
+        "Oburwa",
+        "Ochuoga"
+      ],
+      "Maasai": [
+        "Ilamuriak (plural)",
+        "Olamuriaki"
+      ],
+      "Malakote": [
+        "Mokalakala"
+      ],
+      "Marakwet": [
+        "keteet (plural)",
+        "tetwa",
+        "etetwo"
+      ],
+      "Mbeere": [
+        "Mukawa"
+      ],
+      "Meru": [
+        "Kamuria",
+        "Nkawa mwimbi (fruit)"
+      ],
+      "Nandi": [
+        "Legetetuet",
+        "Legetetwa"
+      ],
+      "Pokomo": [
+        "Mlalanche"
+      ],
+      "Pokot": [
+        "Lokotetwo",
+        "Godhoom boor"
+      ],
+      "Samburu": [
+        "Larnuriai",
+        "Larnuriei",
+        "Lmuria"
+      ],
+      "Somali": [
+        "Adishabel"
+      ],
+      "Taita": [
+        "Kirimba",
+        "Ndandangoma"
+      ],
+      "Teso": [
+        "Emuriei"
+      ],
+      "Tugen": [
+        "Legatetwo (tree)",
+        "egetetik (fruit)"
+      ],
+      "Turkana": [
+        "Ekamuria"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg/800px-Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Carissa spinarum)"
+  },
+  {
+    "id": 33,
+    "slug": "croton-megalocarpus",
+    "en": "Croton (Mukinduri)",
+    "sci": "Croton megalocarpus",
+    "form": "Bio-Energy & Shade Tree",
+    "region": "Central Highlands",
+    "counties": [
+      "Kiambu",
+      "Nyeri",
+      "Nairobi",
+      "Nakuru",
+      "Meru",
+      "Machakos"
+    ],
+    "lat": -1.17,
+    "lng": 36.83,
+    "habitat": "Highland forests, roadsides & smallholder farms",
+    "traditional": "Fast-growing flat-topped shade tree ('Mukinduri') providing abundant high-heat firewood, rich soil-building mulch, bee forage, and poultry feed from crushed nuts.",
+    "value": "Kenyan-pioneered Croton nut oil biofuel & aviation-fuel feedstock, high-protein poultry feed seedcake, organic seed-husk biochar fertiliser, and rapid carbon sequestration.",
+    "communities_count": 13,
+    "local_names": {
+      "Boran": [
+        "yapo"
+      ],
+      "Duruma": [
+        "Nyaeppo"
+      ],
+      "Embu": [
+        "Mukinduri"
+      ],
+      "Giriama": [
+        "Muyama"
+      ],
+      "Kamba": [
+        "ulu",
+        "thulu (fruit)"
+      ],
+      "Kikuyu": [
+        "Mukinduri"
+      ],
+      "Luhya": [
+        "Musine"
+      ],
+      "Maasai": [
+        "Olmerguet"
+      ],
+      "Meru": [
+        "Mukinduri"
+      ],
+      "Nandi": [
+        "Masineitet"
+      ],
+      "Samburu": [
+        "Marakuet"
+      ],
+      "Taita": [
+        "Mkigara"
+      ],
+      "Tugen": [
+        "Ortuet"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Croton_Megalocarpus.jpg/800px-Croton_Megalocarpus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Croton megalocarpus)"
+  },
+  {
+    "id": 34,
+    "slug": "vernonia-amygdalina",
+    "en": "Bitter Leaf (Olusia)",
+    "sci": "Vernonia amygdalina",
+    "form": "Medicinal & Pollinator Shrub",
+    "region": "Western & Nyanza",
+    "counties": [
+      "Siaya",
+      "Kisumu",
+      "Kakamega",
+      "Kisii",
+      "Bungoma",
+      "Nandi"
+    ],
+    "lat": -0.09,
+    "lng": 34.76,
+    "habitat": "Moist western farmlands, hedges & river margins",
+    "traditional": "Bitter tonic leaves ('Olusia' / 'Omororia') brewed for digestive wellness and malaria support; honeybees swarm its fragrant white blossoms; natural livestock dewormer.",
+    "value": "Packaged bitter-leaf wellness herbal teas, organic livestock phytogenic supplements, bio-pesticide leaf extracts, and pollinator-strip agroforestry.",
+    "communities_count": 7,
+    "local_names": {
+      "Embu": [
+        "Bitter leaf"
+      ],
+      "Kisii": [
+        "Omororia"
+      ],
+      "Luhya": [
+        "Musuritsa",
+        "Omulusya",
+        "Kumululusia"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumwilulusia"
+      ],
+      "Luo": [
+        "Olulusia",
+        "Olusia"
+      ],
+      "Nandi": [
+        "Cheburiandet"
+      ],
+      "Sabaot": [
+        "Cheburiundet"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Vernonia_amygdalina_06.jpg/800px-Vernonia_amygdalina_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Vernonia amygdalina)"
+  },
+  {
+    "id": 35,
+    "slug": "spathodea-campanulata",
+    "en": "Nandi Flame (African Tulip)",
+    "sci": "Spathodea campanulata",
+    "form": "Ornamental Forest Tree",
+    "region": "Rift Valley",
+    "counties": [
+      "Nandi",
+      "Kakamega",
+      "Siaya",
+      "Kisumu",
+      "Kericho",
+      "Kiambu"
+    ],
+    "lat": 0.18,
+    "lng": 35.1,
+    "habitat": "Moist western highlands & Lake Victoria Basin",
+    "traditional": "Fiery orange-red cup-shaped flowers hold rainwater sipped by sunbirds and children; soft wood carved into drums and blacksmith bellows; bark poultices for skin healing.",
+    "value": "Iconic Kenyan landscape & eco-resort avenue tree, nectar-rich sunbird/pollinator corridors, and rapid degraded-land shade restoration.",
+    "communities_count": 8,
+    "local_names": {
+      "Embu": [
+        "African tulip tree",
+        "me"
+      ],
+      "Kipsigis": [
+        "iyet"
+      ],
+      "Luhya": [
+        "Mutsulia",
+        "Kumuchuri"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumusesi"
+      ],
+      "Luhya (Marachi)": [
+        "Madungudungu",
+        "Nyawend agwata"
+      ],
+      "Nandi": [
+        "Sebetaiyet"
+      ],
+      "Pokot": [
+        "Repko"
+      ],
+      "Teso": [
+        "Ekakale"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Starr_031210-0047_Spathodea_campanulata.jpg/800px-Starr_031210-0047_Spathodea_campanulata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Spathodea campanulata)"
+  },
+  {
+    "id": 36,
+    "slug": "ximenia-americana",
+    "en": "Wild Sour Plum (Olemo / Mutula)",
+    "sci": "Ximenia americana",
+    "form": "Wild Fruit & Oil Shrub",
+    "region": "Eastern & Ukambani",
+    "counties": [
+      "Kitui",
+      "Makueni",
+      "Siaya",
+      "Kajiado",
+      "Kilifi",
+      "Turkana"
+    ],
+    "lat": -1.62,
+    "lng": 37.82,
+    "habitat": "Dry woodlands, rocky bushland & coastal thickets",
+    "traditional": "Tangy yellow-red fruits ('Olemo' / 'Mtundukula' / 'Olamai') eaten fresh for vitamin C; kernel oil traditionally used to soften leather and nourish skin and hair.",
+    "value": "Ximenia seed oil (rich in rare ximenynic acid) — an ultra-high-value African botanical active for international anti-aging skincare & haircare brands.",
+    "communities_count": 26,
+    "local_names": {
+      "Swahili": [
+        "pingi",
+        "Mtundakula"
+      ],
+      "Bajun": [
+        "Mchundakula"
+      ],
+      "Boran": [
+        "Dabobes",
+        "Odda",
+        "Uda"
+      ],
+      "Chonyi": [
+        "Mtundukula"
+      ],
+      "Digo": [
+        "Mtundukula"
+      ],
+      "Embu": [
+        "False sandalwood"
+      ],
+      "Giriama": [
+        "tundukula",
+        "Tundukula (fruit)"
+      ],
+      "Ilchamus": [
+        "Lama"
+      ],
+      "Kamba": [
+        "la",
+        "Ndula (fruit)",
+        "ndukula"
+      ],
+      "Kikuyu": [
+        "tura"
+      ],
+      "Luhya": [
+        "Muruli"
+      ],
+      "Luhya (Bukusu)": [
+        "Kumutuli"
+      ],
+      "Luo": [
+        "Olemb ochok (yellow fruit)",
+        "Olemo (red fruit)",
+        "Engamai"
+      ],
+      "Maasai": [
+        "llama (plural)",
+        "Olamai",
+        "dahudo"
+      ],
+      "Marakwet": [
+        "at"
+      ],
+      "Mbeere": [
+        "ura"
+      ],
+      "Meru": [
+        "Muthoroma",
+        "Ndoroma (fruit)"
+      ],
+      "Orma": [
+        "Huda hudo"
+      ],
+      "Pokot": [
+        "at (plural)"
+      ],
+      "Sabaot": [
+        "oywo"
+      ],
+      "Samburu": [
+        "Lamai",
+        "uda"
+      ],
+      "Somali": [
+        "Mandurcet"
+      ],
+      "Taita": [
+        "agashiko",
+        "Mtundukula",
+        "Ndundukula (fruit)"
+      ],
+      "Teso": [
+        "Elamai"
+      ],
+      "Tharaka": [
+        "Muroroma"
+      ],
+      "Turkana": [
+        "Elamai"
+      ]
+    },
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg/800px-Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img_credit": "Wikimedia Commons (Ximenia americana)"
+  }
+]
