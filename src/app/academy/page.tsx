@@ -97,27 +97,45 @@ export default async function AcademyPage() {
         </div>
       </section>
 
-      {/* Buzzing Safari Feature */}
-      <section className="mt-10 rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/65 p-6 sm:p-10">
-        <div className="grid gap-8 lg:grid-cols-12">
+      {/* Branded Buzzing Safari Feature */}
+      <section className="mt-10 overflow-hidden rounded-3xl border border-kisahomi-gold/40 bg-gradient-to-br from-[#133f2f] via-[#1c543c] to-[#2e6b44] p-6 text-kisahomi-cream shadow-lg sm:p-10">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-kisahomi-forest/10 px-3 py-1 text-xs font-bold text-kisahomi-forest">
-              <School className="h-3.5 w-3.5" />
-              Institutional School Farming Program
-            </span>
-            <h2 className="mt-3 font-serif text-3xl font-bold text-kisahomi-forest">
-              Buzzing Safari — Yala Township Primary Pilot &amp; Four-County Scale
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
-              Anchored on a 0.25-acre demonstration plot at our Siaya County partner primary school, Buzzing Safari transforms school compounds into
-              living classrooms across three structured phases: Foundation &amp; Soil Setup,
-              Pollinator &amp; Crop Integration, and Student-Led Harvest &amp; Nutrition.
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5 shadow-md">
+                <img
+                  src="/brand/buzzing-safari-logo.webp"
+                  alt="Buzzing Safari — Africa's Tiny Wonders"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-kisahomi-gold/40 bg-kisahomi-gold/15 px-3 py-1 text-xs font-bold text-kisahomi-gold">
+                  <School className="h-3.5 w-3.5" />
+                  Institutional School Farming Program
+                </span>
+                <h2 className="mt-2 font-serif text-3xl font-bold text-white">
+                  Buzzing Safari &mdash; Africa&apos;s Tiny Wonders
+                </h2>
+              </div>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-kisahomi-cream/90">
+              Anchored on our Siaya County flagship partner school plot and built to scale across
+              Siaya, Kisumu, Homa Bay, and Migori Counties, Buzzing Safari transforms school
+              compounds into living regenerative classrooms—uniting pollinator ecology, indigenous
+              vegetables, living soils, and student nutrition.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/buzzing-safari" className="kisahomi-btn-primary">
+              <Link
+                href="/buzzing-safari"
+                className="inline-flex items-center gap-2 rounded-xl bg-kisahomi-gold px-5 py-2.5 text-sm font-bold text-kisahomi-ink transition hover:bg-[#d8aa3e]"
+              >
                 Explore Buzzing Safari Program
               </Link>
-              <Link href="/contact" className="kisahomi-btn-secondary">
+              <Link
+                href="/buzzing-safari#sponsor"
+                className="inline-flex items-center gap-2 rounded-xl border border-kisahomi-cream/35 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
+              >
                 Partner or Sponsor a Cohort
               </Link>
             </div>

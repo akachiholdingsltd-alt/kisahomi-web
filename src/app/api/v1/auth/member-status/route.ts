@@ -64,15 +64,29 @@ export async function GET() {
       if (meta.account_kind === 'outgrower' && meta.outgrower_verified === 'true') {
         isInternalMember = true;
         memberRole = 'Verified KISAHOMI Outgrower Farmer';
-      } else if (meta.phone) {
-        const { data: outgrower } = await admin
-          .from('outgrowers')
-          .select('id, full_name')
-          .eq('phone', meta.phone)
-          .maybeSingle();
-        if (outgrower) {
-          isInternalMember = true;
-          memberRole = 'Verified KISAHOMI Outgrower Farmer';
+      } else {
+        if (meta.phone) {
+          const { data: outgrower } = await admin
+            .from('outgrowers')
+            .select('id, full_name')
+            .eq('phone', meta.phone)
+            .maybeSingle();
+          if (outgrower) {
+            isInternalMember = true;
+            memberRole = 'Verified KISAHOMI Outgrower Farmer';
+          }
+        }
+        if (!isInternalMember && user.email) {
+          const { data: txMatch } = await admin
+            .from('outgrower_payout_transactions')
+            .select('id')
+            .ilike('outgrower_email', user.email)
+            .limit(1)
+            .maybeSingle();
+          if (txMatch) {
+            isInternalMember = true;
+            memberRole = 'Verified KISAHOMI Outgrower Farmer';
+          }
         }
       }
     }

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import BuzzingSponsorForm from '@/components/BuzzingSponsorForm';
 import { School, Sprout, MapPin, CheckCircle2, ArrowRight, Users } from 'lucide-react';
 
 export const metadata = {
@@ -83,7 +84,7 @@ export default function BuzzingSafariPage() {
                 Enroll a School <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/contact"
+                href="#sponsor"
                 className="inline-flex items-center gap-2 rounded-xl border border-kisahomi-cream/30 bg-white/10 px-6 py-3 text-sm font-semibold text-kisahomi-cream transition hover:bg-white/20"
               >
                 Sponsor a School Cohort
@@ -118,8 +119,7 @@ export default function BuzzingSafariPage() {
               Yala Township Primary School (Gem, Siaya County)
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-kisahomi-muted">
-              Supervised on-site with partner school educators under KISAHOMI Head of Production{' '}
-              <strong>Mr. Walgwe</strong>, our 0.25-acre pilot plot at Yala Township Primary School
+              Supervised on-site with partner school educators with KISAHOMI Production Specialists, our 0.25-acre pilot plot at Yala Township Primary School
               serves as the replicable blueprint for institutional school farming across all four
               counties.
             </p>
@@ -203,6 +203,8 @@ export default function BuzzingSafariPage() {
           ))}
         </div>
       </section>
+
+      <BuzzingSponsorForm />
     </div>
   );
 }
