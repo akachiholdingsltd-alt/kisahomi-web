@@ -75,7 +75,7 @@
         "Muramba"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Baobab_and_elephant%2C_Tanzania.jpg/800px-Baobab_and_elephant%2C_Tanzania.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/adansonia-digitata.webp",
     "img_credit": "Wikimedia Commons (Adansonia digitata)",
     "botanical_description": "Massive deciduous pachycaul tree reaching 15–25 m tall with an enormous bottle-shaped trunk (up to 10 m diameter) that stores thousands of liters of water. Bark is smooth, silvery-grey to reddish-brown and fibrous. Leaves are palmate (5–7 leaflets) shed during the dry season. Large pendulous waxy white flowers open at dusk and are bat-pollinated; hard woody velvety pods (15–25 cm) hold dry white powdery pulp around kidney-shaped seeds. Thrives at 0–1,200 m altitude with 250–800 mm annual rainfall.",
     "ecological_role": "Keystone savannah and coastal woodland species providing nesting cavities for hornbills, owls, and stingless bees, nectar for fruit bats, and deep dry-season shade. Its expansive surface roots stabilize sandy coastal and arid soils.",
@@ -208,7 +208,7 @@
         "Epeduru"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tamarindus_indica_pods.JPG/800px-Tamarindus_indica_pods.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/tamarindus-indica.webp",
     "img_credit": "Wikimedia Commons (Tamarindus indica)",
     "botanical_description": "Long-lived evergreen to semi-deciduous tree (12–25 m) with a dense, rounded spreading crown and rough fissured grey-brown bark. Leaves are pinnate with 10–18 pairs of small oblong leaflets that fold at night. Pale yellow flowers with crimson veins yield curved brown pods (8–15 cm) containing glossy dark-brown seeds embedded in tangy, sweet-sour fibrous pulp. Thrives from sea level to 1,600 m with 400–1,500 mm rainfall.",
     "ecological_role": "Deep taproot system makes it wind-firm and drought-resilient; provides heavy microclimate shade, stabilizes riverbanks, and produces abundant nectar for honeybees.",
@@ -303,7 +303,7 @@
         "Edot"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Kigelia_africana_compose.jpg/800px-Kigelia_africana_compose.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/kigelia-africana.webp",
     "img_credit": "Wikimedia Commons (Kigelia africana)",
     "botanical_description": "Medium-to-large semi-deciduous spreading tree (10–20 m) with grey-brown flaky bark and large pinnate leathery leaves. Pendulous panicles bear striking velvety maroon-red trumpet flowers pollinated by bats and sunbirds, followed by unmistakable woody grey-brown sausage-like fruits (30–60 cm long, weighing up to 5–8 kg). Grows at 0–2,000 m altitude with 600–1,800 mm rainfall.",
     "ecological_role": "Riparian bank stabilizer along rivers and wetlands; nectar-rich flowers support bats, sunbirds, and honeybees; broad canopy shades pastures and homesteads.",
@@ -380,7 +380,7 @@
         "Sorget"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg/800px-Uganda_Greenheart_imported_from_iNaturalist_photo_153670805_on_24_June_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/warburgia-ugandensis.webp",
     "img_credit": "Wikimedia Commons (Warburgia ugandensis)",
     "botanical_description": "Aromatic evergreen highland canopy tree (15–35 m) with a straight cylindrical bole, rough dark-grey fissured bark revealing a peppery reddish inner bark, and glossy dark-green lance-shaped leaves with a hot spicy taste. Small greenish-yellow flowers produce fleshy purple-black oval berries (3–5 cm). Native to moist montane forests at 1,000–2,200 m with 1,000–1,800 mm rainfall.",
     "ecological_role": "Valuable upper-canopy highland forest species whose fruits feed hornbills, monkeys, and turacos; dense evergreen foliage protects highland watersheds and builds humus.",
@@ -450,7 +450,7 @@
         "wa"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Prunus_africana_MS_3588.jpg/800px-Prunus_africana_MS_3588.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/prunus-africana.webp",
     "img_credit": "Wikimedia Commons (Prunus africana)",
     "botanical_description": "Tall evergreen Afromontane hardwood (20–40 m) with dark-brown to black corrugated bark smelling faintly of bitter almonds when cut, glossy dark-green serrated leaves with reddish petioles, small creamy-white fragrant flowers, and bitter dark-reddish purple drupes. Grows at 1,500–2,600 m with 1,000–2,200 mm rainfall.",
     "ecological_role": "Keystone highland forest tree sustaining Colobus monkeys, fruit bats, and endemic highland birds; critical water-tower catchment stabilizer on Mt. Kenya, Aberdares, Mau, and Kakamega.",
@@ -545,7 +545,7 @@
         "Meru oak"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg/800px-Vitex_keniensis_seedling%2C_Kiangungi_Environmental_Network%2C_Embu_District%2C_Kenya.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/vitex-keniensis.webp",
     "img_credit": "Wikimedia Commons (Vitex keniensis)",
     "botanical_description": "Tall deciduous Kenyan endemic hardwood (20–35 m) with a straight pale-grey trunk, large palmate 5-leaflet velvety leaves, clusters of pale-blue/white flowers, and small black edible plum-like drupes. Native to moist highland forests on the eastern slopes of Mt. Kenya and Nyambene Hills (1,200–2,100 m, 1,200–2,000 mm rainfall).",
     "ecological_role": "High-value shade and canopy tree that enriches soil with rapid-decomposing leaf litter, feeds pollinators during mass flowering, and shelters forest birds.",
@@ -624,7 +624,7 @@
         "welo"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG/800px-Plan_rapproch%C3%A9_de_la_graine_vitex_doniana_dit_%22graine_bouchon%22_prise_au_Mus%C3%A9e_de_Vill%C3%A8le.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/vitex-doniana.webp",
     "img_credit": "Wikimedia Commons (Vitex doniana)",
     "botanical_description": "Medium deciduous tree (8–18 m) with a dense rounded crown, pale-grey fissured bark, leathery 5-leaflet palmate leaves, fragrant white-and-violet flower clusters, and sweet oblong purplish-black plum fruits (2–3 cm). Thrives across 0–1,900 m with 750–2,000 mm rainfall.",
     "ecological_role": "Excellent multipurpose agroforestry tree for homegardens and wooded grasslands; provides rich bee forage, dry-season shade, and food for wild birds and primates.",
@@ -694,7 +694,7 @@
         "Muringaringa"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cordia_africana.jpg/800px-Cordia_africana.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/cordia-africana.webp",
     "img_credit": "Wikimedia Commons (Cordia africana)",
     "botanical_description": "Graceful medium-to-large deciduous tree (10–25 m) with a curved bole, pale grey-brown ribbed bark, broad papery heart-shaped leaves, spectacular masses of fragrant white funnel flowers, and tiny sweet yellow-orange sticky berries. Thrives at 1,100–2,200 m with 700–2,000 mm rainfall.",
     "ecological_role": "Premier coffee and banana shade tree across Kenya's highlands; abundant mulch rapidly boosts soil organic matter, while mass white flowering yields prized monofloral honey.",
@@ -749,7 +749,7 @@
         "Ekokwait"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Markhamia_lutea_blossoms_closeup.jpg/800px-Markhamia_lutea_blossoms_closeup.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/markhamia-lutea.webp",
     "img_credit": "Wikimedia Commons (Markhamia lutea)",
     "botanical_description": "Fast-growing upright evergreen tree (10–15 m) with light brown finely fissured bark, glossy compound pinnate leaves, showy bright-yellow trumpet flowers streaked with maroon, and long twisted flat seed capsules (up to 70 cm) releasing papery winged seeds. Thrives at 900–2,000 m with 800–2,000 mm rainfall.",
     "ecological_role": "Cornerstone windbreak, live boundary marker, and soil-improving tree of the Lake Victoria Basin; heavy leaf fall builds rich topsoil without shading out adjacent crops excessively.",
@@ -838,7 +838,7 @@
         "Kalejeje"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Mulemba.jpg/800px-Mulemba.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/ficus-thonningii.webp",
     "img_credit": "Wikimedia Commons (Ficus thonningii)",
     "botanical_description": "Broad-crowned evergreen to semi-deciduous fig (10–21 m) often starting as an epiphyte with aerial roots that fuse into a fluted trunk. Smooth grey bark exudes white latex; glossy dark-green elliptic leaves; small paired yellow-to-red figs borne directly along twigs. Grows at 1,000–2,500 m with 750–2,000 mm rainfall.",
     "ecological_role": "Ecological keystone sustaining specialized fig wasps, fruit-eating birds, and bats year-round; expansive root network stabilizes natural springs and steep slopes.",
@@ -956,7 +956,7 @@
         "Echoke"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Ficus_sycomorus_0003.jpg/800px-Ficus_sycomorus_0003.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/ficus-sycomorus.webp",
     "img_credit": "Wikimedia Commons (Ficus sycomorus)",
     "botanical_description": "Massive spreading riverine fig (15–25 m) with striking powdery yellow-cream to pale-orange bark, buttressed trunk, rough rounded sandpapery leaves, and dense leafless clusters of sweet reddish-orange figs borne directly on main branches and trunk. Grows at 0–2,000 m along rivers and high-water-table plains.",
     "ecological_role": "Vital riverine keystone tree stabilizing riverbanks against flood erosion, shading waterways, and feeding monkeys, hornbills, fish (fallen figs), and livestock.",
@@ -1017,7 +1017,7 @@
         "Myingo"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Dalbergia_melanoxylon.jpg/800px-Dalbergia_melanoxylon.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/dalbergia-melanoxylon.webp",
     "img_credit": "Wikimedia Commons (Dalbergia melanoxylon)",
     "botanical_description": "Small-to-medium slow-growing spiny deciduous tree (4–12 m) with pale-grey fluted trunk, small compound leaflets, fragrant white flowers, and thin papery 1–2 seeded pods. Beneath thin creamy sapwood lies ultra-dense, jet-black heartwood (density ~1,270 kg/m³). Grows at 0–1,350 m with 500–1,200 mm rainfall.",
     "ecological_role": "Nitrogen-fixing dry woodland legume that stabilizes rocky soils, survives seasonal bushfires, and provides bee forage.",
@@ -1103,7 +1103,7 @@
         "Ekajiket"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Marula02.jpg/800px-Marula02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/sclerocarya-birrea.webp",
     "img_credit": "Wikimedia Commons (Sclerocarya birrea)",
     "botanical_description": "Medium deciduous dioecious tree (9–18 m) with a stout grey mottled flaking trunk, compound glossy green leaves clustered at branch tips, and fragrant yellow plum-sized fruits (3–4 cm) with juicy tart-sweet flesh surrounding a thick woody stone holding 2–3 oil-rich kernels. Grows at 0–1,700 m with 400–1,200 mm rainfall.",
     "ecological_role": "Drought-resilient savannah fruit tree supporting elephants, primates, birds, and honeybees while shading dryland pastures.",
@@ -1214,7 +1214,7 @@
         "Eroronyit"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Balanites_aegyptiaca_0730.jpg/800px-Balanites_aegyptiaca_0730.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/balanites-aegyptiaca.webp",
     "img_credit": "Wikimedia Commons (Balanites aegyptiaca)",
     "botanical_description": "Hardy spiny evergreen-to-semi-deciduous dryland tree (6–10 m) with dark fissured bark, long straight green spines (up to 8 cm), paired leathery grey-green leaflets, greenish-yellow flowers, and yellow-brown date-like fruits (3–4 cm) containing a high-oil kernel. Thrives at 0–1,800 m with just 200–800 mm rainfall.",
     "ecological_role": "Deep taproot draws moisture from arid subsoils; sustains camels, goats, and wildlife during severe droughts; thrives even on heavy black-cotton cracking clays.",
@@ -1318,7 +1318,7 @@
         "Esokon"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Peelo_10.jpg/800px-Peelo_10.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/salvadora-persica.webp",
     "img_credit": "Wikimedia Commons (Salvadora persica)",
     "botanical_description": "Evergreen multi-stemmed shrub or small gnarled tree (2–6 m) with pale-grey bark, drooping branches, fleshy pale-green opposite leaves smelling faintly of mustard/cress, tiny greenish flowers, and translucent red-purple spicy-sweet berries. Grows in saline and arid lowlands (0–1,350 m, 150–600 mm rainfall).",
     "ecological_role": "Halophytic (salt-tolerant) sand-dune and dry-riverbed stabilizer; vital evergreen browse for camels and goats in Kenya's driest northern rangelands.",
@@ -1423,7 +1423,7 @@
         "Cadaad"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg/800px-Acacia_senegal_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-004.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/acacia-senegal.webp",
     "img_credit": "Wikimedia Commons (Acacia senegal)",
     "botanical_description": "Spiny deciduous dryland tree or shrub (3–10 m) with pale yellowish-grey papery bark, characteristic hooked prickles in threes (center pointing down, outer two up), creamy-white fragrant flower spikes, and flat papery pods. Exudes clear amber-gold gum tears from bark fissures. Grows at 100–1,700 m with 200–750 mm rainfall.",
     "ecological_role": "Nitrogen-fixing dryland soil restorer that stabilizes desertifying rangelands, shelters pasture grasses, and provides prime acacia honey nectar.",
@@ -1515,7 +1515,7 @@
         "Ewoi"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Vachellia_%28ex_Acacia%29_tortilis.jpg/800px-Vachellia_%28ex_Acacia%29_tortilis.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/acacia-tortilis.webp",
     "img_credit": "Wikimedia Commons (Acacia tortilis)",
     "botanical_description": "Iconic flat-topped umbrella-crowned savannah tree (5–20 m) with dark fissured bark, paired spines (both long straight white thorns and tiny hooked prickles), fragrant creamy puffball flowers, and spirally twisted protein-rich seed pods. Thrives at 0–1,600 m with 150–900 mm rainfall.",
     "ecological_role": "Fixes nitrogen, cools savannah understories so nutritious grasses thrive beneath its canopy, and provides indispensable dry-season protein pods for livestock and wildlife.",
@@ -1578,7 +1578,7 @@
         "Mwelela"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Ngorongoro_Acacia_xanthophloea.jpg/800px-Ngorongoro_Acacia_xanthophloea.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/acacia-xanthophloea.webp",
     "img_credit": "Wikimedia Commons (Acacia xanthophloea)",
     "botanical_description": "Striking tall graceful tree (15–25 m) instantly recognizable by its powdery greenish-yellow bark, paired straight white thorns, feathery bipinnate foliage, and intensely fragrant golden-yellow spherical flower heads. Thrives at 600–2,100 m along lakeshores, rivers, and seasonal swamps.",
     "ecological_role": "Fast-growing nitrogen-fixer that stabilizes wetland margins, provides prime nesting sites for weaver birds and fish eagles, and yields abundant nectar for honeybees.",
@@ -1686,7 +1686,7 @@
         "Myrrh"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg/800px-Commiphora_myrrha_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/commiphora-myrrha.webp",
     "img_credit": "Wikimedia Commons (Commiphora myrrha)",
     "botanical_description": "Spiny gnarled deciduous dryland shrub or small tree (2–4 m) with silvery-grey papery peeling bark, spine-tipped lateral branches, tiny 3-foliolate grey-green leaves, and small oval beaked drupes. Wounded bark yields bitter, intensely aromatic reddish-brown myrrh gum-resin. Native to arid rocky ridges (250–1,200 m, 150–400 mm rainfall).",
     "ecological_role": "Anchors shallow rocky soils in North-Eastern Kenya and supports arid-zone biodiversity and pastoralist browse.",
@@ -1771,7 +1771,7 @@
         "Euriepei"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Olea_europaea_cuspidata-africana_Cape_Town.JPG/800px-Olea_europaea_cuspidata-africana_Cape_Town.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/olea-europaea.webp",
     "img_credit": "Wikimedia Commons (Olea europaea)",
     "botanical_description": "Handsome evergreen highland tree (8–18 m) with a gnarled grey-brown deeply fissured trunk, narrow willow-like leaves glossy dark-green above and silvery-golden beneath, tiny fragrant white flowers, and small purple-black wild olive drupes. Thrives at 1,200–2,600 m with 600–1,400 mm rainfall.",
     "ecological_role": "Long-lived dry highland forest canopy tree providing year-round shade, wind protection, and oil-rich berries for wild birds and monkeys.",
@@ -1848,7 +1848,7 @@
         "Eikwangat"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg/800px-Olea_capensis_-_Ironwood_Tree_-_Cape_Town_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/olea-capensis.webp",
     "img_credit": "Wikimedia Commons (Olea capensis)",
     "botanical_description": "Majestic evergreen rainforest canopy giant (20–40 m) with pale-grey smooth-to-fissured bark, thick leathery dark-green elliptic leaves, fragrant cream flower panicles, and oval purple-black olive fruits (1.5–2 cm). Grows in moist montane forests (Mt. Elgon, Kakamega, Mt. Kenya) at 1,300–2,500 m with 1,200–2,200 mm rainfall.",
     "ecological_role": "Primary watershed canopy tree sustaining hornbills, monkeys, and epiphytic orchids while protecting steep mountain soils from erosion.",
@@ -1922,7 +1922,7 @@
         "Esaiyeiit"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Juniperus_procera_Kenya1.jpg/800px-Juniperus_procera_Kenya1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/juniperus-procera.webp",
     "img_credit": "Wikimedia Commons (Juniperus procera)",
     "botanical_description": "Africa's largest indigenous juniper—an evergreen montane conifer reaching 25–40 m with reddish-brown stringy fibrous bark, scale-like aromatic needles, and waxy blue-black berry-like seed cones. Native to Kenya's highland water towers at 1,500–3,000 m with 800–1,600 mm rainfall.",
     "ecological_role": "Mist-trapping highland conifer essential for recharging Kenya's major rivers; termite-resistant wood and aromatic foliage stabilize high-altitude ridges.",
@@ -2147,7 +2147,7 @@
         "Mulungu"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/MCBG_Erythrina_abyssinica%2C_crop.jpg/800px-MCBG_Erythrina_abyssinica%2C_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/erythrina-abyssinica.webp",
     "img_credit": "Wikimedia Commons (Erythrina abyssinica)",
     "botanical_description": "Deciduous spreading tree (6–15 m) with thick deeply corky yellowish-brown bark armed with blunt prickles, trifoliolate broad leaves, breathtaking upright spikes of scarlet-red flowers appearing before the leaves, and constricted woody pods holding glossy red-and-black seeds. Thrives at 1,000–2,100 m with 600–1,800 mm rainfall.",
     "ecological_role": "Fire-resistant nitrogen-fixing legume; rich nectar draws sunbirds, weavers, and bees; ideal living fence and nurse shade tree in syntropic food forests.",
@@ -2217,7 +2217,7 @@
         "Murei"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Calodendrum_capense.jpg/800px-Calodendrum_capense.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/calodendrum-capense.webp",
     "img_credit": "Wikimedia Commons (Calodendrum capense)",
     "botanical_description": "Deciduous-to-semi-evergreen highland tree (10–20 m) with smooth grey bark, glossy opposite elliptic leaves dotted with oil glands, dazzling terminal panicles of large pink-and-crimson speckled flowers, and knobby 5-lobed woody capsules holding shiny black oil-rich seeds. Grows at 1,200–2,200 m with 800–1,800 mm rainfall.",
     "ecological_role": "Spectacular pollinator magnet for bees, butterflies, and sunbirds; enriches forest-edge biodiversity and cools urban & farm microclimates.",
@@ -2304,7 +2304,7 @@
         "Muruguyu"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/East_African_Doum_palm.jpg/800px-East_African_Doum_palm.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/hyphaene-compressa.webp",
     "img_credit": "Wikimedia Commons (Hyphaene compressa)",
     "botanical_description": "Unique Y-branching fan palm (10–20 m) with ringed grey trunks forking repeatedly into crowns of stiff blue-green fan-shaped fronds, and large hanging clusters of glossy orange-brown fibrous fruits tasting mildly of gingerbread. Grows at 0–1,200 m along coastal plains and arid river oases.",
     "ecological_role": "Anchors riverbanks along the Turkwel and Tana Rivers, shields arid oases from wind erosion, and shelters wildlife and birds.",
@@ -2411,7 +2411,7 @@
         "Get kharerow"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Neem_Tree_in_Rajasthan%2C_India.jpg/800px-Neem_Tree_in_Rajasthan%2C_India.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/azadirachta-indica.webp",
     "img_credit": "Wikimedia Commons (Azadirachta indica)",
     "botanical_description": "Fast-growing evergreen-to-semi-deciduous tree (10–20 m) with rough dark grey-brown bark, graceful arching branches of serrated dark-green compound leaflets, fragrant white honey-scented flowers, and yellow oval bitter-sweet drupes containing azadirachtin-rich kernels. Thrives at 0–1,400 m with 400–1,200 mm rainfall.",
     "ecological_role": "Drought-resilient windbreak and shade tree; fallen leaves naturally suppress soil nematodes and enrich degraded coastal and Lake Basin soils.",
@@ -2548,7 +2548,7 @@
         "Ekamuria"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg/800px-Carissa_spinarum_near_Hyderabad_W_IMG_7615.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/carissa-spinarum.webp",
     "img_credit": "Wikimedia Commons (Carissa spinarum)",
     "botanical_description": "Scrambling evergreen spiny shrub (1.5–4 m) with paired forked thorns, milky white sap, glossy leathery dark-green leaves, star-like intensely jasmine-scented white-pink flowers, and sweet dark-purple berries (1–1.5 cm). Thrives nationwide from 0–2,100 m with 450–1,500 mm rainfall.",
     "ecological_role": "Dense thorny thicket shelters nesting songbirds and pollinators, arrests hillside gully erosion, and serves as an impenetrable living farm hedge.",
@@ -2618,7 +2618,7 @@
         "Ortuet"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Croton_Megalocarpus.jpg/800px-Croton_Megalocarpus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/croton-megalocarpus.webp",
     "img_credit": "Wikimedia Commons (Croton megalocarpus)",
     "botanical_description": "Fast-growing spreading flat-topped canopy tree (15–35 m) with pale-grey fissured bark, distinctive bicolored leaves (dark green above, silvery-brown beneath), creamy flower spikes, and woody grey-brown capsules containing 3 large oil-rich nuts. Thrives at 1,200–2,400 m with 800–1,800 mm rainfall.",
     "ecological_role": "Rapid pioneer tree for restoring degraded highland lands; abundant leaf litter builds rich dark topsoil; flowers provide strong bee forage.",
@@ -2672,7 +2672,7 @@
         "Cheburiundet"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Vernonia_amygdalina_06.jpg/800px-Vernonia_amygdalina_06.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/vernonia-amygdalina.webp",
     "img_credit": "Wikimedia Commons (Vernonia amygdalina)",
     "botanical_description": "Fast-growing evergreen woody shrub or small tree (2–6 m) with rough grey-brown bark, large soft bitter-tasting elliptic leaves, and abundant dense clusters of honey-scented creamy-white flower heads followed by feathery wind-dispersed seeds. Grows at 900–2,100 m with 750–2,000 mm rainfall.",
     "ecological_role": "Top-tier honeybee pollinator shrub across Western and Nyanza Kenya; rapid coppicing produces abundant organic mulch and natural farm-boundary windbreaks.",
@@ -2729,7 +2729,7 @@
         "Ekakale"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Starr_031210-0047_Spathodea_campanulata.jpg/800px-Starr_031210-0047_Spathodea_campanulata.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/spathodea-campanulata.webp",
     "img_credit": "Wikimedia Commons (Spathodea campanulata)",
     "botanical_description": "Tall showy evergreen-to-semi-deciduous forest tree (15–25 m) with pale-grey bark, glossy bronze-flushed pinnate leaves, spectacular fiery orange-scarlet yellow-rimmed tulip-shaped flowers, and boat-shaped brown woody pods packed with papery winged seeds. Thrives at 900–2,000 m with 1,000–2,000 mm rainfall.",
     "ecological_role": "Fast-growing pioneer forest tree providing high-energy nectar cups for sunbirds, bees, and pollinators while rapidly shading out invasive grasses.",
@@ -2851,7 +2851,7 @@
         "Elamai"
       ]
     },
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg/800px-Ximenia_americana_leaves_%26_fruit_at_Chilkur_near_Hyderabad%2C_AP_W2_IMG_7288.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "img": "/mizizi/ximenia-americana.webp",
     "img_credit": "Wikimedia Commons (Ximenia americana)",
     "botanical_description": "Spiny semi-parasitic deciduous shrub or small tree (2–6 m) with dark rough bark, straight spines, smooth blue-green folded leaves smelling faintly of almonds, fragrant small hairy white flowers, and glossy yellow-orange plum-like fruits (2.5–3 cm) with tart juicy flesh and a single oil-rich stone. Grows at 0–1,900 m with 400–1,200 mm rainfall.",
     "ecological_role": "Drought-hardy woodland shrub that thrives in poor stony soils (via gentle root haustoria on neighboring grasses/trees), feeding birds and bees.",
