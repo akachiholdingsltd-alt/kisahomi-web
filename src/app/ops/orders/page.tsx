@@ -87,7 +87,7 @@ export default function OpsOrdersPage() {
             Real-Time Order Dashboard
           </h1>
           <p className="mt-1 text-sm text-kisahomi-muted">
-            Live Consumer, Retailer, and Wholesaler orders routed for Ogero &amp; Nairobi Ruai
+            Live Consumer, Retailer, and Wholesaler orders routed for KISAHOMI HQ (Siaya) &amp; Nairobi Ruai
             fulfilment.
           </p>
         </div>

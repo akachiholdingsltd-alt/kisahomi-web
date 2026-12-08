@@ -148,3 +148,39 @@ export async function PATCH(request: Request) {
     );
   }
 }
+
+export async function DELETE(request: Request) {
+  try {
+    const supabase = await createServerSupabaseClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+    if (!id) return NextResponse.json({ error: 'Settlement ID required.' }, { status: 400 });
+
+    if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
+    const admin = createAdminClient();
+
+    const { data: prof } = await admin
+      .from('profiles')
+      .select('app_role, is_active')
+      .eq('id', user.id)
+      .maybeSingle();
+
+    if (!prof?.is_active || !['super_admin', 'director'].includes(prof.app_role || '')) {
+      return NextResponse.json({ error: 'Super Admin or Director access required to delete settlements.' }, { status: 403 });
+    }
+
+    const { error } = await admin.from('commercial_settlements').delete().eq('id', id);
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ ok: true });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Server error' },
+      { status: 500 }
+    );
+  }
+}

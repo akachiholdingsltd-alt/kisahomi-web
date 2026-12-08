@@ -68,10 +68,10 @@ export interface TracePassport {
 export const FALLBACK_SITES: SiteRecord[] = [
   {
     code: 'KSH-HQ-OGERO',
-    name: 'KISAHOMI HQ (OGERO)',
+    name: 'KISAHOMI HQ & Siaya County Aggregation Centre',
     county: 'Siaya',
     sub_county: 'Gem',
-    locality: 'Ogero',
+    locality: 'Siaya County HQ',
     owner_block: 'kisahomi_hq',
     site_type: 'hq_hub',
     acreage: 30,
@@ -228,9 +228,9 @@ export const ORG_LEADERSHIP = [
   {
     tier: 'Head of Processing, Value Addition & Data Analytics',
     lead: 'Mr. Audi',
-    scope: 'Ogero HQ processing & demonstration hub, soil/Brix lab analytics, Scan-to-Soil traceability, and JSC reporting.',
+    scope: 'KISAHOMI HQ & Siaya County Aggregation Centre processing & demonstration hub, soil/Brix lab analytics, Scan-to-Soil traceability, and JSC reporting.',
     reports: [
-      'KISAHOMI HQ (Ogero, 30 ac Processing, Demo & Training)',
+      'KISAHOMI HQ & Siaya County Aggregation Centre',
       'Quality, Soil & Brix Analytics',
       'Value Addition & Traceability Passports',
     ],
@@ -274,13 +274,13 @@ function makeProduct(
 
 export const FALLBACK_PRODUCTS: CatalogProduct[] = [
   makeProduct('p-hib', 'KSH-PRD-HIB-500', 'dried-hibiscus-roselle', 'Organic Dried Hibiscus (Roselle)', 'produce', 'Botanicals & Herbs', '500g Pack', 'Vibrant sun-dried ruby calyces aggregated from Siaya and Migori regenerative outgrowers.', 650, true, { origin: 'Siaya & Migori' }, 'KSH-2026-HIB-001'),
-  makeProduct('p-mor', 'KSH-PRD-MOR-500', 'moringa-leaf-powder', 'Shade-Dried Moringa Leaf Powder', 'produce', 'Superfoods', '500g Pack', 'Nutrient-dense, finely milled organic Moringa oleifera leaf powder.', 850, true, { origin: 'Siaya & Homa Bay' }),
-  makeProduct('p-lem', 'KSH-PRD-LEM-250', 'dried-lemongrass-tea', 'Aromatic Dried Lemongrass', 'produce', 'Botanicals & Herbs', '250g Pack', 'Fragrant regenerative lemongrass cut for herbal infusions and botanical extraction.', 400, true, { origin: 'Gem, Siaya' }),
-  makeProduct('p-ban', 'KSH-PRD-FLR-BAN', 'green-banana-flour', 'Regenerative Green Banana Flour', 'produce', 'Artisanal Flours', '1 kg Pack', 'Gluten-free resistant-starch banana flour processed at KISAHOMI HQ.', 550, false, { origin: 'Nyanza Basin' }),
-  makeProduct('p-cas', 'KSH-PRD-FLR-CAS', 'cassava-flour', 'High-Quality Cassava Flour', 'produce', 'Artisanal Flours', '1 kg Pack', 'Clean, sun-dried and finely milled cassava flour for baking and porridge.', 320, false, { origin: 'Siaya & Migori' }),
-  makeProduct('p-swp', 'KSH-PRD-FLR-SWP', 'sweet-potato-flour', 'Orange-Fleshed Sweet Potato Flour', 'produce', 'Artisanal Flours', '1 kg Pack', 'Vitamin-A rich sweet potato flour aggregated from four-county farmers.', 480, false, { origin: 'Homa Bay & Siaya' }),
-  makeProduct('p-hon', 'KSH-PRD-HON-500', 'raw-nyanza-honey', 'Raw Apiary Wildflower Honey', 'produce', 'Honey & Bee Products', '500g Jar', 'Unfiltered raw honey harvested from regenerative farm apiaries.', 900, false, { origin: 'Siaya & Migori' }),
-  makeProduct('p-ivg', 'KSH-PRD-IVG-BNDL', 'indigenous-vegetables-bundle', 'Fresh Indigenous Vegetables (Akeyo, Apoth, Mitoo, Osuga)', 'produce', 'Indigenous Vegetables', '1 kg Assorted', 'Brix-verified traditional Luo leafy greens harvested fresh daily.', 250, true, { origin: 'Gem & Bondo' }),
+  makeProduct('p-mor', 'KSH-PRD-MOR-500', 'moringa-leaf-powder', 'Organic Shade-Dried Moringa Leaf Powder', 'produce', 'Superfoods', '500g Pack', '100% organic, nutrient-dense finely milled Moringa oleifera leaf powder.', 850, true, { origin: 'Siaya & Homa Bay' }),
+  makeProduct('p-lem', 'KSH-PRD-LEM-250', 'dried-lemongrass-tea', 'Organic Aromatic Dried Lemongrass', 'produce', 'Botanicals & Herbs', '250g Pack', '100% organic fragrant lemongrass sun-dried and cut for herbal infusions and extraction.', 400, true, { origin: 'Gem, Siaya' }),
+  makeProduct('p-ban', 'KSH-PRD-FLR-BAN', 'green-banana-flour', 'Organic Regenerative Green Banana Flour', 'produce', 'Artisanal Flours', '1 kg Pack', '100% organic gluten-free resistant-starch green banana flour processed at KISAHOMI HQ.', 550, false, { origin: 'Nyanza Basin' }),
+  makeProduct('p-cas', 'KSH-PRD-FLR-CAS', 'cassava-flour', 'Organic Cassava Flour', 'produce', 'Artisanal Flours', '1 kg Pack', '100% organic sun-dried and finely milled cassava flour for baking and porridge.', 320, false, { origin: 'Siaya & Migori' }),
+  makeProduct('p-swp', 'KSH-PRD-FLR-SWP', 'organic-sweet-potatoes', 'Organic Sweet Potatoes', 'produce', 'Fresh Organic Produce', '1 kg', '100% organic, naturally sweet orange-fleshed sweet potatoes harvested fresh from KISAHOMI regenerative farms.', 180, false, { origin: 'Homa Bay & Siaya' }),
+  makeProduct('p-hon', 'KSH-PRD-HON-500', 'raw-nyanza-honey', 'Organic Raw Apiary Wildflower Honey', 'produce', 'Honey & Bee Products', '500g Jar', '100% organic unfiltered raw wildflower honey harvested from regenerative farm apiaries.', 900, false, { origin: 'Siaya & Migori' }),
+  makeProduct('p-ivg', 'KSH-PRD-IVG-BNDL', 'indigenous-vegetables-bundle', 'Organic Fresh Indigenous Vegetables (Akeyo, Apoth, Mitoo, Osuga)', 'produce', 'Indigenous Vegetables', '1 kg Assorted', '100% organic Brix-verified traditional Kenyan leafy greens harvested fresh daily.', 250, true, { origin: 'Gem & Bondo' }),
   makeProduct('i-fert', 'KSH-INP-FERT-25', 'vermicompost-organic-fertilizer', 'KISAHOMI Vermicompost Organic Fertilizer', 'farm_input', 'Organic Fertilizers', '25 kg Bag', 'Rich red-worm vermicompost and biochar soil builder for living soils.', 1800, false, { rate_per_acre: 8 }),
   makeProduct('i-fol', 'KSH-INP-FOL-1L', 'organic-foliar-spray', 'Botanical Mineral Foliar Spray', 'farm_input', 'Foliar Sprays', '1 Litre', 'Liquid bio-stimulant formulated to boost leaf Brix and plant immunity.', 950, false, { rate_per_acre: 2 }),
   makeProduct('i-bio', 'KSH-INP-BIO-1L', 'neem-biopesticide', 'Cold-Pressed Neem Biopesticide', 'farm_input', 'Biopesticides', '1 Litre', 'Natural azadirachtin botanical crop protectant safe for pollinators.', 1100, false, { rate_per_acre: 1.5 }),

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Scale, CheckCircle2, Save, Printer } from 'lucide-react';
+import { Scale, CheckCircle2, Save, Printer, Trash2 } from 'lucide-react';
 
 interface SettlementRow {
   id: string;
@@ -25,9 +25,9 @@ export default function OpsGovernancePage() {
     'kisahomi_network'
   );
   const [titleOwner, setTitleOwner] = useState<'akachi' | 'lacamo'>('akachi');
-  const [grossRevenue, setGrossRevenue] = useState(250000);
-  const [akachiDeductions, setAkachiDeductions] = useState(45000);
-  const [lacamoDeductions, setLacamoDeductions] = useState(35000);
+  const [grossRevenue, setGrossRevenue] = useState(0);
+  const [akachiDeductions, setAkachiDeductions] = useState(0);
+  const [lacamoDeductions, setLacamoDeductions] = useState(0);
   const [referenceNote, setReferenceNote] = useState('');
 
   const [settlements, setSettlements] = useState<SettlementRow[]>([]);
@@ -98,6 +98,15 @@ export default function OpsGovernancePage() {
     });
     if (res.ok) {
       setSettlements((prev) => prev.map((s) => (s.id === id ? { ...s, status } : s)));
+    }
+  }
+
+  async function deleteSettlement(id: string) {
+    if (!window.confirm('Permanently delete this JSC settlement record?')) return;
+    const res = await fetch(`/api/v1/ops/settlements?id=${id}`, { method: 'DELETE' });
+    if (res.ok) {
+      setSettlements((prev) => prev.filter((s) => s.id !== id));
+      setNotice('Settlement record removed from JSC ledger.');
     }
   }
 
@@ -253,7 +262,7 @@ export default function OpsGovernancePage() {
             </label>
             <input
               type="text"
-              placeholder="e.g. December 2026 Hibiscus & Moringa Wholesale Dispatch"
+              placeholder="Enter settlement reference, batch code, or accounting month"
               value={referenceNote}
               onChange={(e) => setReferenceNote(e.target.value)}
               className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 px-3.5 py-2 text-sm"
@@ -389,6 +398,7 @@ export default function OpsGovernancePage() {
                         KES {Number(s.lacamo_payout_kes).toLocaleString()}
                       </td>
                       <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
                         <select
                           value={s.status}
                           onChange={(e) =>
@@ -403,6 +413,15 @@ export default function OpsGovernancePage() {
                           <option value="verified">JSC Verified</option>
                           <option value="settled">Settled</option>
                         </select>
+                        <button
+                          type="button"
+                          onClick={() => deleteSettlement(s.id)}
+                          title="Delete record"
+                          className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                        </div>
                       </td>
                     </tr>
                   ))

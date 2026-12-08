@@ -14,99 +14,103 @@ export function proxiedImage(url?: string | null): string {
 export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
   "KSH-PRD-HIB-500": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hibiscus_sabdariffa_dried.jpg/960px-Hibiscus_sabdariffa_dried.jpg",
-    "credit": "Wikimedia Commons (Hibiscus sabdariffa dried.jpg)"
+    "credit": "KISAHOMI Organic Botanicals"
   },
   "KSH-PRD-MOR-500": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Moringa_leaves_powder.jpg/960px-Moringa_leaves_powder.jpg",
-    "credit": "Wikimedia Commons (Moringa leaves powder.jpg)"
+    "credit": "KISAHOMI Organic Superfoods"
   },
   "KSH-PRD-LEM-250": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Lemongrass_ginger_tea.jpg/960px-Lemongrass_ginger_tea.jpg",
-    "credit": "Wikimedia Commons (Lemongrass ginger tea.jpg)"
+    "url": "/shop/aromatic-dried-lemongrass.webp",
+    "credit": "KISAHOMI Organic Botanicals"
   },
   "KSH-PRD-FLR-BAN": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Green_Bananas_on_the_move.jpg/960px-Green_Bananas_on_the_move.jpg",
-    "credit": "Wikimedia Commons (Green Bananas on the move.jpg)"
+    "url": "/shop/regenerative-green-banana-flour.webp",
+    "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-CAS": {
     "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Cassava_flour_-_making_dough_in_mortar.jpg",
-    "credit": "Wikimedia Commons (Cassava flour - making dough in mortar.jpg)"
+    "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-SWP": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Ipomoea_batatas_-_Tubers.jpg/960px-Ipomoea_batatas_-_Tubers.jpg",
-    "credit": "Wikimedia Commons (Ipomoea batatas - Tubers.jpg)"
+    "url": "/shop/organic-sweet-potatoes.webp",
+    "credit": "KISAHOMI Organic Harvest"
+  },
+  "KSH-PRD-SWP": {
+    "url": "/shop/organic-sweet-potatoes.webp",
+    "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-HON-500": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Three_French_monofloral_honey_jars.jpg/960px-Three_French_monofloral_honey_jars.jpg",
-    "credit": "Wikimedia Commons (Three French monofloral honey jars.jpg)"
+    "url": "/shop/raw-apiary-wildflower-honey.webp",
+    "credit": "KISAHOMI Regenerative Apiary"
   },
   "KSH-PRD-IVG-BNDL": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Proud_beneficiary_showing_us_his_leafy_green_vegetables_%287608725064%29.jpg/960px-Proud_beneficiary_showing_us_his_leafy_green_vegetables_%287608725064%29.jpg",
-    "credit": "Wikimedia Commons (Proud beneficiary showing us his leafy green veg)"
+    "url": "/shop/fresh-indigenous-vegetables.webp",
+    "credit": "KISAHOMI Organic Greens"
   },
   "KSH-INP-FERT-25": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sifted_vermicompost_vermicast.png/960px-Sifted_vermicompost_vermicast.png",
-    "credit": "Wikimedia Commons (Sifted vermicompost vermicast.png)"
+    "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-INP-FOL-1L": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Farm_and_garden_annual_%2816172344714%29.jpg/960px-Farm_and_garden_annual_%2816172344714%29.jpg",
-    "credit": "Wikimedia Commons (Farm and garden annual (16172344714).jpg)"
+    "url": "/shop/botanical-mineral-foliar-spray.webp",
+    "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-INP-BIO-1L": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg/960px-Leaves_Azadirachta_indica_Heritage_tree_Philippines.jpg",
-    "credit": "Wikimedia Commons (Leaves Azadirachta indica Heritage tree Philippi)"
+    "url": "/shop/cold-pressed-neem-biopesticide.webp",
+    "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-SDL-HIB": {
     "url": "/seedlings/hibiscus.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-MOR": {
     "url": "/seedlings/moringa.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-COC": {
     "url": "/seedlings/cocoa.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-VAN": {
     "url": "/seedlings/vanilla.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-PAW": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Red_papaya_seedlings%2C_Australia.jpg/960px-Red_papaya_seedlings%2C_Australia.jpg",
-    "credit": "Wikimedia Commons (Red papaya seedlings, Australia.jpg)"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-LEM": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gardenology.org-IMG_2892_rbgs11jan.jpg/500px-Gardenology.org-IMG_2892_rbgs11jan.jpg",
-    "credit": "Wikimedia Commons (Cymbopogon)"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-PEP": {
     "url": "/seedlings/black-pepper.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-GRP-TBL": {
     "url": "/seedlings/grape.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-GRP-WNE": {
     "url": "/seedlings/grape.webp",
-    "credit": "Akachi Nursery Stock"
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-KND": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Lobia.jpg/500px-Lobia.jpg",
-    "credit": "Wikimedia Commons (Vigna unguiculata / Kunde)"
+    "url": "/seedlings/kunde.webp",
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-APT": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Corchorus_olitorius_%282%29.JPG/500px-Corchorus_olitorius_%282%29.JPG",
-    "credit": "Wikimedia Commons (Corchorus olitorius / Apoth)"
+    "url": "/seedlings/mrenda.webp",
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-MRD": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Corchorus_acutangulus_Blanco1.141.png/500px-Corchorus_acutangulus_Blanco1.141.png",
-    "credit": "Wikimedia Commons (Corchorus / Mrenda)"
+    "url": "/seedlings/mrenda.webp",
+    "credit": "KISAHOMI Organic Nursery"
   },
   "KSH-SDL-OSG": {
     "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Solanum_scabrum_Psianka_2018-09-02_01.jpg/500px-Solanum_scabrum_Psianka_2018-09-02_01.jpg",
-    "credit": "Wikimedia Commons (Solanum scabrum / Osuga)"
+    "credit": "KISAHOMI Organic Nursery"
   }
 };
 
