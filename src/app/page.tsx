@@ -47,7 +47,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-kisahomi-cream/25 px-5 py-3 text-sm font-medium text-kisahomi-cream/90 transition hover:bg-white/10"
               >
                 <ShieldCheck className="h-4 w-4 text-kisahomi-gold" />
-                Sample Scan-to-Soil Passport
+                Scan-to-Soil Passport
               </Link>
             </div>
           </div>

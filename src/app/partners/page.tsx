@@ -21,6 +21,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Plants & Animals',
     perk: 'Preferential member premiums',
     desc: 'Weather-indexed crop insurance, greenhouse & tree-crop protection, and livestock mortality cover negotiated for KISAHOMI farmers.',
+    image: '/partners/insurance.webp',
     icon: ShieldCheck,
   },
   {
@@ -28,6 +29,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Credit & Working Capital',
     perk: 'Discounted interest & input credit',
     desc: 'Partner Kenyan banks and SACCOs offering seasonal harvest financing, irrigation asset finance, and direct M-Pesa/Co-op Bank settlement accounts.',
+    image: '/partners/banking.webp',
     icon: Landmark,
   },
   {
@@ -35,6 +37,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Land Prep & Processing',
     perk: 'Member-rate tractor & equipment hire',
     desc: 'Conservation rippers, tractors, planters, solar botanical dryers, and milling machinery at negotiated group rates across the four counties.',
+    image: '/partners/machinery.webp',
     icon: Tractor,
   },
   {
@@ -42,6 +45,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Post-Harvest & Retail',
     perk: 'Bulk cooperative pricing',
     desc: 'Food-grade kraft pouches, export cartons, honey jars, vacuum seals, and QR traceability label stock at KISAHOMI network rates.',
+    image: '/partners/packaging.webp',
     icon: Package,
   },
   {
@@ -49,6 +53,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Market Readiness',
     perk: 'Subsidised compliance & branding',
     desc: 'KEBS certification support, EUDR deforestation-free polygon compliance, retail shelf design, and export documentation partners.',
+    image: '/partners/branding.webp',
     icon: Palette,
   },
   {
@@ -56,6 +61,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Four Counties ↔ Nairobi & Export',
     perk: 'Consolidated freight discounts',
     desc: 'Scheduled farm-to-County Aggregation Centre & KISAHOMI HQ runs, Nairobi distribution vans, and refrigerated produce transport.',
+    image: '/partners/logistics.webp',
     icon: Truck,
   },
   {
@@ -63,6 +69,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Plant Health & Living Soils',
     perk: '15% KISAHOMI Member Discount',
     desc: 'Accredited soil scientists, syntropic farm designers, and crop protection advisors supporting every phase from nursery to harvest.',
+    image: '/partners/agronomy.webp',
     icon: Sprout,
   },
   {
@@ -70,6 +77,7 @@ const PARTNER_CATEGORIES = [
     scope: 'Livestock, Apiary & Circular Farms',
     perk: 'Preferred member call-out & vaccine rates',
     desc: 'Licensed Kenyan veterinarians supporting dairy cattle, goats, indigenous poultry, rabbitry units, and apiary health.',
+    image: '/partners/veterinary.webp',
     icon: Stethoscope,
   },
 ];
@@ -138,28 +146,35 @@ export default function PreferredPartnersPage() {
         {PARTNER_CATEGORIES.map((p) => {
           const Icon = p.icon;
           return (
-            <div key={p.title} className="kisahomi-card flex flex-col justify-between p-6">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-kisahomi-forest/10 text-kisahomi-forest">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <span className="rounded-full bg-kisahomi-sand px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kisahomi-forest">
-                    {p.scope}
-                  </span>
-                </div>
-                <h2 className="mt-4 font-serif text-lg font-bold text-kisahomi-forest">
-                  {p.title}
-                </h2>
-                <p className="mt-1 text-xs font-bold text-kisahomi-leaf">{p.perk}</p>
-                <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{p.desc}</p>
+            <div key={p.title} className="kisahomi-card group flex flex-col overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
+                <img
+                  src={p.image}
+                  alt={p.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-kisahomi-forest shadow-sm">
+                  {p.scope}
+                </span>
               </div>
-              <Link
-                href="/contact"
-                className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-kisahomi-forest hover:text-kisahomi-leaf"
-              >
-                Request Partner Referral <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <div className="flex items-center gap-2 text-kisahomi-leaf">
+                    <Icon className="h-4 w-4 shrink-0" />
+                    <span className="text-[11px] font-bold">{p.perk}</span>
+                  </div>
+                  <h2 className="mt-2 font-serif text-lg font-bold leading-snug text-kisahomi-forest">
+                    {p.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{p.desc}</p>
+                </div>
+                <Link
+                  href="/contact"
+                  className="mt-5 inline-flex items-center gap-1 text-xs font-bold text-kisahomi-forest hover:text-kisahomi-leaf"
+                >
+                  Request Partner Referral <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
             </div>
           );
         })}
