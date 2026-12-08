@@ -20,3 +20,13 @@ WHERE farmer_code = 'KSH-OG-KENTICE';
 UPDATE farmer_documents
 SET farmer_email = 'dorothy.adega@gmail.com'
 WHERE farmer_code = 'KSH-OG-DOROTHY';
+
+-- Grant full Super Admin access to all Management alias accounts (Maria, Ben, Churchill)
+UPDATE profiles
+SET app_role = 'super_admin', is_active = true
+WHERE LOWER(email) IN (
+  'maria.otieno69@gmail.com',
+  'ywalgwe@gmail.com',
+  'churchil.audi@gmail.com',
+  'akachiholdingsltd@gmail.com'
+);

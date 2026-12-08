@@ -22,7 +22,7 @@ const ACCOUNTS_TO_PROVISION: ProvisionAccountSpec[] = [
     password: 'Kisahomi2026@',
     display_name: 'Maria Otieno',
     kind: 'management',
-    app_role: 'operations_manager',
+    app_role: 'super_admin',
     department: 'operations_sales',
   },
   {
@@ -30,7 +30,7 @@ const ACCOUNTS_TO_PROVISION: ProvisionAccountSpec[] = [
     password: 'Kisahomi2026@',
     display_name: 'Benjamin Walgwe',
     kind: 'management',
-    app_role: 'field_officer',
+    app_role: 'super_admin',
     department: 'production',
   },
   {
