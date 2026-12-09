@@ -60,6 +60,15 @@ export default function BuyerAccountPage() {
     reported_by_email: string;
     created_at: string;
   }>>([]);
+  const [myFarmHands, setMyFarmHands] = useState<Array<{
+    id: string;
+    site_name: string;
+    full_name: string;
+    phone: string | null;
+    email: string | null;
+    role_title: string;
+    status: 'active' | 'deactivated';
+  }>>([]);
   const [farmDailyLogs, setFarmDailyLogs] = useState<Array<{
     id: string;
     site_name: string;
@@ -98,6 +107,12 @@ export default function BuyerAccountPage() {
         .then((d) => {
           if (d?.issues) setFarmAlerts(d.issues);
           if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
+        })
+        .catch(() => {});
+      fetch('/api/v1/ops/farm-hands')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.farmHands) setMyFarmHands(d.farmHands);
         })
         .catch(() => {});
       setLoading(false);
@@ -147,6 +162,12 @@ export default function BuyerAccountPage() {
           if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
         })
         .catch(() => {});
+      fetch('/api/v1/ops/farm-hands')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.farmHands) setMyFarmHands(d.farmHands);
+        })
+        .catch(() => {});
       setLoading(false);
     }
 
@@ -177,6 +198,26 @@ export default function BuyerAccountPage() {
     if (reload.ok) {
       const rd = await reload.json();
       setPayouts(rd.payouts || []);
+    }
+  }
+
+  async function handleOwnerToggleFarmHand(id: string, currentStatus: 'active' | 'deactivated') {
+    const nextStatus = currentStatus === 'active' ? 'deactivated' : 'active';
+    const res = await fetch('/api/v1/ops/farm-hands', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, status: nextStatus }),
+    });
+    if (res.ok) {
+      setMyFarmHands((prev) => prev.map((fh) => (fh.id === id ? { ...fh, status: nextStatus } : fh)));
+    }
+  }
+
+  async function handleOwnerRemoveFarmHand(id: string, name: string) {
+    if (!confirm(`Remove farm hand ${name} from your farm?`)) return;
+    const res = await fetch(`/api/v1/ops/farm-hands?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+    if (res.ok) {
+      setMyFarmHands((prev) => prev.filter((fh) => fh.id !== id));
     }
   }
 
@@ -319,6 +360,56 @@ export default function BuyerAccountPage() {
               ))}
             </div>
           )}
+        </section>
+      )}
+
+      {/* My Farm Hands (Farm Owner can deactivate or remove anytime) */}
+      {myFarmHands.length > 0 && (
+        <section className="mt-10 space-y-3">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+              My Farm Hands
+            </h2>
+            <p className="mt-1 text-xs text-kisahomi-muted">
+              Manage farm hands assigned to your farm. You or KISAHOMI Admin can deactivate or remove a farm hand at any time.
+            </p>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {myFarmHands.map((fh) => (
+              <div key={fh.id} className="kisahomi-card flex items-center justify-between gap-3 p-4 text-xs">
+                <div>
+                  <p className="font-serif text-base font-bold text-kisahomi-forest">{fh.full_name}</p>
+                  <p className="text-kisahomi-muted">
+                    {fh.site_name} • {fh.role_title}
+                    {fh.phone ? ` • ${fh.phone}` : ''}
+                  </p>
+                  <span
+                    className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      fh.status === 'active' ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-800'
+                    }`}
+                  >
+                    {fh.status}
+                  </span>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => handleOwnerToggleFarmHand(fh.id, fh.status)}
+                    className="rounded-lg bg-amber-100 px-3 py-1 font-bold text-amber-900"
+                  >
+                    {fh.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleOwnerRemoveFarmHand(fh.id, fh.full_name)}
+                    className="rounded-lg bg-red-50 px-3 py-1 font-bold text-red-700"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
       )}
 

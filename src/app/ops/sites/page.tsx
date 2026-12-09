@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Sprout, Building2, UserPlus, PlusCircle, CheckCircle2 } from 'lucide-react';
+import { Sprout, Building2, UserPlus, PlusCircle, CheckCircle2, Users, UserX, Trash2 } from 'lucide-react';
 
 interface SiteRow {
   id: string;
@@ -17,6 +17,17 @@ interface SiteRow {
   counties?: { name?: string } | null;
 }
 
+interface FarmHandRow {
+  id: string;
+  site_code: string;
+  site_name: string;
+  full_name: string;
+  phone: string | null;
+  email: string | null;
+  role_title: string;
+  status: 'active' | 'deactivated';
+}
+
 interface OutgrowerRow {
   id: string;
   farmer_code: string;
@@ -30,6 +41,15 @@ interface OutgrowerRow {
 export default function OpsSitesPage() {
   const [sites, setSites] = useState<SiteRow[]>([]);
   const [outgrowers, setOutgrowers] = useState<OutgrowerRow[]>([]);
+  const [farmHands, setFarmHands] = useState<FarmHandRow[]>([]);
+  const [addingHandForSite, setAddingHandForSite] = useState<string | null>(null);
+  const [handForm, setHandForm] = useState({
+    full_name: '',
+    phone: '',
+    email: '',
+    role_title: 'Farm Hand',
+    provision_login: false,
+  });
   const [tab, setTab] = useState<'sites' | 'outgrowers'>('sites');
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -45,6 +65,9 @@ export default function OpsSitesPage() {
     acreage: '1.0',
     include_in_cultivated_totals: true,
     farm_manager_name: '',
+    initial_hand_name: '',
+    initial_hand_phone: '',
+    initial_hand_email: '',
   });
 
   const [farmerForm, setFarmerForm] = useState({
@@ -63,6 +86,11 @@ export default function OpsSitesPage() {
       const data = await res.json();
       setSites(data.sites || []);
       setOutgrowers(data.outgrowers || []);
+      const fhRes = await fetch('/api/v1/ops/farm-hands');
+      if (fhRes.ok) {
+        const fhData = await fhRes.json();
+        setFarmHands(fhData.farmHands || []);
+      }
     } catch {
       // ignore
     }
@@ -87,8 +115,82 @@ export default function OpsSitesPage() {
     });
     setSaving(false);
     if (res.ok) {
+      if (siteForm.initial_hand_name.trim()) {
+        await fetch('/api/v1/ops/farm-hands', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            site_code: siteForm.code,
+            site_name: siteForm.name,
+            full_name: siteForm.initial_hand_name,
+            phone: siteForm.initial_hand_phone || null,
+            email: siteForm.initial_hand_email || null,
+            provision_login: Boolean(siteForm.initial_hand_email.trim()),
+          }),
+        });
+      }
       setNotice(`Farm site "${siteForm.name}" added to live network!`);
-      setSiteForm({ ...siteForm, code: '', name: '', sub_county: '', locality: '', farm_manager_name: '' });
+      setSiteForm({
+        ...siteForm,
+        code: '',
+        name: '',
+        sub_county: '',
+        locality: '',
+        farm_manager_name: '',
+        initial_hand_name: '',
+        initial_hand_phone: '',
+        initial_hand_email: '',
+      });
+      refresh();
+    }
+  }
+
+  async function handleAddFarmHand(siteCode: string, siteName: string) {
+    if (!handForm.full_name.trim()) return;
+    setSaving(true);
+    setNotice(null);
+    const res = await fetch('/api/v1/ops/farm-hands', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        site_code: siteCode,
+        site_name: siteName,
+        ...handForm,
+      }),
+    });
+    const d = await res.json().catch(() => ({}));
+    setSaving(false);
+    if (res.ok) {
+      const pwdNote = d.provisionedPassword
+        ? ` (App Login: ${handForm.email} / Temp Password: ${d.provisionedPassword})`
+        : '';
+      setNotice(`Added farm hand "${handForm.full_name}" under ${siteName}.${pwdNote}`);
+      setHandForm({ full_name: '', phone: '', email: '', role_title: 'Farm Hand', provision_login: false });
+      setAddingHandForSite(null);
+      refresh();
+    }
+  }
+
+  async function handleToggleFarmHand(hand: FarmHandRow) {
+    const nextStatus = hand.status === 'active' ? 'deactivated' : 'active';
+    const res = await fetch('/api/v1/ops/farm-hands', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: hand.id, status: nextStatus }),
+    });
+    if (res.ok) {
+      setNotice(`${hand.full_name} is now ${nextStatus}.`);
+      refresh();
+    }
+  }
+
+  async function handleRemoveFarmHand(hand: FarmHandRow) {
+    if (!confirm(`Remove farm hand ${hand.full_name} from ${hand.site_name}?`)) return;
+    const res = await fetch(`/api/v1/ops/farm-hands?id=${encodeURIComponent(hand.id)}`, {
+      method: 'DELETE',
+    });
+    if (res.ok) {
+      setNotice(`Removed farm hand ${hand.full_name}.`);
       refresh();
     }
   }
@@ -301,6 +403,34 @@ export default function OpsSitesPage() {
               />
               Include in active cultivated acreage totals
             </label>
+            <div className="rounded-xl border border-kisahomi-forest/15 bg-kisahomi-cream/60 p-3 space-y-2">
+              <p className="text-xs font-bold text-kisahomi-forest">
+                Optional: Assign Initial Farm Hand During Onboarding
+              </p>
+              <input
+                type="text"
+                placeholder="Farm Hand Full Name (optional)"
+                value={siteForm.initial_hand_name}
+                onChange={(e) => setSiteForm({ ...siteForm, initial_hand_name: e.target.value })}
+                className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-1.5 text-xs"
+              />
+              <div className="grid grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  placeholder="Phone (optional)"
+                  value={siteForm.initial_hand_phone}
+                  onChange={(e) => setSiteForm({ ...siteForm, initial_hand_phone: e.target.value })}
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-1.5 text-xs"
+                />
+                <input
+                  type="email"
+                  placeholder="Email for App Login (optional)"
+                  value={siteForm.initial_hand_email}
+                  onChange={(e) => setSiteForm({ ...siteForm, initial_hand_email: e.target.value })}
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-1.5 text-xs"
+                />
+              </div>
+            </div>
             <button type="submit" disabled={saving} className="kisahomi-btn-primary w-full">
               {saving ? 'Saving...' : 'Save Site to Network'}
             </button>
@@ -311,30 +441,133 @@ export default function OpsSitesPage() {
               All Live Sites ({sites.length})
             </h2>
             <div className="mt-4 space-y-2.5">
-              {sites.map((s) => (
-                <div
-                  key={s.id}
-                  className="flex items-center justify-between rounded-xl bg-kisahomi-cream px-4 py-3 text-sm"
-                >
-                  <div>
-                    <p className="font-semibold text-kisahomi-forest">{s.name}</p>
-                    <p className="text-xs text-kisahomi-muted">
-                      {s.locality}, {s.sub_county} ({s.counties?.name || 'Kenya'}) &bull; Lead:{' '}
-                      <strong>{s.farm_manager_name}</strong>
-                    </p>
+              {sites.map((s) => {
+                const siteHands = farmHands.filter((fh) => fh.site_code === s.code);
+                const isAddingHere = addingHandForSite === s.code;
+                return (
+                  <div key={s.id} className="rounded-xl bg-kisahomi-cream px-4 py-3 text-sm space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-semibold text-kisahomi-forest">{s.name}</p>
+                        <p className="text-xs text-kisahomi-muted">
+                          {s.locality}, {s.sub_county} ({s.counties?.name || 'Kenya'}) &bull; Manager:{' '}
+                          <strong>{s.farm_manager_name}</strong>
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-kisahomi-forest">
+                          {s.include_in_cultivated_totals ? (
+                            <Sprout className="h-3 w-3 text-kisahomi-leaf" />
+                          ) : (
+                            <Building2 className="h-3 w-3 text-kisahomi-muted" />
+                          )}
+                          {s.acreage !== null ? `${Number(s.acreage).toFixed(3)} ac` : 'Hub'}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setAddingHandForSite(isAddingHere ? null : s.code)}
+                          className="inline-flex items-center gap-1 rounded-full bg-kisahomi-forest px-2.5 py-1 text-[11px] font-bold text-white hover:bg-kisahomi-leaf"
+                        >
+                          <Users className="h-3 w-3" /> {isAddingHere ? 'Cancel' : '+ Farm Hand'}
+                        </button>
+                      </div>
+                    </div>
+
+                    {siteHands.length > 0 && (
+                      <div className="space-y-1.5 border-t border-kisahomi-forest/10 pt-2">
+                        {siteHands.map((fh) => (
+                          <div
+                            key={fh.id}
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white px-3 py-1.5 text-xs"
+                          >
+                            <div>
+                              <span className="font-bold text-kisahomi-forest">{fh.full_name}</span>
+                              <span className="ml-1.5 text-[11px] text-kisahomi-muted">
+                                ({fh.role_title}{fh.phone ? ` • ${fh.phone}` : ''}{fh.email ? ` • ${fh.email}` : ''})
+                              </span>
+                              <span
+                                className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                                  fh.status === 'active'
+                                    ? 'bg-emerald-100 text-emerald-900'
+                                    : 'bg-red-100 text-red-800'
+                                }`}
+                              >
+                                {fh.status}
+                              </span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                              <button
+                                type="button"
+                                onClick={() => handleToggleFarmHand(fh)}
+                                className="inline-flex items-center gap-1 rounded-md bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900"
+                              >
+                                <UserX className="h-3 w-3" />
+                                {fh.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveFarmHand(fh)}
+                                className="rounded-md bg-red-50 p-1 text-red-700 hover:bg-red-100"
+                                aria-label="Remove farm hand"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {isAddingHere && (
+                      <div className="space-y-2 rounded-lg border border-kisahomi-forest/20 bg-white p-3 text-xs">
+                        <div className="grid gap-2 sm:grid-cols-3">
+                          <input
+                            type="text"
+                            placeholder="Farm Hand Name *"
+                            value={handForm.full_name}
+                            onChange={(e) => setHandForm({ ...handForm, full_name: e.target.value })}
+                            className="rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Phone"
+                            value={handForm.phone}
+                            onChange={(e) => setHandForm({ ...handForm, phone: e.target.value })}
+                            className="rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                          />
+                          <input
+                            type="email"
+                            placeholder="Email (for app login)"
+                            value={handForm.email}
+                            onChange={(e) => setHandForm({ ...handForm, email: e.target.value })}
+                            className="rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                          />
+                        </div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <label className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-kisahomi-forest">
+                            <input
+                              type="checkbox"
+                              checked={handForm.provision_login}
+                              onChange={(e) =>
+                                setHandForm({ ...handForm, provision_login: e.target.checked })
+                              }
+                            />
+                            Create App Login (Temp Password: FarmHand2027@)
+                          </label>
+                          <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() => handleAddFarmHand(s.code, s.name)}
+                            className="rounded-lg bg-kisahomi-forest px-3 py-1.5 font-bold text-white"
+                          >
+                            {saving ? 'Saving...' : 'Save Farm Hand'}
+                          </button>
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <div className="text-right">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-kisahomi-forest">
-                      {s.include_in_cultivated_totals ? (
-                        <Sprout className="h-3 w-3 text-kisahomi-leaf" />
-                      ) : (
-                        <Building2 className="h-3 w-3 text-kisahomi-muted" />
-                      )}
-                      {s.acreage !== null ? `${Number(s.acreage).toFixed(3)} ac` : 'Hub'}
-                    </span>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
