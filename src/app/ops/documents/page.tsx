@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { FileText, Upload, ShieldCheck, ExternalLink, CheckCircle2, AlertTriangle, Mail } from 'lucide-react';
+import { FileText, Upload, ShieldCheck, Eye, Download, CheckCircle2, AlertTriangle, Mail } from 'lucide-react';
+import DocumentViewerModal from '@/components/DocumentViewerModal';
 
 interface FarmerDoc {
   id: string;
@@ -34,6 +35,7 @@ export default function OpsDocumentsPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [activeDoc, setActiveDoc] = useState<FarmerDoc | null>(null);
 
   const [form, setForm] = useState({
     farmer_code: 'KSH-OG-KENTICE',
@@ -313,13 +315,19 @@ export default function OpsDocumentsPage() {
                       <Mail className="h-3.5 w-3.5" /> Link Emails
                     </button>
                   )}
-                  <a
-                    href={doc.file_url}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => setActiveDoc(doc)}
                     className="inline-flex items-center gap-1 rounded-full bg-kisahomi-forest px-3.5 py-1.5 text-xs font-bold text-white hover:bg-kisahomi-forest-light"
                   >
-                    Open Report <ExternalLink className="h-3.5 w-3.5" />
+                    <Eye className="h-3.5 w-3.5" /> Open Report
+                  </button>
+                  <a
+                    href={doc.file_url}
+                    download
+                    className="inline-flex items-center gap-1 rounded-full border border-kisahomi-forest/20 bg-white px-3 py-1.5 text-xs font-semibold text-kisahomi-forest hover:bg-kisahomi-cream"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Download
                   </a>
                 </div>
               </div>
@@ -327,6 +335,8 @@ export default function OpsDocumentsPage() {
           )}
         </div>
       </div>
+
+      <DocumentViewerModal doc={activeDoc} onClose={() => setActiveDoc(null)} />
     </div>
   );
 }
