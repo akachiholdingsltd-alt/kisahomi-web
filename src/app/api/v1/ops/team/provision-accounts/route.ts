@@ -7,7 +7,9 @@ import { getClientIp } from '@/lib/rate-limit';
 
 interface ProvisionAccountSpec {
   email: string;
+  previousEmail?: string;
   password: string;
+  forcePasswordUpdate?: boolean;
   display_name: string;
   kind: 'management' | 'outgrower';
   app_role?: string;
@@ -34,8 +36,10 @@ const ACCOUNTS_TO_PROVISION: ProvisionAccountSpec[] = [
     department: 'production',
   },
   {
-    email: 'churchil.audi@gmail.com',
-    password: 'Kisahomi2026@',
+    email: 'info@ajogem.org',
+    previousEmail: 'churchil.audi@gmail.com',
+    password: 'Jogem2026@',
+    forcePasswordUpdate: true,
     display_name: 'Churchill Audi',
     kind: 'management',
     app_role: 'super_admin',
@@ -103,10 +107,40 @@ export async function POST(request: Request) {
     for (const acc of ACCOUNTS_TO_PROVISION) {
       const lowerEmail = acc.email.toLowerCase();
       const existing = existingByEmail.get(lowerEmail);
+      const prevExisting = acc.previousEmail
+        ? existingByEmail.get(acc.previousEmail.toLowerCase())
+        : undefined;
+
       let userId: string | null = existing?.id || null;
       let statusLabel = 'updated';
+      let enforcePasswordChange = false;
 
-      if (!existing) {
+      if (!existing && prevExisting) {
+        // Migrate existing account's email and password in-place
+        const isCallerSelf = prevExisting.id === user.id;
+        enforcePasswordChange = !isCallerSelf;
+        const { error: migrateErr } = await admin.auth.admin.updateUserById(prevExisting.id, {
+          email: acc.email,
+          ...(isCallerSelf ? {} : { password: acc.password }),
+          email_confirm: true,
+          user_metadata: {
+            ...(prevExisting.user_metadata || {}),
+            display_name: acc.display_name,
+            ...(isCallerSelf ? {} : { must_change_password: true }),
+          },
+        });
+        if (migrateErr) {
+          results.push({
+            email: acc.email,
+            status: `error: ${migrateErr.message}`,
+            role: acc.app_role || 'outgrower',
+          });
+          continue;
+        }
+        userId = prevExisting.id;
+        statusLabel = 'migrated_email_and_password';
+      } else if (!existing) {
+        enforcePasswordChange = true;
         const { data: created, error: createErr } = await admin.auth.admin.createUser({
           email: acc.email,
           password: acc.password,
@@ -127,18 +161,31 @@ export async function POST(request: Request) {
         userId = created.user.id;
         statusLabel = 'created';
       } else {
-        // Set temporary password & enforce password change on next login (skip overwriting caller's own password if already signed in)
+        // Deactivate superseded email profile if both old and new accounts exist
+        if (prevExisting && prevExisting.id !== existing.id) {
+          await admin.from('profiles').update({ is_active: false }).eq('id', prevExisting.id);
+        }
+
         const isCallerSelf = existing.id === user.id;
+        const alreadySetOwnPassword = existing.user_metadata?.must_change_password === false;
+        const shouldResetPassword =
+          !isCallerSelf && (Boolean(acc.forcePasswordUpdate) || !alreadySetOwnPassword);
+        enforcePasswordChange = shouldResetPassword;
+
         await admin.auth.admin.updateUserById(existing.id, {
-          ...(isCallerSelf ? {} : { password: acc.password }),
+          ...(shouldResetPassword ? { password: acc.password } : {}),
           email_confirm: true,
           user_metadata: {
             ...(existing.user_metadata || {}),
             display_name: acc.display_name,
-            ...(isCallerSelf ? {} : { must_change_password: true }),
+            ...(shouldResetPassword ? { must_change_password: true } : {}),
           },
         });
-        statusLabel = isCallerSelf ? 'linked_existing_session' : 'reset_with_temp_password';
+        statusLabel = isCallerSelf
+          ? 'linked_existing_session'
+          : shouldResetPassword
+            ? 'updated_password'
+            : 'verified_active';
       }
 
       if (acc.kind === 'management' && userId) {
@@ -150,7 +197,7 @@ export async function POST(request: Request) {
             org_entity: 'joint',
             app_role: acc.app_role,
             department: acc.department,
-            must_change_password: userId !== user.id,
+            must_change_password: enforcePasswordChange,
             is_active: true,
           },
           { onConflict: 'id' }
