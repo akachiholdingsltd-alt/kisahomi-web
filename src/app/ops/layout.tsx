@@ -29,6 +29,7 @@ import {
   Menu,
   X,
   Megaphone,
+  Handshake,
 } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 
@@ -37,6 +38,7 @@ const OPS_NAV = [
   { href: '/ops/notices', label: 'Notice Board & Calendar', icon: Megaphone },
   { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
   { href: '/ops/inquiries', label: 'Ops Inbox & Routing', icon: Inbox },
+  { href: '/ops/partners', label: 'Partner Centre', icon: Handshake },
   { href: '/ops/aggregation', label: 'Aggregation Centres', icon: Truck },
   { href: '/ops/dispatch', label: 'GPS Transport & Dispatch', icon: Navigation },
   { href: '/ops/sites', label: 'Sites & Outgrowers', icon: MapPin },

@@ -81,6 +81,17 @@ export default function LoginPage() {
           window.location.href = '/ops';
           return;
         }
+
+        if (data.user.user_metadata?.account_kind === 'ngo_partner') {
+          window.location.href = '/partner';
+          return;
+        }
+
+        const partnerCheck = await fetch('/api/v1/partner/portal');
+        if (partnerCheck.ok) {
+          window.location.href = '/partner';
+          return;
+        }
       }
 
       window.location.href = '/account';

@@ -49,6 +49,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   operations_manager: [
     '/ops',
     '/ops/notices',
+    '/ops/partners',
     '/ops/orders',
     '/ops/inquiries',
     '/ops/aggregation',
@@ -63,6 +64,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   field_officer: [
     '/ops',
     '/ops/notices',
+    '/ops/partners',
     '/ops/inventory',
     '/ops/sites',
     '/ops/documents',
@@ -76,6 +78,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   processing_manager: [
     '/ops',
     '/ops/notices',
+    '/ops/partners',
     '/ops/processing',
     '/ops/aggregation',
     '/ops/dispatch',

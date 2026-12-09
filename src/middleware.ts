@@ -39,9 +39,10 @@ export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const isOpsRoute = pathname.startsWith('/ops');
   const isAccountRoute = pathname.startsWith('/account');
+  const isPartnerRoute = pathname.startsWith('/partner');
   const isChangePasswordRoute = pathname.startsWith('/auth/change-password');
 
-  if ((isOpsRoute || isAccountRoute) && !user) {
+  if ((isOpsRoute || isAccountRoute || isPartnerRoute) && !user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     loginUrl.searchParams.set('next', pathname);
@@ -86,5 +87,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/ops/:path*', '/account/:path*', '/auth/change-password'],
+  matcher: ['/ops/:path*', '/account/:path*', '/partner/:path*', '/auth/change-password'],
 };
