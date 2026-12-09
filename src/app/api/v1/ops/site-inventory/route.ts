@@ -6,16 +6,16 @@ import { logAuditEvent } from '@/lib/audit';
 import { getClientIp } from '@/lib/rate-limit';
 
 const CORE_SITES_LIST = [
-  { code: 'KSH-AK-WPF', name: 'WPF Seed & Seedling Centre (Mutumbu, Gem)', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
-  { code: 'KSH-AK-ORANGO', name: "Orango's Farm Seed & Seedling Centre (Ahono, Gem)", isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
-  { code: 'KSH-AGG-SYA', name: 'KISAHOMI HQ & Siaya Seed/Aggregation Centre', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
-  { code: 'KSH-AK-NYARKISII', name: 'Nyar-Kisii Farm (Ahono, Gem)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com' },
-  { code: 'KSH-AK-YALA-SCH', name: 'Yala Township Primary School (Buzzing Safari)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com' },
-  { code: 'KSH-OUT-ECHO', name: 'EchoFruits Farm (Kentice — Abom, Bondo)', isSeedCentre: false, ownerEmail: 'ktikolo@gmail.com' },
-  { code: 'KSH-OUT-REGINA', name: 'Regina Akinyi Farm (Gombe, Bondo)', isSeedCentre: false, ownerEmail: 'ojalare063@gmail.com' },
-  { code: 'KSH-OUT-DORCAS', name: 'Dorcas Ayodo Farm (Uriri, Migori)', isSeedCentre: false, ownerEmail: null },
-  { code: 'KSH-OUT-DOROTHY', name: 'Dorothy Adega Farm (Uriri, Migori)', isSeedCentre: false, ownerEmail: 'dorothy.adega@gmail.com' },
-  { code: 'KSH-HUB-NBO', name: 'Nairobi Hub (Ruai — Packaging & Dispatch)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com' },
+  { code: 'KSH-AK-WPF', name: 'WPF Seed & Seedling Centre (Mutumbu, Gem)', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Ezekiel' },
+  { code: 'KSH-AK-ORANGO', name: "Orango's Farm Seed & Seedling Centre (Ahono, Gem)", isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Victor' },
+  { code: 'KSH-AGG-SYA', name: 'KISAHOMI HQ & Siaya Seed/Aggregation Centre', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Mr. Audi' },
+  { code: 'KSH-AK-NYARKISII', name: 'Nyar-Kisii Farm (Ahono, Gem)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Moraa' },
+  { code: 'KSH-AK-YALA-SCH', name: 'Yala Township Primary School (Buzzing Safari)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Mr. Odinga' },
+  { code: 'KSH-OUT-ECHO', name: 'EchoFruits Farm (Kentice — Abom, Bondo)', isSeedCentre: false, ownerEmail: 'ktikolo@gmail.com', managerName: 'Hilary' },
+  { code: 'KSH-OUT-REGINA', name: 'Regina Akinyi Farm (Gombe, Bondo)', isSeedCentre: false, ownerEmail: 'ojalare063@gmail.com', managerName: 'Grivine' },
+  { code: 'KSH-OUT-DORCAS', name: 'Dorcas Ayodo Farm (Uriri, Migori)', isSeedCentre: false, ownerEmail: null, managerName: 'Dorcas' },
+  { code: 'KSH-OUT-DOROTHY', name: 'Dorothy Adega Farm (Uriri, Migori)', isSeedCentre: false, ownerEmail: 'dorothy.adega@gmail.com', managerName: 'Dorothy' },
+  { code: 'KSH-HUB-NBO', name: 'Nairobi Hub (Ruai — Packaging & Dispatch)', isSeedCentre: false, ownerEmail: 'akachiholdingsltd@gmail.com', managerName: 'Brenda' },
 ];
 
 function getSiteOwnerEmail(siteCode: string): string | null {
@@ -65,7 +65,7 @@ export async function GET() {
     const gate = await getCaller();
     if (!gate.ok) return NextResponse.json({ error: gate.error }, { status: gate.status });
 
-    const [itemsRes, logsRes, otherRes, issuesRes, dailyRes] = await Promise.all([
+    const [itemsRes, logsRes, otherRes, issuesRes, dailyRes, dbSitesRes] = await Promise.all([
       gate.admin
         .from('site_inventory_items')
         .select('*')
@@ -80,6 +80,7 @@ export async function GET() {
         .order('log_date', { ascending: false })
         .order('created_at', { ascending: false })
         .limit(80),
+      gate.admin.from('sites').select('code, name, farm_manager_name').limit(100),
     ]);
 
     const otherCrops = otherRes.data || [];
@@ -143,7 +144,15 @@ export async function GET() {
       isManagement: gate.isManagement,
       appRole: gate.role,
       displayName: gate.displayName,
-      sites: CORE_SITES_LIST,
+      sites: CORE_SITES_LIST.map((s) => {
+        const dbMatch = (dbSitesRes.data || []).find(
+          (row) => row.code === s.code || (s.code === 'KSH-AGG-SYA' && row.code === 'KSH-HQ-OGERO')
+        );
+        return {
+          ...s,
+          managerName: dbMatch?.farm_manager_name || s.managerName,
+        };
+      }),
     });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Server error' }, { status: 500 });
@@ -325,6 +334,39 @@ export async function POST(request: Request) {
       }
 
       const ownerEmail = getSiteOwnerEmail(siteCode);
+      const imageDataUrl = String(body.evidence_image_data_url || '').trim();
+      let finalImageUrl: string | null = null;
+      let initialStatus: 'open' | 'closed' = 'open';
+
+      if (imageDataUrl && imageDataUrl.startsWith('data:image/')) {
+        if (imageDataUrl.length > 850_000) {
+          return NextResponse.json(
+            { error: 'Image is too large after compression. Please choose a smaller photo.' },
+            { status: 400 }
+          );
+        }
+        finalImageUrl = imageDataUrl;
+        try {
+          const match = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+          if (match) {
+            const mime = match[1];
+            const ext = mime.includes('webp') ? 'webp' : 'jpg';
+            const buffer = Buffer.from(match[2], 'base64');
+            const storagePath = `daily-logs/${siteCode}-${Date.now()}.${ext}`;
+            const { error: upErr } = await gate.admin.storage
+              .from('kisahomi-media')
+              .upload(storagePath, buffer, { contentType: mime, upsert: true });
+            if (!upErr) {
+              const { data: pub } = gate.admin.storage.from('kisahomi-media').getPublicUrl(storagePath);
+              if (pub?.publicUrl) finalImageUrl = pub.publicUrl;
+            }
+          }
+        } catch {
+          // Safe fallback to compact WebP dataUrl
+        }
+        initialStatus = 'closed';
+      }
+
       const { data: inserted, error } = await gate.admin
         .from('farm_daily_activity_logs')
         .insert({
@@ -335,8 +377,12 @@ export async function POST(request: Request) {
           worker_name: workerName,
           activities_summary: activitiesSummary,
           notes: body.notes || null,
-          status: 'open',
+          status: initialStatus,
+          evidence_image_url: finalImageUrl,
+          evidence_caption: body.evidence_caption || null,
           opened_by_email: gate.user.email || 'staff@kisahomi.com',
+          closed_by_email: initialStatus === 'closed' ? gate.user.email || 'staff@kisahomi.com' : null,
+          closed_at: initialStatus === 'closed' ? new Date().toISOString() : null,
         })
         .select('*')
         .single();

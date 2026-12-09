@@ -23,6 +23,7 @@ interface SiteOption {
   code: string;
   name: string;
   isSeedCentre: boolean;
+  managerName?: string;
 }
 
 interface InventoryItem {
@@ -128,6 +129,7 @@ export default function OpsInventoryPage() {
   const [dlWorker, setDlWorker] = useState('');
   const [dlSummary, setDlSummary] = useState('');
   const [dlNotes, setDlNotes] = useState('');
+  const [dlPhoto, setDlPhoto] = useState<{ dataUrl: string; sizeKb: number; caption: string } | null>(null);
   const [evidenceMap, setEvidenceMap] = useState<Record<string, { dataUrl: string; sizeKb: number; caption: string }>>({});
 
   const [msg, setMsg] = useState<string | null>(null);
@@ -183,7 +185,13 @@ export default function OpsInventoryPage() {
       setCropClusters(d.cropClusters || []);
       setIssues(d.issues || []);
       setDailyLogs(d.dailyLogs || []);
-      if (d.displayName && !dlWorker) setDlWorker(d.displayName);
+      const loadedSites: SiteOption[] = d.sites || [];
+      const defaultSite = loadedSites.find((s) => s.code === dlSite) || loadedSites[0];
+      if (defaultSite?.managerName) {
+        setDlWorker(defaultSite.managerName);
+      } else if (d.displayName && !dlWorker) {
+        setDlWorker(d.displayName);
+      }
       setIsManagement(Boolean(d.isManagement));
       setAppRole(d.appRole || '');
       setSites(d.sites || []);
@@ -380,6 +388,8 @@ export default function OpsInventoryPage() {
           worker_name: dlWorker || 'Farm Hand / Manager',
           activities_summary: dlSummary,
           notes: dlNotes || null,
+          evidence_image_data_url: dlPhoto?.dataUrl || null,
+          evidence_caption: dlPhoto?.caption || null,
         }),
       });
       const d = await res.json();
@@ -387,12 +397,32 @@ export default function OpsInventoryPage() {
         setErr(d.error || 'Could not open daily log.');
         return;
       }
+      const closedNow = Boolean(dlPhoto?.dataUrl);
       setDlSummary('');
       setDlNotes('');
-      setMsg('Daily activity log opened. Upload a current farm status photo below to close it.');
+      setDlPhoto(null);
+      setMsg(
+        closedNow
+          ? 'Daily activity log saved with photo evidence and closed.'
+          : 'Daily activity log opened (awaiting farm status photo to close).'
+      );
       await loadAll();
     } finally {
       setBusy(false);
+    }
+  }
+
+  async function handleSelectFormPhoto(file: File | null) {
+    if (!file) {
+      setDlPhoto(null);
+      return;
+    }
+    setErr(null);
+    try {
+      const { dataUrl, sizeKb } = await compressImageToWebP(file, 1200, 0.76);
+      setDlPhoto({ dataUrl, sizeKb, caption: dlPhoto?.caption || '' });
+    } catch (error) {
+      setErr(error instanceof Error ? error.message : 'Could not process image.');
     }
   }
 
@@ -1099,7 +1129,14 @@ export default function OpsInventoryPage() {
                 <label className="block text-xs font-bold text-kisahomi-forest">Farm / Site *</label>
                 <select
                   value={dlSite}
-                  onChange={(e) => setDlSite(e.target.value)}
+                  onChange={(e) => {
+                    const nextCode = e.target.value;
+                    setDlSite(nextCode);
+                    const matched = sites.find((s) => s.code === nextCode);
+                    if (matched?.managerName) {
+                      setDlWorker(matched.managerName);
+                    }
+                  }}
                   className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
                 >
                   {sites.map((s) => (
@@ -1120,7 +1157,7 @@ export default function OpsInventoryPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-kisahomi-forest">Farm Hand / Manager *</label>
+                <label className="block text-xs font-bold text-kisahomi-forest">Farm Manager (Auto-Selected for Site) *</label>
                 <input
                   type="text"
                   required
@@ -1154,8 +1191,63 @@ export default function OpsInventoryPage() {
                 className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
               />
             </div>
+            <div className="rounded-xl border border-dashed border-kisahomi-forest/30 bg-kisahomi-cream/60 p-4 space-y-2.5">
+              <label className="flex items-center gap-1.5 text-xs font-bold text-kisahomi-forest">
+                <Camera className="h-4 w-4 text-kisahomi-leaf" />
+                Current Farm Status Photo Evidence (Required to Close Log)
+              </label>
+              <p className="text-[11px] text-kisahomi-muted">
+                Attach a photo now to close today&apos;s log immediately, or leave blank to open the log and upload the photo later before closing.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <input
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  onChange={(e) => handleSelectFormPhoto(e.target.files?.[0] || null)}
+                  className="block w-full text-xs text-kisahomi-forest file:mr-3 file:rounded-lg file:border-0 file:bg-kisahomi-forest file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+                />
+                <input
+                  type="text"
+                  value={dlPhoto?.caption || ''}
+                  onChange={(e) =>
+                    setDlPhoto((prev) => (prev ? { ...prev, caption: e.target.value } : null))
+                  }
+                  disabled={!dlPhoto}
+                  placeholder="Photo caption (e.g., Nursery beds at 4pm)"
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs disabled:opacity-50"
+                />
+              </div>
+              {dlPhoto && (
+                <div className="flex items-center gap-3 pt-1">
+                  <img
+                    src={dlPhoto.dataUrl}
+                    alt="Farm status preview"
+                    className="h-24 w-32 rounded-lg border border-kisahomi-forest/15 object-cover"
+                  />
+                  <div className="text-[11px]">
+                    <p className="font-bold text-emerald-800">
+                      Ready: compressed to {dlPhoto.sizeKb} KB WebP
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setDlPhoto(null)}
+                      className="mt-1 font-semibold text-red-700 hover:underline"
+                    >
+                      Remove photo
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+
             <button type="submit" disabled={busy} className="kisahomi-btn-primary text-xs">
-              <ClipboardCheck className="h-4 w-4" /> {busy ? 'Opening...' : 'Open Daily Activity Log'}
+              {dlPhoto ? <CheckCircle2 className="h-4 w-4" /> : <ClipboardCheck className="h-4 w-4" />}
+              {busy
+                ? 'Saving...'
+                : dlPhoto
+                ? 'Upload Photo & Close Daily Activity Log'
+                : 'Open Daily Activity Log (Awaiting Photo)'}
             </button>
           </form>
 
