@@ -105,6 +105,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error?.message || 'Could not save inquiry.' }, { status: 500 });
     }
 
+    try {
+      await admin.from('app_notifications').insert({
+        notification_type: 'inbox_message',
+        title: `New Inbox Message: ${parsed.data.subject}`,
+        message: `${parsed.data.full_name} (${parsed.data.email}) — ${parsed.data.message.slice(0, 130)}`,
+        link_href: '/ops/inquiries',
+        target_audience: 'staff',
+      });
+    } catch {
+      // ignore if notifications table not migrated yet
+    }
+
     return NextResponse.json({ ok: true, inquiryId: data.id, routedDepartment: routed });
   } catch (err) {
     return NextResponse.json(

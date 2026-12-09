@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, ExternalLink } from 'lucide-react';
+import NoticeBoardCalendar from '@/components/NoticeBoardCalendar';
 
 interface BuyerOrder {
   id: string;
@@ -46,6 +47,27 @@ export default function BuyerAccountPage() {
   const [txInputs, setTxInputs] = useState<Record<string, string>>({});
   const [payoutMsg, setPayoutMsg] = useState<string | null>(null);
   const [payoutErr, setPayoutErr] = useState<string | null>(null);
+  const [farmAlerts, setFarmAlerts] = useState<Array<{
+    id: string;
+    site_name: string;
+    category: string;
+    severity: string;
+    title: string;
+    description: string;
+    status: string;
+    reported_by_email: string;
+    created_at: string;
+  }>>([]);
+  const [farmDailyLogs, setFarmDailyLogs] = useState<Array<{
+    id: string;
+    site_name: string;
+    log_date: string;
+    worker_name: string;
+    activities_summary: string;
+    status: string;
+    evidence_image_url: string | null;
+    evidence_caption: string | null;
+  }>>([]);
   const [farmerDocs, setFarmerDocs] = useState<Array<{
     id: string;
     farmer_code: string;
@@ -67,6 +89,13 @@ export default function BuyerAccountPage() {
       fetch('/api/v1/ops/documents?scope=mine')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
+        .catch(() => {});
+      fetch('/api/v1/account/farm-alerts')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.issues) setFarmAlerts(d.issues);
+          if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
+        })
         .catch(() => {});
       setLoading(false);
         return;
@@ -107,6 +136,13 @@ export default function BuyerAccountPage() {
       fetch('/api/v1/ops/documents?scope=mine')
         .then((r) => (r.ok ? r.json() : null))
         .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
+        .catch(() => {});
+      fetch('/api/v1/account/farm-alerts')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          if (d?.issues) setFarmAlerts(d.issues);
+          if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
+        })
         .catch(() => {});
       setLoading(false);
     }
@@ -221,6 +257,72 @@ export default function BuyerAccountPage() {
       </div>
 
 
+
+      {/* Common Notice Board & Internal Calendar (STRICTLY Member Farmers & Staff Only) */}
+      {(isStaff || customer?.tier === 'outgrower') && <NoticeBoardCalendar compact />}
+
+      {/* Private Farm Owner Alerts & Daily Activity Photo Logs (Specific Farm Owner & Management Only) */}
+      {(farmAlerts.length > 0 || farmDailyLogs.length > 0) && (
+        <section id="farm-alerts" className="mt-10 space-y-4">
+          <div>
+            <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+              My Farm Alerts &amp; Daily Activity Logs
+            </h2>
+            <p className="mt-1 text-xs text-kisahomi-muted">
+              Private farm manager issue alerts and photo-verified daily farm activity logs visible only to you and KISAHOMI Management.
+            </p>
+          </div>
+
+          {farmAlerts.length > 0 && (
+            <div className="space-y-2.5">
+              {farmAlerts.map((al) => (
+                <div key={al.id} className="kisahomi-card border-amber-300 bg-amber-50/40 p-4 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold uppercase text-red-800">
+                      {al.severity}
+                    </span>
+                    <span className="rounded-full bg-kisahomi-sand px-2 py-0.5 text-[10px] font-bold uppercase text-kisahomi-forest">
+                      {al.status.replace('_', ' ')}
+                    </span>
+                    <span className="font-semibold text-kisahomi-forest">{al.site_name}</span>
+                  </div>
+                  <p className="mt-1.5 font-serif text-base font-bold text-kisahomi-forest">{al.title}</p>
+                  <p className="mt-1 text-kisahomi-ink/90">{al.description}</p>
+                  <p className="mt-1.5 text-[11px] text-kisahomi-muted">
+                    Reported by {al.reported_by_email} • {new Date(al.created_at).toLocaleString('en-KE')}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {farmDailyLogs.length > 0 && (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {farmDailyLogs.map((dl) => (
+                <div key={dl.id} className="kisahomi-card p-4 text-xs space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold text-kisahomi-forest">{dl.log_date} • {dl.worker_name}</span>
+                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${dl.status === 'closed' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`}>
+                      {dl.status === 'closed' ? 'Photo Verified' : 'Open'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-kisahomi-muted">{dl.site_name}</p>
+                  <p className="text-kisahomi-ink/90">{dl.activities_summary}</p>
+                  {dl.evidence_image_url && (
+                    <img
+                      src={dl.evidence_image_url}
+                      alt={dl.evidence_caption || 'Farm status evidence'}
+                      loading="lazy"
+                      decoding="async"
+                      className="mt-2 h-36 w-full rounded-xl border border-kisahomi-forest/15 object-cover"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Private Farm Reports & Documents Section */}
       <section className="mt-10">

@@ -161,7 +161,7 @@ export default async function AcademyPage() {
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5 shadow-md">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/buzzing-safari-logo.webp"
                   alt="Buzzing Safari — Africa's Tiny Wonders"
                   className="h-full w-full object-contain"
@@ -231,7 +231,7 @@ export default async function AcademyPage() {
             </p>
           </div>
           <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
-            <img
+            <img loading="lazy" decoding="async"
               src="/sections/academy-library.webp"
               alt="Farmers and students studying open-access field manuals and agricultural training videos"
               className="aspect-video w-full object-contain"

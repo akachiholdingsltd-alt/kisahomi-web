@@ -92,7 +92,7 @@ export default function LoginPage() {
       <div className="rounded-3xl border border-kisahomi-forest/15 bg-white p-8 shadow-sm">
         <div className="text-center">
           <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full border border-kisahomi-forest/15 bg-white p-4 shadow-sm">
-            <img
+            <img loading="lazy" decoding="async"
               src="/brand/kisahomi-logo.webp"
               alt="KISAHOMI"
               className="h-full w-full object-contain"

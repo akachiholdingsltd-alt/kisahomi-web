@@ -62,12 +62,20 @@ export async function middleware(request: NextRequest) {
     }
 
     if (isOpsRoute && !profile?.app_role) {
+      if (pathname.startsWith('/ops/notices')) {
+        const loginUrl = request.nextUrl.clone();
+        loginUrl.pathname = '/login';
+        loginUrl.searchParams.set('next', pathname);
+        return NextResponse.redirect(loginUrl);
+      }
       const accountUrl = request.nextUrl.clone();
       accountUrl.pathname = '/account';
       return NextResponse.redirect(accountUrl);
     }
 
-    if ((pathname === '/login' || pathname === '/signup') && !profile?.must_change_password) {
+    const nextParam = request.nextUrl.searchParams.get('next') || '';
+    const allowLoginSwitch = pathname === '/login' && nextParam.startsWith('/ops/notices') && !profile?.app_role;
+    if ((pathname === '/login' || pathname === '/signup') && !profile?.must_change_password && !allowLoginSwitch) {
       const destUrl = request.nextUrl.clone();
       destUrl.pathname = profile?.app_role ? '/ops' : '/account';
       return NextResponse.redirect(destUrl);

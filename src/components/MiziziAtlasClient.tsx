@@ -250,7 +250,7 @@ export default function MiziziAtlasClient() {
               className="kisahomi-card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                <img
+                <img loading="lazy" decoding="async"
                   src={proxiedImage(t.img)}
                   alt={t.en}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

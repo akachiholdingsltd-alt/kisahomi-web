@@ -249,7 +249,7 @@ export default function PreferredPartnersPage() {
           return (
             <div key={p.title} className="kisahomi-card group flex flex-col overflow-hidden">
               <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                <img
+                <img loading="lazy" decoding="async"
                   src={p.image}
                   alt={p.title}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

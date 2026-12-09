@@ -374,7 +374,7 @@ export default async function TraceBatchPage({
 
           <div className="h-full p-4 lg:col-span-5 lg:p-6">
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/10 shadow-inner">
-              <img
+              <img loading="lazy" decoding="async"
                 src={proxiedImage(passport.image_url)}
                 alt={passport.image_alt}
                 className="aspect-video w-full object-cover"
@@ -504,7 +504,7 @@ export default async function TraceBatchPage({
                 }`}
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={proxiedImage(crop.image_url)}
                     alt={crop.image_alt}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

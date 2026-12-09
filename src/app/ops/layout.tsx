@@ -28,10 +28,13 @@ import {
   ExternalLink,
   Menu,
   X,
+  Megaphone,
 } from 'lucide-react';
+import NotificationBell from '@/components/NotificationBell';
 
 const OPS_NAV = [
   { href: '/ops', label: 'Overview', icon: LayoutDashboard },
+  { href: '/ops/notices', label: 'Notice Board & Calendar', icon: Megaphone },
   { href: '/ops/orders', label: 'Live Orders', icon: ShoppingCart },
   { href: '/ops/inquiries', label: 'Ops Inbox & Routing', icon: Inbox },
   { href: '/ops/aggregation', label: 'Aggregation Centres', icon: Truck },
@@ -109,6 +112,9 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             </div>
           </Link>
 
+          <div className="hidden md:block">
+            <NotificationBell theme="dark" noticeHref="/ops/notices" />
+          </div>
           <button
             type="button"
             onClick={() => setMobileMenuOpen(false)}
@@ -215,12 +221,15 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <Link
-            href="/"
-            className="shrink-0 rounded-full border border-kisahomi-gold/50 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-kisahomi-gold"
-          >
-            Public Site
-          </Link>
+          <div className="flex shrink-0 items-center gap-2">
+            <NotificationBell theme="dark" noticeHref="/ops/notices" />
+            <Link
+              href="/"
+              className="rounded-full border border-kisahomi-gold/50 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-kisahomi-gold"
+            >
+              Public Site
+            </Link>
+          </div>
         </header>
 
         <div className="flex-1 p-4 sm:p-6 lg:p-8">{children}</div>

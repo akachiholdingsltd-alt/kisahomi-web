@@ -205,7 +205,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* CHIRO — Powered by KISAHOMI Virtual Marketplace Banner */}
       <section className="relative overflow-hidden rounded-3xl border border-kisahomi-forest/20 bg-kisahomi-forest text-kisahomi-cream shadow-xl">
-        <img
+        <img loading="lazy" decoding="async"
           src="/home/chiro-store.webp"
           alt="CHIRO — Virtual Agricultural Produce Marketplace Powered by KISAHOMI"
           className="absolute inset-0 h-full w-full object-cover opacity-35"
@@ -213,7 +213,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
         <div className="relative z-10 grid items-center gap-6 bg-gradient-to-r from-kisahomi-forest/95 via-kisahomi-forest/80 to-kisahomi-forest/45 p-6 sm:p-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2.5 rounded-full border border-kisahomi-gold/40 bg-white/95 px-3.5 py-1.5 shadow-sm">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/kisahomi-logo.webp"
                 alt="KISAHOMI"
                 className="h-7 w-7 object-contain"

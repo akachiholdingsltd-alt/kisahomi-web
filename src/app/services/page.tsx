@@ -141,7 +141,7 @@ export default function ServicesPage() {
           </p>
         </div>
         <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
-          <img
+          <img loading="lazy" decoding="async"
             src="/sections/field-advisory.webp"
             alt="KISAHOMI agronomists conducting soil testing and farm advisory in Western Kenya"
             className="aspect-video w-full object-contain"

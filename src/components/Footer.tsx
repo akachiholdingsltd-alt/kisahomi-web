@@ -16,7 +16,7 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
               <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white p-3 shadow-sm">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/kisahomi-logo.webp"
                   alt="KISAHOMI"
                   className="h-full w-full object-contain"
@@ -70,13 +70,13 @@ export default function Footer() {
               Powered by
             </span>
             <div className="flex items-center gap-3">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/akachi-logo.webp"
                 alt="Akachi Produce & Supplies"
                 className="h-6 w-auto object-contain opacity-95"
               />
               <span className="h-4 w-px bg-kisahomi-cream/25" aria-hidden="true" />
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/lacamo-logo.webp"
                 alt="Lacamo Organics"
                 className="h-7 w-auto object-contain opacity-95"

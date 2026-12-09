@@ -54,7 +54,7 @@ export default function HomePage() {
 
           <div className="flex justify-center lg:col-span-5">
             <div className="relative rounded-3xl border border-white/15 bg-white/95 p-6 text-center shadow-2xl">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/kisahomi-logo.webp"
                 alt="KISAHOMI Emblem"
                 className="mx-auto h-72 w-72 object-contain sm:h-80 sm:w-80"
@@ -94,7 +94,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
-            <img
+            <img loading="lazy" decoding="async"
               src="/sections/soil-to-shelf.webp"
               alt="Regenerative Value Chains from Soil to Shelf across Western Kenya"
               className="aspect-video w-full object-contain"
@@ -107,14 +107,14 @@ export default function HomePage() {
           {/* Card 1: CHIRO Virtual Agricultural Store */}
           <Link href="/shop" className="kisahomi-card group flex flex-col overflow-hidden">
             <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/home/chiro-store.webp"
                 alt="CHIRO — Virtual Agricultural Produce Store Powered by KISAHOMI"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-kisahomi-forest/90 via-kisahomi-forest/20 to-transparent" />
               <div className="absolute left-4 top-4 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 shadow-md">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/brand/kisahomi-logo.webp"
                   alt="KISAHOMI"
                   className="h-6 w-6 object-contain"
@@ -147,7 +147,7 @@ export default function HomePage() {
           {/* Card 2: Agronomy & Farm Design */}
           <Link href="/services" className="kisahomi-card group flex flex-col overflow-hidden">
             <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/home/agronomy-design.webp"
                 alt="Agronomy and Syntropic Farm Design in Western Kenya"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -179,7 +179,7 @@ export default function HomePage() {
             className="kisahomi-card group flex flex-col overflow-hidden"
           >
             <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/home/scan-to-soil.webp"
                 alt="Scan-to-Soil QR Traceability Passport on Siaya County Hibiscus"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -208,7 +208,7 @@ export default function HomePage() {
           {/* Card 4: KISAHOMI Academy */}
           <Link href="/academy" className="kisahomi-card group flex flex-col overflow-hidden">
             <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-forest">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/home/kisahomi-academy.webp"
                 alt="KISAHOMI Academy Open-Access Agroecology & Biodiversity Atlas"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -239,7 +239,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="flex flex-wrap items-center gap-4">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/buzzing-safari-logo.webp"
                 alt="Buzzing Safari — Africa's Tiny Wonders"
                 className="h-24 w-auto object-contain drop-shadow-sm"

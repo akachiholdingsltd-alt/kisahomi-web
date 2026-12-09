@@ -436,7 +436,7 @@ export default function OpsDispatchPage() {
                   </div>
                   {d.produce_photo_url && (
                     <div className="sm:col-span-3">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={d.produce_photo_url}
                         alt="Produce quality"
                         className="h-20 w-full rounded-xl object-cover border border-kisahomi-forest/15"

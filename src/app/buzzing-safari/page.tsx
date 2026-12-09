@@ -102,7 +102,7 @@ export default function BuzzingSafariPage() {
 
           <div className="flex justify-center lg:col-span-5">
             <div className="rounded-3xl border border-white/20 bg-white p-8 text-center shadow-2xl">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/buzzing-safari-logo.webp"
                 alt="Buzzing Safari — Africa's Tiny Wonders"
                 className="mx-auto h-56 w-auto object-contain sm:h-64"
@@ -198,7 +198,7 @@ export default function BuzzingSafariPage() {
             },
           ].map((g) => (
             <div key={g.img} className="kisahomi-card overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={g.img}
                 alt={g.cap}
                 className="aspect-video w-full object-cover"
@@ -222,7 +222,7 @@ export default function BuzzingSafariPage() {
             {PHASES.map((p) => (
               <div key={p.phase} className="kisahomi-card group flex flex-col overflow-hidden">
                 <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={p.image}
                     alt={`${p.phase} — ${p.title}`}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -253,7 +253,7 @@ export default function BuzzingSafariPage() {
           {MODULES.map((m) => (
             <div key={m.num} className="kisahomi-card group flex flex-col overflow-hidden">
               <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                <img
+                <img loading="lazy" decoding="async"
                   src={m.image}
                   alt={`Module ${m.num} — ${m.title}`}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

@@ -124,7 +124,7 @@ export default function InstallAppBanner() {
     <div className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-md rounded-2xl border border-kisahomi-gold/60 bg-kisahomi-forest p-4 text-white shadow-2xl print:hidden">
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <img
+          <img loading="lazy" decoding="async"
             src="/icons/icon-192.png"
             alt="KISAHOMI App"
             className="h-12 w-12 shrink-0 rounded-xl bg-white p-1 object-contain shadow-sm"

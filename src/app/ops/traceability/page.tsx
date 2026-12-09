@@ -270,7 +270,7 @@ export default function OpsTraceabilityPage() {
             {selectedBatch ? (
               <div className="mt-4 rounded-2xl border-2 border-dashed border-kisahomi-forest/30 bg-white p-5">
                 <div className="flex items-center justify-center gap-2">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/brand/kisahomi-logo.webp"
                     alt="KISAHOMI"
                     className="h-9 w-9 object-contain"
@@ -282,7 +282,7 @@ export default function OpsTraceabilityPage() {
                 </div>
 
                 {qrDataUrl && (
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={qrDataUrl}
                     alt={`QR for ${selectedBatch.batch_code}`}
                     className="mx-auto my-3 h-44 w-44 rounded-xl border border-kisahomi-forest/10"

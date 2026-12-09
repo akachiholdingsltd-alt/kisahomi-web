@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { Menu, X, Lock, User, UserPlus, LayoutDashboard, Home } from 'lucide-react';
+import NotificationBell from '@/components/NotificationBell';
 
 const NAV_LINKS = [
   { href: '/about', label: 'About' },
@@ -90,6 +91,7 @@ export default function Navbar() {
 
             {signedIn ? (
               <div className="ml-2 flex items-center gap-2">
+                <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />
                 {isStaff && (
                   <Link
                     href="/ops"
@@ -127,14 +129,19 @@ export default function Navbar() {
             )}
           </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl border border-kisahomi-forest/20 bg-white text-kisahomi-forest shadow-xs active:bg-kisahomi-sand md:hidden"
-            aria-label="Open navigation menu"
-          >
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-2 md:hidden">
+            {signedIn && (
+              <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />
+            )}
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-kisahomi-forest/20 bg-white text-kisahomi-forest shadow-xs active:bg-kisahomi-sand"
+              aria-label="Open navigation menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </header>
 

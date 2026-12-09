@@ -118,7 +118,7 @@ export default function AboutPage() {
     <div>
       {/* Full-Bleed Executive Hero */}
       <section className="relative overflow-hidden bg-[#0e2a1f] text-kisahomi-cream">
-        <img
+        <img loading="lazy" decoding="async"
           src="/about/hero-basin.webp"
           alt="Sunrise over KISAHOMI regenerative agroforestry landscapes in Western Kenya"
           className="absolute inset-0 h-full w-full object-cover opacity-40"
@@ -219,7 +219,7 @@ export default function AboutPage() {
         <div className="mt-8 grid gap-6 md:grid-cols-2">
           <div className="kisahomi-card flex flex-col gap-5 p-7 sm:flex-row sm:items-center">
             <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-kisahomi-cream p-3">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/akachi-logo.webp"
                 alt="Akachi Produce & Supplies"
                 className="h-full w-full object-contain"
@@ -242,7 +242,7 @@ export default function AboutPage() {
 
           <div className="kisahomi-card flex flex-col gap-5 p-7 sm:flex-row sm:items-center">
             <div className="flex h-20 w-28 shrink-0 items-center justify-center rounded-2xl bg-kisahomi-cream p-3">
-              <img
+              <img loading="lazy" decoding="async"
                 src="/brand/lacamo-logo.webp"
                 alt="Lacamo Organics"
                 className="h-full w-full object-contain"
@@ -286,7 +286,7 @@ export default function AboutPage() {
                   className="kisahomi-card group flex flex-col overflow-hidden"
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-kisahomi-sand">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={pillar.image}
                       alt={pillar.title}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

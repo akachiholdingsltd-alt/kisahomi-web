@@ -48,6 +48,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   director: ['*'],
   operations_manager: [
     '/ops',
+    '/ops/notices',
     '/ops/orders',
     '/ops/inquiries',
     '/ops/aggregation',
@@ -61,6 +62,8 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   ],
   field_officer: [
     '/ops',
+    '/ops/notices',
+    '/ops/inventory',
     '/ops/sites',
     '/ops/documents',
     '/ops/aggregation',
@@ -72,6 +75,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   ],
   processing_manager: [
     '/ops',
+    '/ops/notices',
     '/ops/processing',
     '/ops/aggregation',
     '/ops/dispatch',
@@ -83,14 +87,14 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
     '/ops/inquiries',
     '/ops/governance',
   ],
-  aggregation_admin: ['/ops', '/ops/aggregation', '/ops/dispatch', '/ops/inventory', '/ops/traceability', '/ops/sites'],
-  storekeeper: ['/ops', '/ops/orders', '/ops/inventory', '/ops/aggregation', '/ops/dispatch', '/ops/traceability'],
-  sales_marketing: ['/ops', '/ops/orders', '/ops/inquiries'],
-  site_supervisor: ['/ops', '/ops/sites', '/ops/field', '/ops/aggregation', '/ops/dispatch'],
-  livestock_officer: ['/ops', '/ops/livestock', '/ops/field', '/ops/sites'],
-  finance_reviewer: ['/ops', '/ops/finance', '/ops/payouts', '/ops/governance', '/ops/orders'],
-  auditor: ['/ops', '/ops/audit', '/ops/finance', '/ops/governance', '/ops/inventory', '/ops/payouts'],
-  read_only: ['/ops', '/ops/sites'],
+  aggregation_admin: ['/ops', '/ops/notices', '/ops/aggregation', '/ops/dispatch', '/ops/inventory', '/ops/traceability', '/ops/sites'],
+  storekeeper: ['/ops', '/ops/notices', '/ops/orders', '/ops/inventory', '/ops/aggregation', '/ops/dispatch', '/ops/traceability'],
+  sales_marketing: ['/ops', '/ops/notices', '/ops/orders', '/ops/inquiries'],
+  site_supervisor: ['/ops', '/ops/notices', '/ops/inventory', '/ops/sites', '/ops/field', '/ops/aggregation', '/ops/dispatch'],
+  livestock_officer: ['/ops', '/ops/notices', '/ops/inventory', '/ops/livestock', '/ops/field', '/ops/sites'],
+  finance_reviewer: ['/ops', '/ops/notices', '/ops/finance', '/ops/payouts', '/ops/governance', '/ops/orders'],
+  auditor: ['/ops', '/ops/notices', '/ops/audit', '/ops/finance', '/ops/governance', '/ops/inventory', '/ops/payouts'],
+  read_only: ['/ops', '/ops/notices', '/ops/sites'],
 };
 
 export function canAccessOpsRoute(role: string | null | undefined, href: string): boolean {
@@ -169,8 +173,8 @@ export const ROLE_RESTRICTIONS: RoleRestrictionSpec[] = [
     role: 'site_supervisor',
     label: 'Farm Manager / Outgrower Supervisor',
     department: 'production',
-    canDo: 'Logs field activities, tracks assigned GPS pickups, and views anonymized network proximity & County Aggregation Centres.',
-    cannotDo: 'Cannot view other farms’ private names or manager names, orders, finance, or team settings.',
+    canDo: 'Logs in site inventory, dispatches stock from the farm, logs other crops for market demand discovery, reports farm issues, views Notice Board & Calendar, and logs field activities.',
+    cannotDo: 'Cannot deduct or delete site inventory, view other farms’ private names or manager names, orders, finance, or team settings.',
   },
   {
     role: 'livestock_officer',
