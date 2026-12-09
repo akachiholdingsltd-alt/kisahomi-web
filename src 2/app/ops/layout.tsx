@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { performFullSignOut } from '@/lib/signout';
 import { canAccessOpsRoute } from '@/lib/rbac';
 import {
   LayoutDashboard,
@@ -83,12 +83,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
 
   async function handleSignOut() {
     setMobileMenuOpen(false);
-    if (isSupabaseConfigured()) {
-      const supabase = createClient();
-      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
-    }
-    await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include' }).catch(() => {});
-    window.location.href = '/login';
+    await performFullSignOut('/login?signed_out=1');
   }
 
   const sidebarContent = (

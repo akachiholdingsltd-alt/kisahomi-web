@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, ExternalLink } from 'lucide-react';
+import { performFullSignOut } from '@/lib/signout';
+import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, Eye, Download } from 'lucide-react';
+import DocumentViewerModal from '@/components/DocumentViewerModal';
 import NoticeBoardCalendar from '@/components/NoticeBoardCalendar';
 
 interface BuyerOrder {
@@ -68,6 +70,7 @@ export default function BuyerAccountPage() {
     evidence_image_url: string | null;
     evidence_caption: string | null;
   }>>([]);
+  const [activeDoc, setActiveDoc] = useState<{ title: string; file_url: string } | null>(null);
   const [farmerDocs, setFarmerDocs] = useState<Array<{
     id: string;
     farmer_code: string;
@@ -178,12 +181,7 @@ export default function BuyerAccountPage() {
   }
 
   async function handleSignOut() {
-    if (isSupabaseConfigured()) {
-      const supabase = createClient();
-      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
-    }
-    await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include' }).catch(() => {});
-    window.location.href = '/login';
+    await performFullSignOut('/login?signed_out=1');
   }
 
   if (loading) {
@@ -365,14 +363,22 @@ export default function BuyerAccountPage() {
                   </p>
                   {doc.notes && <p className="mt-1 text-xs text-kisahomi-muted">{doc.notes}</p>}
                 </div>
-                <a
-                  href={doc.file_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex w-fit items-center gap-1.5 rounded-full bg-kisahomi-forest px-4 py-2 text-xs font-bold text-white hover:bg-kisahomi-forest-light"
-                >
-                  Open / Download Report <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveDoc({ title: doc.title, file_url: doc.file_url })}
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full bg-kisahomi-forest px-4 py-2 text-xs font-bold text-white hover:bg-kisahomi-forest-light"
+                  >
+                    <Eye className="h-3.5 w-3.5" /> Open Report
+                  </button>
+                  <a
+                    href={doc.file_url}
+                    download
+                    className="inline-flex w-fit items-center gap-1.5 rounded-full border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-xs font-semibold text-kisahomi-forest hover:bg-kisahomi-cream"
+                  >
+                    <Download className="h-3.5 w-3.5" /> Download
+                  </a>
+                </div>
               </div>
             ))}
           </div>
@@ -529,6 +535,7 @@ export default function BuyerAccountPage() {
           </div>
         </div>
       </section>
+      <DocumentViewerModal doc={activeDoc} onClose={() => setActiveDoc(null)} />
     </div>
   );
 }

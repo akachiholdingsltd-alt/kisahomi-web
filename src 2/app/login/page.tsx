@@ -24,12 +24,14 @@ export default function LoginPage() {
       const supabase = createClient();
       // Clear any previous local session and force Google to show the account picker
       await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include', cache: 'no-store' }).catch(() => {});
       const { error: oauthErr } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
           queryParams: {
-            prompt: 'select_account',
+            prompt: 'select_account consent',
+            access_type: 'offline',
           },
         },
       });
@@ -53,6 +55,7 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include', cache: 'no-store' }).catch(() => {});
       const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
