@@ -48,7 +48,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  if (user && (isOpsRoute || pathname === '/login' || pathname === '/signup')) {
+  // NOTE: Never auto-redirect away from /login or /signup!
+  // That allows users to freely switch between different accounts (e.g. Retailer vs Consumer).
+  if (user && isOpsRoute) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('must_change_password, app_role')
@@ -61,7 +63,7 @@ export async function middleware(request: NextRequest) {
       return NextResponse.redirect(resetUrl);
     }
 
-    if (isOpsRoute && !profile?.app_role) {
+    if (!profile?.app_role) {
       if (pathname.startsWith('/ops/notices')) {
         const loginUrl = request.nextUrl.clone();
         loginUrl.pathname = '/login';
@@ -71,14 +73,6 @@ export async function middleware(request: NextRequest) {
       const accountUrl = request.nextUrl.clone();
       accountUrl.pathname = '/account';
       return NextResponse.redirect(accountUrl);
-    }
-
-    const nextParam = request.nextUrl.searchParams.get('next') || '';
-    const allowLoginSwitch = pathname === '/login' && nextParam.startsWith('/ops/notices') && !profile?.app_role;
-    if ((pathname === '/login' || pathname === '/signup') && !profile?.must_change_password && !allowLoginSwitch) {
-      const destUrl = request.nextUrl.clone();
-      destUrl.pathname = profile?.app_role ? '/ops' : '/account';
-      return NextResponse.redirect(destUrl);
     }
   }
 
@@ -92,5 +86,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/ops/:path*', '/account/:path*', '/login', '/signup', '/auth/change-password'],
+  matcher: ['/ops/:path*', '/account/:path*', '/auth/change-password'],
 };

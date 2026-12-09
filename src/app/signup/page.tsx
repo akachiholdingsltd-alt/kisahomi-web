@@ -82,10 +82,15 @@ export default function SignUpPage() {
     setGoogleLoading(true);
     try {
       const supabase = createClient();
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
       const { error: oauthErr } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: {
+            prompt: 'select_account consent',
+            access_type: 'offline',
+          },
         },
       });
       if (oauthErr) throw new Error(oauthErr.message);

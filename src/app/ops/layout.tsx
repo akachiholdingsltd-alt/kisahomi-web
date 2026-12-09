@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
-import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { usePathname } from 'next/navigation';
+import { performFullSignOut } from '@/lib/signout';
 import { canAccessOpsRoute } from '@/lib/rbac';
 import {
   LayoutDashboard,
@@ -56,7 +56,6 @@ const OPS_NAV = [
 
 export default function OpsLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [appRole, setAppRole] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -84,12 +83,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
 
   async function handleSignOut() {
     setMobileMenuOpen(false);
-    if (isSupabaseConfigured()) {
-      const supabase = createClient();
-      await supabase.auth.signOut();
-    }
-    router.push('/login');
-    router.refresh();
+    await performFullSignOut('/login?signed_out=1');
   }
 
   const sidebarContent = (

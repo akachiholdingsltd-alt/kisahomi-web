@@ -1,14 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import PasswordInput from '@/components/PasswordInput';
 import { Lock } from 'lucide-react';
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -24,10 +22,17 @@ export default function LoginPage() {
     setGoogleLoading(true);
     try {
       const supabase = createClient();
+      // Clear any previous local session and force Google to show the account picker
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include', cache: 'no-store' }).catch(() => {});
       const { error: oauthErr } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
           redirectTo: `${window.location.origin}/auth/callback`,
+          queryParams: {
+            prompt: 'select_account consent',
+            access_type: 'offline',
+          },
         },
       });
       if (oauthErr) throw new Error(oauthErr.message);
@@ -49,6 +54,8 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const supabase = createClient();
+      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+      await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include', cache: 'no-store' }).catch(() => {});
       const { data, error: signInError } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
@@ -66,20 +73,17 @@ export default function LoginPage() {
           .maybeSingle();
 
         if (profile?.must_change_password) {
-          router.push('/auth/change-password');
-          router.refresh();
+          window.location.href = '/auth/change-password';
           return;
         }
 
         if (profile?.app_role) {
-          router.push('/ops');
-          router.refresh();
+          window.location.href = '/ops';
           return;
         }
       }
 
-      router.push('/account');
-      router.refresh();
+      window.location.href = '/account';
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in.');
     } finally {

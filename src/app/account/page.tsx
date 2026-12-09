@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { performFullSignOut } from '@/lib/signout';
 import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, Eye, Download } from 'lucide-react';
 import DocumentViewerModal from '@/components/DocumentViewerModal';
 import NoticeBoardCalendar from '@/components/NoticeBoardCalendar';
@@ -180,12 +181,7 @@ export default function BuyerAccountPage() {
   }
 
   async function handleSignOut() {
-    if (isSupabaseConfigured()) {
-      const supabase = createClient();
-      await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
-    }
-    await fetch('/api/v1/auth/signout', { method: 'POST', credentials: 'include' }).catch(() => {});
-    window.location.href = '/login';
+    await performFullSignOut('/login?signed_out=1');
   }
 
   if (loading) {
