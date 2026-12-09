@@ -5,7 +5,7 @@ import { canSeePrivateFarmDetails } from '@/lib/rbac';
 import { logAuditEvent } from '@/lib/audit';
 import { getClientIp } from '@/lib/rate-limit';
 
-export const CORE_SITES_LIST = [
+const CORE_SITES_LIST = [
   { code: 'KSH-AK-WPF', name: 'WPF Seed & Seedling Centre (Mutumbu, Gem)', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
   { code: 'KSH-AK-ORANGO', name: "Orango's Farm Seed & Seedling Centre (Ahono, Gem)", isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
   { code: 'KSH-AGG-SYA', name: 'KISAHOMI HQ & Siaya Seed/Aggregation Centre', isSeedCentre: true, ownerEmail: 'akachiholdingsltd@gmail.com' },
