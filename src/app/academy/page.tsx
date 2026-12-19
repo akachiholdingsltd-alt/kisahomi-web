@@ -1,15 +1,16 @@
 import Link from 'next/link';
-import { ACADEMY_MEDIA, proxiedImage } from '@/lib/shop-media';
-import SafeMediaImage from '@/components/SafeMediaImage';
 import { createServerSupabaseClient, isServerSupabaseConfigured } from '@/lib/supabase/server';
 import { FALLBACK_ACADEMY_RESOURCES, type AcademyResource } from '@/lib/fallback-data';
-import { BookOpen, FileText, PlayCircle, ExternalLink, School, Compass, Globe } from 'lucide-react';
+import { School, Compass, Globe } from 'lucide-react';
+import AcademyResourceGrid from '@/components/AcademyResourceGrid';
 
 export const metadata = {
   title: 'KISAHOMI Academy — Open-Access Regenerative Library & 3D Nyanza Atlas',
   description:
     'Free agroforestry manuals, syntropic farming guides, soil health papers, videos, the Buzzing Safari school farming program, and the interactive 3D/2D Luoland Heritage Codex Atlas.',
 };
+
+const BROKEN_LEGACY_SLUGS = new Set(['life-in-syntropy-youtube', 'life-in-syntropy-film']);
 
 async function loadResources(): Promise<AcademyResource[]> {
   if (!isServerSupabaseConfigured()) return FALLBACK_ACADEMY_RESOURCES;
@@ -20,7 +21,17 @@ async function loadResources(): Promise<AcademyResource[]> {
       .select('slug, resource_type, topic, title, author_org, summary, external_url')
       .order('resource_type', { ascending: true });
     if (error || !data || data.length === 0) return FALLBACK_ACADEMY_RESOURCES;
-    return data as AcademyResource[];
+
+    // Merge live DB rows with verified fallback resources, filtering out obsolete broken video links
+    const bySlug = new Map<string, AcademyResource>();
+    for (const item of FALLBACK_ACADEMY_RESOURCES) {
+      bySlug.set(item.slug, item);
+    }
+    for (const row of data as AcademyResource[]) {
+      if (BROKEN_LEGACY_SLUGS.has(row.slug)) continue;
+      bySlug.set(row.slug, row);
+    }
+    return Array.from(bySlug.values());
   } catch {
     return FALLBACK_ACADEMY_RESOURCES;
   }
@@ -97,7 +108,6 @@ export default async function AcademyPage() {
         </div>
       </section>
 
-
       {/* MIZIZI YA KENYA — National 3D Ethnobotanical Atlas */}
       <section className="mt-8 overflow-hidden rounded-3xl border border-kisahomi-forest/20 bg-gradient-to-br from-[#0e2a1f] via-[#133f2f] to-[#1f513b] text-kisahomi-cream shadow-lg">
         <div className="flex h-1.5 w-full">
@@ -161,7 +171,9 @@ export default async function AcademyPage() {
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl bg-white p-2.5 shadow-md">
-                <img loading="lazy" decoding="async"
+                <img
+                  loading="lazy"
+                  decoding="async"
                   src="/brand/buzzing-safari-logo.webp"
                   alt="Buzzing Safari — Africa's Tiny Wonders"
                   className="h-full w-full object-contain"
@@ -226,12 +238,15 @@ export default async function AcademyPage() {
               Open-Access Field Manuals, Research &amp; Videos
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">
-              Verified free manuals, peer-reviewed soil studies, and syntropic training videos for
-              farmers, extension officers, students, and researchers across East Africa.
+              Verified free manuals, peer-reviewed soil studies, and practical Kenyan &amp; East African
+              agronomy videos. Videos play right inside KISAHOMI, and all books &amp; research manuals open
+              in a new tab so you never lose your place.
             </p>
           </div>
           <div className="overflow-hidden rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/40 shadow-md lg:col-span-7">
-            <img loading="lazy" decoding="async"
+            <img
+              loading="lazy"
+              decoding="async"
               src="/sections/academy-library.webp"
               alt="Farmers and students studying open-access field manuals and agricultural training videos"
               className="aspect-video w-full object-contain"
@@ -239,57 +254,7 @@ export default async function AcademyPage() {
           </div>
         </div>
 
-        <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {resources.map((res) => {
-            const Icon =
-              res.resource_type === 'video'
-                ? PlayCircle
-                : res.resource_type === 'research_paper'
-                ? FileText
-                : BookOpen;
-
-            const media = ACADEMY_MEDIA[res.slug];
-            return (
-              <a
-                key={res.slug}
-                href={res.external_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kisahomi-card group flex flex-col justify-between overflow-hidden"
-              >
-                <div>
-                  <div className="relative flex h-44 w-full items-center justify-center overflow-hidden bg-[#f9f6ef] p-2.5">
-                    <SafeMediaImage
-                      src={media ? proxiedImage(media.url) : '/sections/academy-library.webp'}
-                      alt={res.title}
-                      className="max-h-full max-w-full rounded-xl object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold capitalize text-kisahomi-forest shadow-sm">
-                      <Icon className="h-3.5 w-3.5" />
-                      {res.resource_type.replace('_', ' ')}
-                    </span>
-                  </div>
-                  <div className="p-5 pb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-kisahomi-muted">
-                      {res.topic}
-                    </span>
-                    <h3 className="mt-1 font-serif text-lg font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-                      {res.title}
-                    </h3>
-                    <p className="mt-1 text-xs font-semibold text-kisahomi-leaf">{res.author_org}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-kisahomi-muted">{res.summary}</p>
-                  </div>
-                </div>
-
-                <div className="px-5 pb-5 pt-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-kisahomi-forest group-hover:text-kisahomi-leaf">
-                    Open Resource <ExternalLink className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </a>
-            );
-          })}
-        </div>
+        <AcademyResourceGrid resources={resources} />
       </section>
     </div>
   );
