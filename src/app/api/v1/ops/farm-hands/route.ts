@@ -36,7 +36,17 @@ async function getCaller() {
 
   const role = profRes.data?.is_active ? profRes.data.app_role : null;
   const isManagement = canSeePrivateFarmDetails(role);
-  const isFarmOwner = custRes.data?.tier === 'outgrower' || Object.values(SITE_OWNERS).includes(email);
+  const { data: ownedSiteRows } = await admin
+    .from('sites')
+    .select('code, name')
+    .ilike('owner_email', email)
+    .eq('is_active', true);
+  const dbOwnedCodes = (ownedSiteRows || []).map((r) => r.code);
+  const isFarmOwner =
+    custRes.data?.tier === 'outgrower' ||
+    custRes.data?.tier === 'outgrower_supply' ||
+    dbOwnedCodes.length > 0 ||
+    Object.values(SITE_OWNERS).includes(email);
 
   if (!isManagement && !isFarmOwner) {
     return { ok: false as const, status: 403, error: 'Restricted to KISAHOMI Management or Farm Owners.' };
@@ -50,6 +60,8 @@ async function getCaller() {
     role: role || 'farm_owner',
     isManagement,
     isFarmOwner,
+    dbOwnedCodes,
+    ownedSiteRows: ownedSiteRows || [],
   };
 }
 
@@ -73,9 +85,15 @@ export async function GET(request: Request) {
     return NextResponse.json({
       farmHands: data || [],
       isManagement: gate.isManagement,
-      ownedSites: Object.entries(SITE_OWNERS)
-        .filter(([, owner]) => owner === gate.email)
-        .map(([code]) => code),
+      ownedSites: Array.from(
+        new Set([
+          ...Object.entries(SITE_OWNERS)
+            .filter(([, owner]) => owner === gate.email)
+            .map(([code]) => code),
+          ...gate.dbOwnedCodes,
+        ])
+      ),
+      ownedSiteDetails: gate.ownedSiteRows,
     });
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : 'Server error' }, { status: 500 });

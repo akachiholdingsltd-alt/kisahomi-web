@@ -13,7 +13,12 @@ import {
   Edit3,
   X,
   AlertCircle,
+  KeyRound,
+  GraduationCap,
+  PackageCheck,
 } from 'lucide-react';
+
+type ProgramTier = 'member_farmer' | 'kisahomi_outgrower' | 'hq_hub';
 
 interface SiteRow {
   id: string;
@@ -26,6 +31,9 @@ interface SiteRow {
   acreage: number | null;
   include_in_cultivated_totals: boolean;
   farm_manager_name: string;
+  farmer_program_tier?: ProgramTier;
+  is_institutional?: boolean;
+  owner_email?: string | null;
   counties?: { name?: string } | null;
 }
 
@@ -45,9 +53,26 @@ interface OutgrowerRow {
   farmer_code: string;
   full_name: string;
   phone: string | null;
+  email?: string | null;
   acreage: number | null;
   focus_crops: string[];
+  farmer_program_tier?: 'member_farmer' | 'kisahomi_outgrower';
+  is_institutional?: boolean;
+  login_provisioned?: boolean;
   sites?: { code?: string; name?: string } | null;
+}
+
+interface SeedlingDispatchRow {
+  id: string;
+  source_site_code: string;
+  recipient_site_code: string | null;
+  recipient_name: string;
+  recipient_tier: 'member_farmer' | 'kisahomi_outgrower';
+  crop_name: string;
+  quantity: number;
+  dispatch_date: string;
+  notes: string | null;
+  recorded_by_email: string | null;
 }
 
 const EMPTY_SITE_FORM = {
@@ -61,17 +86,60 @@ const EMPTY_SITE_FORM = {
   acreage: '1.0',
   include_in_cultivated_totals: true,
   farm_manager_name: '',
+  farmer_program_tier: 'kisahomi_outgrower' as ProgramTier,
+  is_institutional: false,
+  owner_email: '',
+  provision_login: false,
   initial_hand_name: '',
   initial_hand_phone: '',
   initial_hand_email: '',
 };
 
+const QUICK_SEEDLING_CROPS = ['Hibiscus', 'Moringa', 'Crotalaria', 'Spider Plant', 'Nightshade', 'Amaranth'];
+
+function inferSiteTier(s: SiteRow): ProgramTier {
+  if (s.farmer_program_tier) return s.farmer_program_tier;
+  if (
+    s.owner_block === 'kisahomi_hq' ||
+    s.owner_block === 'county_hub' ||
+    s.owner_block === 'distribution_hub'
+  ) {
+    return 'hq_hub';
+  }
+  if (s.owner_block === 'outgrower') return 'member_farmer';
+  return 'kisahomi_outgrower';
+}
+
+function tierBadge(tier: ProgramTier) {
+  if (tier === 'member_farmer') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
+        Member Farmer
+      </span>
+    );
+  }
+  if (tier === 'kisahomi_outgrower') {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+        KISAHOMI Outgrower
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-bold text-slate-800">
+      HQ / Hub
+    </span>
+  );
+}
+
 export default function OpsSitesPage() {
   const [sites, setSites] = useState<SiteRow[]>([]);
   const [outgrowers, setOutgrowers] = useState<OutgrowerRow[]>([]);
+  const [seedlingDispatches, setSeedlingDispatches] = useState<SeedlingDispatchRow[]>([]);
   const [farmHands, setFarmHands] = useState<FarmHandRow[]>([]);
   const [canSeePrivate, setCanSeePrivate] = useState(false);
 
+  const [siteFilter, setSiteFilter] = useState<'all' | 'member_farmer' | 'kisahomi_outgrower' | 'institutional' | 'hq_hub'>('all');
   const [editingSiteId, setEditingSiteId] = useState<string | null>(null);
   const [editingFarmerId, setEditingFarmerId] = useState<string | null>(null);
 
@@ -83,7 +151,7 @@ export default function OpsSitesPage() {
     role_title: 'Farm Hand',
     provision_login: false,
   });
-  const [tab, setTab] = useState<'sites' | 'outgrowers'>('sites');
+  const [tab, setTab] = useState<'sites' | 'outgrowers' | 'seedlings'>('sites');
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -91,12 +159,27 @@ export default function OpsSitesPage() {
   const [siteForm, setSiteForm] = useState({ ...EMPTY_SITE_FORM });
 
   const [farmerForm, setFarmerForm] = useState({
-    site_code: 'KSH-OUT-ECHO',
+    site_code: 'KSH-AK-WPF',
     farmer_code: `KSH-FRM-${Math.floor(100 + Math.random() * 900)}`,
     full_name: '',
     phone: '',
+    email: '',
     acreage: '0.5',
-    focus_crops: 'Hibiscus, Moringa, Indigenous Vegetables',
+    focus_crops: 'Hibiscus, Moringa',
+    farmer_program_tier: 'kisahomi_outgrower' as 'member_farmer' | 'kisahomi_outgrower',
+    is_institutional: false,
+    provision_login: false,
+  });
+
+  const [seedlingForm, setSeedlingForm] = useState({
+    source_site_code: 'KSH-AK-WPF',
+    recipient_site_code: '',
+    recipient_name: '',
+    recipient_tier: 'kisahomi_outgrower' as 'member_farmer' | 'kisahomi_outgrower',
+    crop_name: 'Hibiscus',
+    quantity: '500',
+    dispatch_date: new Date().toISOString().slice(0, 10),
+    notes: '',
   });
 
   async function refresh() {
@@ -106,6 +189,7 @@ export default function OpsSitesPage() {
       const data = await res.json();
       setSites(data.sites || []);
       setOutgrowers(data.outgrowers || []);
+      setSeedlingDispatches(data.seedlingDispatches || []);
       setCanSeePrivate(Boolean(data.canSeePrivate));
       const fhRes = await fetch('/api/v1/ops/farm-hands');
       if (fhRes.ok) {
@@ -136,6 +220,10 @@ export default function OpsSitesPage() {
       acreage: site.acreage !== null && site.acreage !== undefined ? String(site.acreage) : '',
       include_in_cultivated_totals: Boolean(site.include_in_cultivated_totals),
       farm_manager_name: site.farm_manager_name || '',
+      farmer_program_tier: inferSiteTier(site),
+      is_institutional: Boolean(site.is_institutional || site.site_type === 'institutional_school'),
+      owner_email: site.owner_email || '',
+      provision_login: false,
       initial_hand_name: '',
       initial_hand_phone: '',
       initial_hand_email: '',
@@ -170,6 +258,10 @@ export default function OpsSitesPage() {
       acreage: siteForm.acreage !== '' ? Number(siteForm.acreage) : null,
       include_in_cultivated_totals: siteForm.include_in_cultivated_totals,
       farm_manager_name: siteForm.farm_manager_name.trim(),
+      farmer_program_tier: siteForm.farmer_program_tier,
+      is_institutional: siteForm.is_institutional,
+      owner_email: siteForm.owner_email.trim() || null,
+      provision_login: siteForm.provision_login,
     };
 
     const res = await fetch('/api/v1/ops/sites', {
@@ -192,6 +284,7 @@ export default function OpsSitesPage() {
         body: JSON.stringify({
           site_code: siteForm.code.trim().toUpperCase(),
           site_name: siteForm.name.trim(),
+          owner_email: siteForm.owner_email.trim() || undefined,
           full_name: siteForm.initial_hand_name.trim(),
           phone: siteForm.initial_hand_phone.trim() || null,
           email: siteForm.initial_hand_email.trim() || null,
@@ -200,10 +293,16 @@ export default function OpsSitesPage() {
       });
     }
 
+    const pwdNote = resData.provisionedPassword
+      ? ` — Pre-created Login Issued: ${siteForm.owner_email.trim()} / Temp Password: ${resData.provisionedPassword}`
+      : siteForm.provision_login && siteForm.owner_email.trim()
+        ? ` — Existing login linked for ${siteForm.owner_email.trim()}`
+        : '';
+
     setNotice(
-      isEditing
+      (isEditing
         ? `Updated farm site "${siteForm.name}" successfully!`
-        : `Farm site "${siteForm.name}" added to live network!`
+        : `Farm site "${siteForm.name}" onboarded to live network!`) + pwdNote
     );
     setEditingSiteId(null);
     setSiteForm({ ...EMPTY_SITE_FORM });
@@ -235,7 +334,7 @@ export default function OpsSitesPage() {
     refresh();
   }
 
-  async function handleAddFarmHand(siteCode: string, siteName: string) {
+  async function handleAddFarmHand(siteCode: string, siteName: string, ownerEmail?: string | null) {
     if (!handForm.full_name.trim()) return;
     setSaving(true);
     setNotice(null);
@@ -246,6 +345,7 @@ export default function OpsSitesPage() {
       body: JSON.stringify({
         site_code: siteCode,
         site_name: siteName,
+        owner_email: ownerEmail || undefined,
         ...handForm,
       }),
     });
@@ -293,12 +393,16 @@ export default function OpsSitesPage() {
     setErrorMsg(null);
     setEditingFarmerId(o.id);
     setFarmerForm({
-      site_code: o.sites?.code || sites[0]?.code || 'KSH-OUT-ECHO',
+      site_code: o.sites?.code || sites[0]?.code || 'KSH-AK-WPF',
       farmer_code: o.farmer_code || '',
       full_name: o.full_name || '',
       phone: o.phone || '',
+      email: o.email || '',
       acreage: o.acreage !== null && o.acreage !== undefined ? String(o.acreage) : '0',
       focus_crops: (o.focus_crops || []).join(', '),
+      farmer_program_tier: o.farmer_program_tier || 'kisahomi_outgrower',
+      is_institutional: Boolean(o.is_institutional),
+      provision_login: false,
     });
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -308,12 +412,16 @@ export default function OpsSitesPage() {
   function cancelEditFarmer() {
     setEditingFarmerId(null);
     setFarmerForm({
-      site_code: sites[0]?.code || 'KSH-OUT-ECHO',
+      site_code: sites[0]?.code || 'KSH-AK-WPF',
       farmer_code: `KSH-FRM-${Math.floor(100 + Math.random() * 900)}`,
       full_name: '',
       phone: '',
+      email: '',
       acreage: '0.5',
-      focus_crops: 'Hibiscus, Moringa, Indigenous Vegetables',
+      focus_crops: 'Hibiscus, Moringa',
+      farmer_program_tier: 'kisahomi_outgrower',
+      is_institutional: false,
+      provision_login: false,
     });
   }
 
@@ -334,25 +442,38 @@ export default function OpsSitesPage() {
         farmer_code: farmerForm.farmer_code.trim(),
         full_name: farmerForm.full_name.trim(),
         phone: farmerForm.phone.trim(),
+        email: farmerForm.email.trim() || null,
         acreage: Number(farmerForm.acreage || 0),
         focus_crops: farmerForm.focus_crops
           .split(',')
           .map((c) => c.trim())
           .filter(Boolean),
+        farmer_program_tier: farmerForm.farmer_program_tier,
+        is_institutional: farmerForm.is_institutional,
+        provision_login: farmerForm.provision_login,
       }),
     });
     const d = await res.json().catch(() => ({}));
     setSaving(false);
 
     if (!res.ok) {
-      setErrorMsg(d.error || 'Could not save outgrower farmer.');
+      setErrorMsg(d.error || 'Could not save farmer.');
       return;
     }
 
+    const pwdNote = d.provisionedPassword
+      ? ` — Pre-created Login Issued: ${farmerForm.email.trim()} / Temp Password: ${d.provisionedPassword}`
+      : farmerForm.provision_login && farmerForm.email.trim()
+        ? ` — Existing login linked for ${farmerForm.email.trim()}`
+        : '';
+
+    const label =
+      farmerForm.farmer_program_tier === 'member_farmer' ? 'Member Farmer' : 'KISAHOMI Outgrower';
+
     setNotice(
-      isEditing
-        ? `Updated outgrower farmer "${farmerForm.full_name}" successfully!`
-        : `Outgrower farmer "${farmerForm.full_name}" registered!`
+      (isEditing
+        ? `Updated ${label} "${farmerForm.full_name}" successfully!`
+        : `${label} "${farmerForm.full_name}" onboarded!`) + pwdNote
     );
     setEditingFarmerId(null);
     setFarmerForm({
@@ -360,12 +481,14 @@ export default function OpsSitesPage() {
       farmer_code: `KSH-FRM-${Math.floor(100 + Math.random() * 900)}`,
       full_name: '',
       phone: '',
+      email: '',
+      provision_login: false,
     });
     refresh();
   }
 
   async function handleDeleteFarmer(o: OutgrowerRow) {
-    if (!confirm(`Remove outgrower farmer "${o.full_name}" (${o.farmer_code})?`)) return;
+    if (!confirm(`Remove farmer "${o.full_name}" (${o.farmer_code})?`)) return;
     setNotice(null);
     setErrorMsg(null);
     const res = await fetch(`/api/v1/ops/sites?kind=outgrower&id=${encodeURIComponent(o.id)}`, {
@@ -373,23 +496,97 @@ export default function OpsSitesPage() {
     });
     const d = await res.json().catch(() => ({}));
     if (!res.ok) {
-      setErrorMsg(d.error || 'Could not remove outgrower farmer.');
+      setErrorMsg(d.error || 'Could not remove farmer.');
       return;
     }
     if (editingFarmerId === o.id) {
       cancelEditFarmer();
     }
-    setNotice(`Removed outgrower farmer "${o.full_name}".`);
+    setNotice(`Removed farmer "${o.full_name}".`);
+    refresh();
+  }
+
+  async function handleSaveSeedlingDispatch(e: React.FormEvent) {
+    e.preventDefault();
+    setSaving(true);
+    setNotice(null);
+    setErrorMsg(null);
+
+    const res = await fetch('/api/v1/ops/sites', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind: 'seedling_dispatch',
+        source_site_code: seedlingForm.source_site_code,
+        recipient_site_code: seedlingForm.recipient_site_code || null,
+        recipient_name: seedlingForm.recipient_name.trim(),
+        recipient_tier: seedlingForm.recipient_tier,
+        crop_name: seedlingForm.crop_name.trim(),
+        quantity: Number(seedlingForm.quantity || 0),
+        dispatch_date: seedlingForm.dispatch_date,
+        notes: seedlingForm.notes.trim(),
+      }),
+    });
+    const d = await res.json().catch(() => ({}));
+    setSaving(false);
+
+    if (!res.ok) {
+      setErrorMsg(d.error || 'Could not record seedling supply.');
+      return;
+    }
+
+    const stockNote = d.stockDeducted
+      ? ' Source nursery inventory was automatically deducted.'
+      : ' Logged cleanly (once WPF opening inventory is added, future dispatches will auto-deduct).';
+    setNotice(
+      `Recorded ${Number(seedlingForm.quantity).toLocaleString()} ${seedlingForm.crop_name} seedlings supplied to ${seedlingForm.recipient_name}.${stockNote}`
+    );
+    setSeedlingForm({
+      ...seedlingForm,
+      recipient_site_code: '',
+      recipient_name: '',
+      quantity: '500',
+      notes: '',
+    });
+    refresh();
+  }
+
+  async function handleDeleteSeedlingDispatch(row: SeedlingDispatchRow) {
+    if (!confirm(`Delete seedling dispatch of ${row.quantity} ${row.crop_name} to ${row.recipient_name}?`)) return;
+    setNotice(null);
+    setErrorMsg(null);
+    const res = await fetch(`/api/v1/ops/sites?kind=seedling_dispatch&id=${encodeURIComponent(row.id)}`, {
+      method: 'DELETE',
+    });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      setErrorMsg(d.error || 'Could not delete seedling dispatch.');
+      return;
+    }
+    setNotice('Seedling dispatch entry removed.');
     refresh();
   }
 
   const cultivatedSites = sites.filter((s) => s.include_in_cultivated_totals);
-  const akachiAcres = cultivatedSites
-    .filter((s) => s.owner_block === 'kisahomi_farm_sites')
+  const memberSites = sites.filter((s) => inferSiteTier(s) === 'member_farmer');
+  const outgrowerSites = sites.filter((s) => inferSiteTier(s) === 'kisahomi_outgrower');
+  const institutionalSites = sites.filter((s) => Boolean(s.is_institutional || s.site_type === 'institutional_school'));
+
+  const memberAcres = cultivatedSites
+    .filter((s) => inferSiteTier(s) === 'member_farmer')
     .reduce((sum, s) => sum + Number(s.acreage || 0), 0);
   const outgrowerAcres = cultivatedSites
-    .filter((s) => s.owner_block === 'outgrower')
+    .filter((s) => inferSiteTier(s) === 'kisahomi_outgrower')
     .reduce((sum, s) => sum + Number(s.acreage || 0), 0);
+
+  const filteredSites = sites.filter((s) => {
+    const t = inferSiteTier(s);
+    if (siteFilter === 'all') return true;
+    if (siteFilter === 'institutional') return Boolean(s.is_institutional || s.site_type === 'institutional_school');
+    return t === siteFilter;
+  });
+
+  const totalSeedlingsDispatched = seedlingDispatches.reduce((sum, d) => sum + Number(d.quantity || 0), 0);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
@@ -398,42 +595,65 @@ export default function OpsSitesPage() {
           Live Four-County Production Network
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-          Sites, Farm Managers &amp; Outgrower Registry
+          Member Farmers, Outgrowers &amp; Seedling Supply
         </h1>
+        <p className="mt-1 text-xs text-kisahomi-muted">
+          Member Farmers can sign up/log in or be onboarded here. KISAHOMI Outgrowers are issued pre-created logins strictly from this Admin panel.
+        </p>
       </div>
 
-      {/* Live Acreage KPIs */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      {/* Live Acreage & Program Tier KPIs */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="kisahomi-card p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            KISAHOMI Farm Sites (Akachi Block)
+          <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+            KISAHOMI Member Farmers
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-            {akachiAcres.toFixed(3)} ac
+            {memberSites.length}{' '}
+            <span className="text-base font-normal text-kisahomi-muted">({memberAcres.toFixed(2)} ac)</span>
+          </p>
+          <p className="mt-1 text-[11px] text-kisahomi-muted">
+            Full KISAHOMI Program &amp; Soil Reports
           </p>
         </div>
         <div className="kisahomi-card p-5">
-          <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            Outgrower Partner Farms
+          <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+            KISAHOMI Outgrowers
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-            {outgrowerAcres.toFixed(3)} ac
+            {outgrowerSites.length}{' '}
+            <span className="text-base font-normal text-kisahomi-muted">({outgrowerAcres.toFixed(3)} ac)</span>
+          </p>
+          <p className="mt-1 text-[11px] text-kisahomi-muted">
+            Admin-issued logins only &bull; Supply network
+          </p>
+        </div>
+        <div className="kisahomi-card p-5">
+          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-800">
+            Institutional Farming
+          </p>
+          <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
+            {institutionalSites.length}
+          </p>
+          <p className="mt-1 text-[11px] text-kisahomi-muted">
+            Schools &amp; CBOs (e.g. Yala Primary)
           </p>
         </div>
         <div className="rounded-2xl border border-kisahomi-leaf/40 bg-kisahomi-forest p-5 text-white shadow-md">
           <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-gold">
-            Live Total Cultivated Acreage
+            Live Total Cultivated
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-white">
-            {(akachiAcres + outgrowerAcres).toFixed(3)} ac
+            {(memberAcres + outgrowerAcres).toFixed(3)} ac
           </p>
-          <p className="mt-1 text-xs font-medium text-white/95">
-            Excludes KISAHOMI HQ &amp; Siaya County Aggregation Centre (Processing, Demo &amp; Training)
+          <p className="mt-1 text-[11px] font-medium text-white/90">
+            Excludes KISAHOMI HQ &amp; Aggregation Hub
           </p>
         </div>
       </div>
 
-      <div className="flex gap-2">
+      {/* Main Navigation Tabs */}
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setTab('sites')}
@@ -454,25 +674,37 @@ export default function OpsSitesPage() {
               : 'border border-kisahomi-forest/15 bg-white text-kisahomi-forest'
           }`}
         >
-          Registered Outgrower Farmers ({outgrowers.length})
+          Registered Farmers ({outgrowers.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setTab('seedlings')}
+          className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold ${
+            tab === 'seedlings'
+              ? 'bg-kisahomi-forest text-kisahomi-cream'
+              : 'border border-kisahomi-forest/15 bg-white text-kisahomi-forest'
+          }`}
+        >
+          <PackageCheck className="h-3.5 w-3.5" />
+          Seedling Supply — WPF → Outgrowers ({seedlingDispatches.length})
         </button>
       </div>
 
       {notice && (
-        <div className="flex items-center gap-2 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
-          <CheckCircle2 className="h-4 w-4 shrink-0 text-kisahomi-leaf" />
+        <div className="flex items-start gap-2 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 px-4 py-3 text-sm font-medium text-kisahomi-forest">
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-kisahomi-leaf" />
           <span>{notice}</span>
         </div>
       )}
 
       {errorMsg && (
-        <div className="flex items-center gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
-          <AlertCircle className="h-4 w-4 shrink-0 text-red-600" />
+        <div className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
           <span>{errorMsg}</span>
         </div>
       )}
 
-      {tab === 'sites' ? (
+      {tab === 'sites' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSaveSite}
@@ -488,7 +720,7 @@ export default function OpsSitesPage() {
                   </>
                 ) : (
                   <>
-                    <PlusCircle className="h-5 w-5 text-kisahomi-leaf" /> Add New Farm Site or School
+                    <PlusCircle className="h-5 w-5 text-kisahomi-leaf" /> Onboard Member Farm, Outgrower or School
                   </>
                 )}
               </h2>
@@ -500,6 +732,85 @@ export default function OpsSitesPage() {
                 >
                   <X className="h-3.5 w-3.5" /> Cancel
                 </button>
+              )}
+            </div>
+
+            {/* Program Tier Selection */}
+            <div className="space-y-2 rounded-xl border border-kisahomi-forest/15 bg-kisahomi-cream/70 p-3">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                Farmer Program Classification
+              </label>
+              <select
+                value={siteForm.farmer_program_tier}
+                onChange={(e) => {
+                  const tier = e.target.value as ProgramTier;
+                  setSiteForm({
+                    ...siteForm,
+                    farmer_program_tier: tier,
+                    owner_block:
+                      tier === 'member_farmer'
+                        ? 'outgrower'
+                        : tier === 'kisahomi_outgrower'
+                          ? 'kisahomi_farm_sites'
+                          : 'kisahomi_hq',
+                    include_in_cultivated_totals: tier !== 'hq_hub',
+                  });
+                }}
+                className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold text-kisahomi-forest"
+              >
+                <option value="kisahomi_outgrower">
+                  KISAHOMI Outgrower (Admin-Issued Login Only)
+                </option>
+                <option value="member_farmer">
+                  KISAHOMI Member Farmer (Full Program — Can Sign Up/Log In)
+                </option>
+                <option value="hq_hub">
+                  KISAHOMI HQ / Aggregation / Distribution Hub
+                </option>
+              </select>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-indigo-900">
+                <input
+                  type="checkbox"
+                  checked={siteForm.is_institutional}
+                  onChange={(e) =>
+                    setSiteForm({
+                      ...siteForm,
+                      is_institutional: e.target.checked,
+                      site_type: e.target.checked ? 'institutional_school' : siteForm.site_type,
+                    })
+                  }
+                  className="accent-indigo-700"
+                />
+                <GraduationCap className="h-3.5 w-3.5 text-indigo-700" />
+                Also tag under Institutional Farming (School / CBO)
+              </label>
+
+              {siteForm.farmer_program_tier !== 'hq_hub' && (
+                <div className="space-y-2 border-t border-kisahomi-forest/10 pt-2">
+                  <input
+                    type="email"
+                    placeholder={
+                      siteForm.farmer_program_tier === 'kisahomi_outgrower'
+                        ? 'Outgrower Email (for Admin-Issued Login)'
+                        : 'Member Farmer Email (optional — links journey & portal)'
+                    }
+                    value={siteForm.owner_email}
+                    onChange={(e) => setSiteForm({ ...siteForm, owner_email: e.target.value })}
+                    className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-1.5 text-xs"
+                  />
+                  <label className="flex items-center gap-2 text-[11px] font-semibold text-kisahomi-forest">
+                    <input
+                      type="checkbox"
+                      checked={siteForm.provision_login}
+                      onChange={(e) => setSiteForm({ ...siteForm, provision_login: e.target.checked })}
+                      className="accent-kisahomi-forest"
+                    />
+                    <KeyRound className="h-3.5 w-3.5 text-kisahomi-leaf" />
+                    Issue Pre-Created Login Now (
+                    {siteForm.farmer_program_tier === 'member_farmer' ? 'Member2027@' : 'Outgrower2027@'})
+                  </label>
+                </div>
               )}
             </div>
 
@@ -556,8 +867,8 @@ export default function OpsSitesPage() {
                 onChange={(e) => setSiteForm({ ...siteForm, owner_block: e.target.value })}
                 className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
               >
-                <option value="outgrower">Outgrower Farm</option>
-                <option value="kisahomi_farm_sites">KISAHOMI Farm Site (Akachi)</option>
+                <option value="outgrower">Member Farm Block</option>
+                <option value="kisahomi_farm_sites">KISAHOMI Outgrower / Akachi Block</option>
                 <option value="kisahomi_hq">KISAHOMI HQ</option>
                 <option value="county_hub">County Hub</option>
                 <option value="distribution_hub">Distribution Hub</option>
@@ -659,14 +970,44 @@ export default function OpsSitesPage() {
           </form>
 
           <div className="kisahomi-card overflow-hidden p-6 lg:col-span-7">
-            <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              All Live Sites ({sites.length})
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+                All Live Sites ({filteredSites.length})
+              </h2>
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    ['all', 'All'],
+                    ['member_farmer', 'Member Farmers'],
+                    ['kisahomi_outgrower', 'Outgrowers'],
+                    ['institutional', 'Institutional'],
+                    ['hq_hub', 'HQ & Hubs'],
+                  ] as const
+                ).map(([key, label]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setSiteFilter(key)}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                      siteFilter === key
+                        ? 'bg-kisahomi-forest text-white'
+                        : 'bg-kisahomi-cream text-kisahomi-forest hover:bg-kisahomi-sand'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="mt-4 space-y-2.5">
-              {sites.map((s) => {
+              {filteredSites.map((s) => {
                 const siteHands = farmHands.filter((fh) => fh.site_code === s.code);
                 const isAddingHere = addingHandForSite === s.code;
                 const isBeingEdited = editingSiteId === s.id;
+                const siteTier = inferSiteTier(s);
+                const isInst = Boolean(s.is_institutional || s.site_type === 'institutional_school');
+
                 return (
                   <div
                     key={s.id}
@@ -678,15 +1019,24 @@ export default function OpsSitesPage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
-                        <p className="font-semibold text-kisahomi-forest">
-                          {s.name}{' '}
-                          <span className="font-mono text-[11px] font-normal text-kisahomi-muted">
-                            ({s.code})
-                          </span>
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="font-semibold text-kisahomi-forest">
+                            {s.name}{' '}
+                            <span className="font-mono text-[11px] font-normal text-kisahomi-muted">
+                              ({s.code})
+                            </span>
+                          </p>
+                          {tierBadge(siteTier)}
+                          {isInst && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-900">
+                              <GraduationCap className="h-3 w-3" /> Institutional
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-kisahomi-muted">
                           {s.locality}, {s.sub_county} ({s.counties?.name || 'Kenya'}) &bull; Manager:{' '}
                           <strong>{s.farm_manager_name}</strong>
+                          {canSeePrivate && s.owner_email ? ` • Owner: ${s.owner_email}` : ''}
                         </p>
                       </div>
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -814,7 +1164,7 @@ export default function OpsSitesPage() {
                           <button
                             type="button"
                             disabled={saving}
-                            onClick={() => handleAddFarmHand(s.code, s.name)}
+                            onClick={() => handleAddFarmHand(s.code, s.name, s.owner_email)}
                             className="rounded-lg bg-kisahomi-forest px-3 py-1.5 font-bold text-white"
                           >
                             {saving ? 'Saving...' : 'Save Farm Hand'}
@@ -828,7 +1178,9 @@ export default function OpsSitesPage() {
             </div>
           </div>
         </div>
-      ) : (
+      )}
+
+      {tab === 'outgrowers' && (
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleSaveFarmer}
@@ -840,11 +1192,11 @@ export default function OpsSitesPage() {
               <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
                 {editingFarmerId ? (
                   <>
-                    <Edit3 className="h-5 w-5 text-kisahomi-leaf" /> Edit Outgrower Farmer
+                    <Edit3 className="h-5 w-5 text-kisahomi-leaf" /> Edit Farmer Profile
                   </>
                 ) : (
                   <>
-                    <UserPlus className="h-5 w-5 text-kisahomi-leaf" /> Register Outgrower Farmer
+                    <UserPlus className="h-5 w-5 text-kisahomi-leaf" /> Onboard Outgrower or Member Farmer
                   </>
                 )}
               </h2>
@@ -859,10 +1211,44 @@ export default function OpsSitesPage() {
               )}
             </div>
 
+            <div className="space-y-2 rounded-xl border border-kisahomi-forest/15 bg-kisahomi-cream/70 p-3">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                Program Tier
+              </label>
+              <select
+                value={farmerForm.farmer_program_tier}
+                onChange={(e) =>
+                  setFarmerForm({
+                    ...farmerForm,
+                    farmer_program_tier: e.target.value as 'member_farmer' | 'kisahomi_outgrower',
+                  })
+                }
+                className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold text-kisahomi-forest"
+              >
+                <option value="kisahomi_outgrower">
+                  KISAHOMI Outgrower (Admin-Issued Login Only)
+                </option>
+                <option value="member_farmer">
+                  KISAHOMI Member Farmer (Full Program)
+                </option>
+              </select>
+
+              <label className="flex items-center gap-2 text-xs font-semibold text-indigo-900">
+                <input
+                  type="checkbox"
+                  checked={farmerForm.is_institutional}
+                  onChange={(e) => setFarmerForm({ ...farmerForm, is_institutional: e.target.checked })}
+                  className="accent-indigo-700"
+                />
+                <GraduationCap className="h-3.5 w-3.5 text-indigo-700" />
+                Also tag as Institutional Farming (School / CBO)
+              </label>
+            </div>
+
             <input
               type="text"
               required
-              placeholder="Farmer Full Name"
+              placeholder="Farmer or Institution Full Name"
               value={farmerForm.full_name}
               onChange={(e) => setFarmerForm({ ...farmerForm, full_name: e.target.value })}
               className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
@@ -884,6 +1270,25 @@ export default function OpsSitesPage() {
                 className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
               />
             </div>
+            <input
+              type="email"
+              placeholder="Email (required if issuing pre-created login)"
+              value={farmerForm.email}
+              onChange={(e) => setFarmerForm({ ...farmerForm, email: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+            />
+            <label className="flex items-center gap-2 text-xs font-semibold text-kisahomi-forest">
+              <input
+                type="checkbox"
+                checked={farmerForm.provision_login}
+                onChange={(e) => setFarmerForm({ ...farmerForm, provision_login: e.target.checked })}
+                className="accent-kisahomi-forest"
+              />
+              <KeyRound className="h-3.5 w-3.5 text-kisahomi-leaf" />
+              Issue Pre-Created App Login (
+              {farmerForm.farmer_program_tier === 'member_farmer' ? 'Member2027@' : 'Outgrower2027@'})
+            </label>
+
             <div className="grid grid-cols-2 gap-3">
               <select
                 value={farmerForm.site_code}
@@ -908,7 +1313,7 @@ export default function OpsSitesPage() {
             </div>
             <input
               type="text"
-              placeholder="Focus Crops (comma separated)"
+              placeholder="Focus Crops (comma separated, e.g. Hibiscus, Moringa)"
               value={farmerForm.focus_crops}
               onChange={(e) => setFarmerForm({ ...farmerForm, focus_crops: e.target.value })}
               className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
@@ -919,7 +1324,9 @@ export default function OpsSitesPage() {
                   ? 'Saving...'
                   : editingFarmerId
                     ? 'Save Farmer Changes'
-                    : 'Register Outgrower'}
+                    : farmerForm.farmer_program_tier === 'member_farmer'
+                      ? 'Onboard Member Farmer'
+                      : 'Onboard KISAHOMI Outgrower'}
               </button>
               {editingFarmerId && (
                 <button
@@ -935,17 +1342,17 @@ export default function OpsSitesPage() {
 
           <div className="kisahomi-card p-6 lg:col-span-7">
             <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
-              Outgrower Farmer Directory ({outgrowers.length})
+              Registered Farmers Directory ({outgrowers.length})
             </h2>
             <div className="mt-4 space-y-2.5">
               {outgrowers.length === 0 ? (
                 <p className="text-xs text-kisahomi-muted">
-                  No individual outgrower farmer profiles added yet. Use the form on the left to
-                  register farmers under any site or county hub.
+                  No individual farmer profiles added yet. Use the form on the left to onboard KISAHOMI Outgrowers (e.g. farmers supplied Hibiscus or Moringa seedlings from WPF) or Member Farmers.
                 </p>
               ) : (
                 outgrowers.map((o) => {
                   const isBeingEdited = editingFarmerId === o.id;
+                  const tier = o.farmer_program_tier || 'kisahomi_outgrower';
                   return (
                     <div
                       key={o.id}
@@ -956,15 +1363,28 @@ export default function OpsSitesPage() {
                       }`}
                     >
                       <div>
-                        <p className="font-semibold text-kisahomi-forest">
-                          {o.full_name}{' '}
-                          <span className="font-mono text-xs text-kisahomi-muted">
-                            ({o.farmer_code})
-                          </span>
-                        </p>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <p className="font-semibold text-kisahomi-forest">
+                            {o.full_name}{' '}
+                            <span className="font-mono text-xs text-kisahomi-muted">
+                              ({o.farmer_code})
+                            </span>
+                          </p>
+                          {tierBadge(tier)}
+                          {o.is_institutional && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-bold text-indigo-900">
+                              <GraduationCap className="h-3 w-3" /> Institutional
+                            </span>
+                          )}
+                          {o.login_provisioned && (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                              <KeyRound className="h-3 w-3" /> Login Issued
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-kisahomi-muted">
-                          {o.sites?.name || 'Network'} &bull; {o.phone || 'No phone'} &bull;{' '}
-                          {(o.focus_crops || []).join(', ')}
+                          {o.sites?.name || 'Network'} &bull; {o.phone || 'No phone'}
+                          {o.email ? ` • ${o.email}` : ''} &bull; {(o.focus_crops || []).join(', ')}
                         </p>
                       </div>
                       <div className="flex items-center gap-1.5">
@@ -984,7 +1404,7 @@ export default function OpsSitesPage() {
                               type="button"
                               onClick={() => handleDeleteFarmer(o)}
                               className="rounded-full bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
-                              title="Remove outgrower farmer"
+                              title="Remove farmer"
                               aria-label={`Remove ${o.full_name}`}
                             >
                               <Trash2 className="h-3.5 w-3.5" />
@@ -995,6 +1415,210 @@ export default function OpsSitesPage() {
                     </div>
                   );
                 })
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'seedlings' && (
+        <div className="grid gap-6 lg:grid-cols-12">
+          <form onSubmit={handleSaveSeedlingDispatch} className="kisahomi-card space-y-3 p-6 lg:col-span-5">
+            <h2 className="flex items-center gap-2 font-serif text-lg font-bold text-kisahomi-forest">
+              <PackageCheck className="h-5 w-5 text-kisahomi-leaf" /> Log Seedling Supply (WPF → Outgrowers)
+            </h2>
+            <p className="text-xs text-kisahomi-muted">
+              Record Hibiscus, Moringa, or other seedlings supplied from WPF or Orango&apos;s nursery. Once opening nursery stock is entered in Inventory, dispatches auto-deduct automatically.
+            </p>
+
+            <div>
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                Source Nursery / Seed Centre
+              </label>
+              <select
+                value={seedlingForm.source_site_code}
+                onChange={(e) => setSeedlingForm({ ...seedlingForm, source_site_code: e.target.value })}
+                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold"
+              >
+                <option value="KSH-AK-WPF">WPF Seed &amp; Seedling Centre (KSH-AK-WPF)</option>
+                <option value="KSH-AK-ORANGO">Orango&apos;s Farm Nursery (KSH-AK-ORANGO)</option>
+                <option value="KSH-AGG-SYA">KISAHOMI HQ Nursery (KSH-AGG-SYA)</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                  Recipient Program
+                </label>
+                <select
+                  value={seedlingForm.recipient_tier}
+                  onChange={(e) =>
+                    setSeedlingForm({
+                      ...seedlingForm,
+                      recipient_tier: e.target.value as 'member_farmer' | 'kisahomi_outgrower',
+                    })
+                  }
+                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+                >
+                  <option value="kisahomi_outgrower">KISAHOMI Outgrower</option>
+                  <option value="member_farmer">Member Farmer</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest">
+                  Quick-Pick Existing Site
+                </label>
+                <select
+                  value={seedlingForm.recipient_site_code}
+                  onChange={(e) => {
+                    const code = e.target.value;
+                    const matched = sites.find((s) => s.code === code);
+                    setSeedlingForm({
+                      ...seedlingForm,
+                      recipient_site_code: code,
+                      recipient_name: matched ? matched.name : seedlingForm.recipient_name,
+                      recipient_tier:
+                        matched && inferSiteTier(matched) === 'member_farmer'
+                          ? 'member_farmer'
+                          : 'kisahomi_outgrower',
+                    });
+                  }}
+                  className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+                >
+                  <option value="">-- Type Custom Farmer --</option>
+                  {sites.map((s) => (
+                    <option key={s.code} value={s.code}>
+                      {s.name} ({s.code})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              required
+              placeholder="Recipient Farmer / Farm / School Name *"
+              value={seedlingForm.recipient_name}
+              onChange={(e) => setSeedlingForm({ ...seedlingForm, recipient_name: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+            />
+
+            <div>
+              <div className="mb-1.5 flex flex-wrap gap-1">
+                {QUICK_SEEDLING_CROPS.map((crop) => (
+                  <button
+                    key={crop}
+                    type="button"
+                    onClick={() => setSeedlingForm({ ...seedlingForm, crop_name: crop })}
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                      seedlingForm.crop_name === crop
+                        ? 'bg-kisahomi-forest text-white'
+                        : 'bg-kisahomi-cream text-kisahomi-forest'
+                    }`}
+                  >
+                    {crop}
+                  </button>
+                ))}
+              </div>
+              <input
+                type="text"
+                required
+                placeholder="Seedling Crop (e.g. Hibiscus, Moringa)"
+                value={seedlingForm.crop_name}
+                onChange={(e) => setSeedlingForm({ ...seedlingForm, crop_name: e.target.value })}
+                className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                type="number"
+                min="1"
+                required
+                placeholder="Quantity (seedlings)"
+                value={seedlingForm.quantity}
+                onChange={(e) => setSeedlingForm({ ...seedlingForm, quantity: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+              />
+              <input
+                type="date"
+                value={seedlingForm.dispatch_date}
+                onChange={(e) => setSeedlingForm({ ...seedlingForm, dispatch_date: e.target.value })}
+                className="rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-sm"
+              />
+            </div>
+
+            <textarea
+              rows={2}
+              placeholder="Notes (optional — e.g. batch number, delivery condition, repayment terms)"
+              value={seedlingForm.notes}
+              onChange={(e) => setSeedlingForm({ ...seedlingForm, notes: e.target.value })}
+              className="w-full rounded-xl border border-kisahomi-forest/20 px-3 py-2 text-xs"
+            />
+
+            <button type="submit" disabled={saving} className="kisahomi-btn-primary w-full">
+              {saving ? 'Recording...' : 'Record Seedling Supply'}
+            </button>
+          </form>
+
+          <div className="kisahomi-card p-6 lg:col-span-7">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+                Seedling Supply Ledger ({seedlingDispatches.length})
+              </h2>
+              <span className="rounded-full bg-kisahomi-leaf/15 px-3 py-1 text-xs font-bold text-kisahomi-forest">
+                {totalSeedlingsDispatched.toLocaleString()} total seedlings supplied
+              </span>
+            </div>
+
+            <div className="mt-4 space-y-2.5">
+              {seedlingDispatches.length === 0 ? (
+                <p className="text-xs text-kisahomi-muted">
+                  No seedling dispatches logged yet. Use the form on the left to record Hibiscus and Moringa seedlings already supplied from WPF to outgrowers.
+                </p>
+              ) : (
+                seedlingDispatches.map((row) => (
+                  <div
+                    key={row.id}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-kisahomi-cream px-4 py-3 text-sm"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <p className="font-semibold text-kisahomi-forest">
+                          {row.recipient_name}
+                          {row.recipient_site_code ? (
+                            <span className="ml-1 font-mono text-[11px] font-normal text-kisahomi-muted">
+                              ({row.recipient_site_code})
+                            </span>
+                          ) : null}
+                        </p>
+                        {tierBadge(row.recipient_tier)}
+                      </div>
+                      <p className="text-xs text-kisahomi-muted">
+                        From <strong>{row.source_site_code}</strong> &bull; {row.dispatch_date}
+                        {row.notes ? ` • ${row.notes}` : ''}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-lg bg-white px-3 py-1 text-xs font-bold text-kisahomi-forest">
+                        {Number(row.quantity).toLocaleString()} {row.crop_name}
+                      </span>
+                      {canSeePrivate && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSeedlingDispatch(row)}
+                          className="rounded-full bg-red-50 p-1.5 text-red-700 hover:bg-red-100"
+                          title="Delete dispatch"
+                          aria-label={`Delete dispatch to ${row.recipient_name}`}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))
               )}
             </div>
           </div>

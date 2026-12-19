@@ -5,7 +5,18 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { performFullSignOut } from '@/lib/signout';
-import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, Eye, Download } from 'lucide-react';
+import {
+  ShoppingBag,
+  LogOut,
+  LayoutDashboard,
+  Printer,
+  User,
+  FileText,
+  Eye,
+  Download,
+  UserPlus,
+  X,
+} from 'lucide-react';
 import DocumentViewerModal from '@/components/DocumentViewerModal';
 import NoticeBoardCalendar from '@/components/NoticeBoardCalendar';
 import FarmerJourneyExpenseSection from '@/components/FarmerJourneyExpenseSection';
@@ -26,6 +37,13 @@ interface CustomerProfile {
   business_name: string | null;
   phone: string;
   delivery_county: string | null;
+}
+
+function formatTierLabel(tier?: string | null) {
+  if (!tier) return 'Consumer';
+  if (tier === 'outgrower') return 'KISAHOMI Member Farmer';
+  if (tier === 'outgrower_supply') return 'KISAHOMI Outgrower';
+  return tier.replace(/_/g, ' ');
 }
 
 export default function BuyerAccountPage() {
@@ -70,6 +88,20 @@ export default function BuyerAccountPage() {
     role_title: string;
     status: 'active' | 'deactivated';
   }>>([]);
+  const [ownedSites, setOwnedSites] = useState<string[]>([]);
+  const [ownedSiteDetails, setOwnedSiteDetails] = useState<Array<{ code: string; name: string }>>([]);
+  const [showAddHandForm, setShowAddHandForm] = useState(false);
+  const [savingHand, setSavingHand] = useState(false);
+  const [handNotice, setHandNotice] = useState<string | null>(null);
+  const [handErr, setHandErr] = useState<string | null>(null);
+  const [newHandForm, setNewHandForm] = useState({
+    site_code: '',
+    full_name: '',
+    phone: '',
+    email: '',
+    role_title: 'Farm Hand',
+    provision_login: false,
+  });
   const [farmDailyLogs, setFarmDailyLogs] = useState<Array<{
     id: string;
     site_name: string;
@@ -92,31 +124,47 @@ export default function BuyerAccountPage() {
     created_at: string;
   }>>([]);
 
+  async function refreshFarmHands() {
+    try {
+      const r = await fetch('/api/v1/ops/farm-hands');
+      if (!r.ok) return;
+      const d = await r.json();
+      if (d?.farmHands) setMyFarmHands(d.farmHands);
+      if (Array.isArray(d?.ownedSites)) {
+        setOwnedSites(d.ownedSites);
+        setNewHandForm((prev) => ({
+          ...prev,
+          site_code: prev.site_code || d.ownedSites[0] || '',
+        }));
+      }
+      if (Array.isArray(d?.ownedSiteDetails)) {
+        setOwnedSiteDetails(d.ownedSiteDetails);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
   useEffect(() => {
     async function loadAccount() {
       if (!isSupabaseConfigured()) {
         fetch('/api/v1/account/confirm-payout')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
-        .catch(() => {});
-      fetch('/api/v1/ops/documents?scope=mine')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
-        .catch(() => {});
-      fetch('/api/v1/account/farm-alerts')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (d?.issues) setFarmAlerts(d.issues);
-          if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
-        })
-        .catch(() => {});
-      fetch('/api/v1/ops/farm-hands')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (d?.farmHands) setMyFarmHands(d.farmHands);
-        })
-        .catch(() => {});
-      setLoading(false);
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d?.payouts) setPayouts(d.payouts); })
+          .catch(() => {});
+        fetch('/api/v1/ops/documents?scope=mine')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => { if (d?.documents) setFarmerDocs(d.documents); })
+          .catch(() => {});
+        fetch('/api/v1/account/farm-alerts')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (d?.issues) setFarmAlerts(d.issues);
+            if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
+          })
+          .catch(() => {});
+        refreshFarmHands();
+        setLoading(false);
         return;
       }
       const supabase = createClient();
@@ -163,18 +211,12 @@ export default function BuyerAccountPage() {
           if (d?.dailyLogs) setFarmDailyLogs(d.dailyLogs);
         })
         .catch(() => {});
-      fetch('/api/v1/ops/farm-hands')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          if (d?.farmHands) setMyFarmHands(d.farmHands);
-        })
-        .catch(() => {});
+      refreshFarmHands();
       setLoading(false);
     }
 
     loadAccount();
   }, [router]);
-
 
   async function handleConfirmPayout(payoutId: string) {
     setPayoutMsg(null);
@@ -202,7 +244,62 @@ export default function BuyerAccountPage() {
     }
   }
 
+  async function handleOwnerAddFarmHand(e: React.FormEvent) {
+    e.preventDefault();
+    setHandNotice(null);
+    setHandErr(null);
+    const targetCode = newHandForm.site_code || ownedSites[0] || '';
+    if (!targetCode) {
+      setHandErr('Your farm site is not yet linked to your account. Contact KISAHOMI Admin.');
+      return;
+    }
+    if (!newHandForm.full_name.trim()) {
+      setHandErr('Please enter the farm hand full name.');
+      return;
+    }
+
+    setSavingHand(true);
+    const matchedSite = ownedSiteDetails.find((s) => s.code === targetCode);
+    const res = await fetch('/api/v1/ops/farm-hands', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        site_code: targetCode,
+        site_name: matchedSite?.name || targetCode,
+        full_name: newHandForm.full_name.trim(),
+        phone: newHandForm.phone.trim() || null,
+        email: newHandForm.email.trim() || null,
+        role_title: newHandForm.role_title.trim() || 'Farm Hand',
+        provision_login: newHandForm.provision_login && Boolean(newHandForm.email.trim()),
+      }),
+    });
+    const d = await res.json().catch(() => ({}));
+    setSavingHand(false);
+
+    if (!res.ok) {
+      setHandErr(d.error || 'Could not add farm hand.');
+      return;
+    }
+
+    const pwdNote = d.provisionedPassword
+      ? ` — App Login created: ${newHandForm.email.trim()} / Temp Password: ${d.provisionedPassword}`
+      : '';
+    setHandNotice(`Added farm hand "${newHandForm.full_name.trim()}" to your farm.${pwdNote}`);
+    setNewHandForm({
+      site_code: targetCode,
+      full_name: '',
+      phone: '',
+      email: '',
+      role_title: 'Farm Hand',
+      provision_login: false,
+    });
+    setShowAddHandForm(false);
+    refreshFarmHands();
+  }
+
   async function handleOwnerToggleFarmHand(id: string, currentStatus: 'active' | 'deactivated') {
+    setHandNotice(null);
+    setHandErr(null);
     const nextStatus = currentStatus === 'active' ? 'deactivated' : 'active';
     const res = await fetch('/api/v1/ops/farm-hands', {
       method: 'PATCH',
@@ -216,15 +313,24 @@ export default function BuyerAccountPage() {
 
   async function handleOwnerRemoveFarmHand(id: string, name: string) {
     if (!confirm(`Remove farm hand ${name} from your farm?`)) return;
+    setHandNotice(null);
+    setHandErr(null);
     const res = await fetch(`/api/v1/ops/farm-hands?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
     if (res.ok) {
       setMyFarmHands((prev) => prev.filter((fh) => fh.id !== id));
+      setHandNotice(`Removed farm hand ${name} from your farm.`);
     }
   }
 
   async function handleSignOut() {
     await performFullSignOut('/login?signed_out=1');
   }
+
+  const isFarmerPortalUser =
+    ownedSites.length > 0 ||
+    myFarmHands.length > 0 ||
+    customer?.tier === 'outgrower' ||
+    customer?.tier === 'outgrower_supply';
 
   if (loading) {
     return (
@@ -269,7 +375,7 @@ export default function BuyerAccountPage() {
             <User className="h-4 w-4 text-kisahomi-leaf" /> Account Tier
           </div>
           <p className="mt-2 font-serif text-2xl font-bold capitalize text-kisahomi-forest">
-            {customer?.tier || 'Consumer'}
+            {formatTierLabel(customer?.tier)}
           </p>
           {customer?.business_name && (
             <p className="mt-1 text-xs text-kisahomi-muted">{customer.business_name}</p>
@@ -296,10 +402,10 @@ export default function BuyerAccountPage() {
         </div>
       </div>
 
-
-
-      {/* Common Notice Board & Internal Calendar (STRICTLY Member Farmers & Staff Only) */}
-      {(isStaff || customer?.tier === 'outgrower') && <NoticeBoardCalendar compact />}
+      {/* Common Notice Board & Internal Calendar (STRICTLY Member Farmers, Outgrowers & Staff Only) */}
+      {(isStaff || customer?.tier === 'outgrower' || customer?.tier === 'outgrower_supply') && (
+        <NoticeBoardCalendar compact />
+      )}
 
       {/* Private Farm Owner Alerts & Daily Activity Photo Logs (Specific Farm Owner & Management Only) */}
       {(farmAlerts.length > 0 || farmDailyLogs.length > 0) && (
@@ -339,7 +445,7 @@ export default function BuyerAccountPage() {
           {farmDailyLogs.length > 0 && (
             <div className="grid gap-3 sm:grid-cols-2">
               {farmDailyLogs.map((dl) => (
-                <div key={dl.id} className="kisahomi-card p-4 text-xs space-y-2">
+                <div key={dl.id} className="kisahomi-card space-y-2 p-4 text-xs">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-bold text-kisahomi-forest">{dl.log_date} • {dl.worker_name}</span>
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${dl.status === 'closed' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`}>
@@ -364,53 +470,160 @@ export default function BuyerAccountPage() {
         </section>
       )}
 
-      {/* My Farm Hands (Farm Owner can deactivate or remove anytime) */}
-      {myFarmHands.length > 0 && (
+      {/* My Farm Hands (Farm Owner can add, deactivate, or remove anytime) */}
+      {isFarmerPortalUser && (
         <section className="mt-10 space-y-3">
-          <div>
-            <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
-              My Farm Hands
-            </h2>
-            <p className="mt-1 text-xs text-kisahomi-muted">
-              Manage farm hands assigned to your farm. You or KISAHOMI Admin can deactivate or remove a farm hand at any time.
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-serif text-2xl font-bold text-kisahomi-forest">
+                My Farm Hands
+              </h2>
+              <p className="mt-1 text-xs text-kisahomi-muted">
+                Add, deactivate, or remove farm hands assigned to your farm at any time.
+              </p>
+            </div>
+            {ownedSites.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setHandNotice(null);
+                  setHandErr(null);
+                  setShowAddHandForm((v) => !v);
+                }}
+                className="kisahomi-btn-primary text-xs"
+              >
+                {showAddHandForm ? (
+                  <>
+                    <X className="h-3.5 w-3.5" /> Close Form
+                  </>
+                ) : (
+                  <>
+                    <UserPlus className="h-3.5 w-3.5" /> + Add Farm Hand
+                  </>
+                )}
+              </button>
+            )}
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {myFarmHands.map((fh) => (
-              <div key={fh.id} className="kisahomi-card flex items-center justify-between gap-3 p-4 text-xs">
-                <div>
-                  <p className="font-serif text-base font-bold text-kisahomi-forest">{fh.full_name}</p>
-                  <p className="text-kisahomi-muted">
-                    {fh.site_name} • {fh.role_title}
-                    {fh.phone ? ` • ${fh.phone}` : ''}
-                  </p>
-                  <span
-                    className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
-                      fh.status === 'active' ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-800'
-                    }`}
+
+          {handNotice && (
+            <div className="rounded-xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-3 text-xs font-semibold text-kisahomi-forest">
+              {handNotice}
+            </div>
+          )}
+          {handErr && (
+            <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-semibold text-red-700">
+              {handErr}
+            </div>
+          )}
+
+          {showAddHandForm && (
+            <form
+              onSubmit={handleOwnerAddFarmHand}
+              className="kisahomi-card space-y-3 border-kisahomi-leaf/30 bg-kisahomi-cream/40 p-5 text-xs"
+            >
+              <p className="font-serif text-base font-bold text-kisahomi-forest">
+                Add a New Farm Hand to Your Farm
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {ownedSites.length > 1 && (
+                  <select
+                    value={newHandForm.site_code}
+                    onChange={(e) => setNewHandForm({ ...newHandForm, site_code: e.target.value })}
+                    className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
                   >
-                    {fh.status}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => handleOwnerToggleFarmHand(fh.id, fh.status)}
-                    className="rounded-lg bg-amber-100 px-3 py-1 font-bold text-amber-900"
-                  >
-                    {fh.status === 'active' ? 'Deactivate' : 'Reactivate'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleOwnerRemoveFarmHand(fh.id, fh.full_name)}
-                    className="rounded-lg bg-red-50 px-3 py-1 font-bold text-red-700"
-                  >
-                    Remove
-                  </button>
-                </div>
+                    {ownedSites.map((code) => {
+                      const matched = ownedSiteDetails.find((s) => s.code === code);
+                      return (
+                        <option key={code} value={code}>
+                          {matched ? `${matched.name} (${code})` : code}
+                        </option>
+                      );
+                    })}
+                  </select>
+                )}
+                <input
+                  type="text"
+                  required
+                  placeholder="Farm Hand Full Name *"
+                  value={newHandForm.full_name}
+                  onChange={(e) => setNewHandForm({ ...newHandForm, full_name: e.target.value })}
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone (+254...)"
+                  value={newHandForm.phone}
+                  onChange={(e) => setNewHandForm({ ...newHandForm, phone: e.target.value })}
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+                />
+                <input
+                  type="email"
+                  placeholder="Email (optional — for app login)"
+                  value={newHandForm.email}
+                  onChange={(e) => setNewHandForm({ ...newHandForm, email: e.target.value })}
+                  className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs"
+                />
               </div>
-            ))}
-          </div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-kisahomi-forest">
+                  <input
+                    type="checkbox"
+                    checked={newHandForm.provision_login}
+                    onChange={(e) => setNewHandForm({ ...newHandForm, provision_login: e.target.checked })}
+                    className="accent-kisahomi-forest"
+                  />
+                  Create App Login for this farm hand (Temp Password: FarmHand2027@)
+                </label>
+                <button type="submit" disabled={savingHand} className="kisahomi-btn-primary text-xs">
+                  {savingHand ? 'Saving...' : 'Save Farm Hand'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {myFarmHands.length === 0 ? (
+            <div className="kisahomi-card p-5 text-xs text-kisahomi-muted">
+              No farm hands added yet. Click <strong>+ Add Farm Hand</strong> above to register your farm worker or supervisor.
+            </div>
+          ) : (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {myFarmHands.map((fh) => (
+                <div key={fh.id} className="kisahomi-card flex items-center justify-between gap-3 p-4 text-xs">
+                  <div>
+                    <p className="font-serif text-base font-bold text-kisahomi-forest">{fh.full_name}</p>
+                    <p className="text-kisahomi-muted">
+                      {fh.site_name} • {fh.role_title}
+                      {fh.phone ? ` • ${fh.phone}` : ''}
+                      {fh.email ? ` • ${fh.email}` : ''}
+                    </p>
+                    <span
+                      className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                        fh.status === 'active' ? 'bg-emerald-100 text-emerald-900' : 'bg-red-100 text-red-800'
+                      }`}
+                    >
+                      {fh.status}
+                    </span>
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => handleOwnerToggleFarmHand(fh.id, fh.status)}
+                      className="rounded-lg bg-amber-100 px-3 py-1 font-bold text-amber-900"
+                    >
+                      {fh.status === 'active' ? 'Deactivate' : 'Reactivate'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleOwnerRemoveFarmHand(fh.id, fh.full_name)}
+                      className="rounded-lg bg-red-50 px-3 py-1 font-bold text-red-700"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
       )}
 
@@ -610,7 +823,7 @@ export default function BuyerAccountPage() {
                       <td className="px-4 py-3 text-xs text-kisahomi-muted">
                         {new Date(o.created_at).toLocaleDateString()}
                       </td>
-                      <td className="px-4 py-3 capitalize">{o.buyer_tier_snapshot}</td>
+                      <td className="px-4 py-3 capitalize">{formatTierLabel(o.buyer_tier_snapshot)}</td>
                       <td className="px-4 py-3 text-xs uppercase text-kisahomi-muted">
                         {o.payment_method.replace('_', ' ')}
                       </td>

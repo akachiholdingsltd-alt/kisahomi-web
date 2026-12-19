@@ -137,7 +137,7 @@ export default function SignUpPage() {
         if (!res.ok) throw new Error(data.error || 'Application could not be submitted.');
 
         setSuccessMsg(
-          `Your Outgrower Application for ${form.village}, ${form.sub_county} (${form.outgrower_county} County) has been received for ID & village verification. Our Operations team will vet your details and contact you once approved.`
+          `Your KISAHOMI Member Farmer Application for ${form.village}, ${form.sub_county} (${form.outgrower_county} County) has been received for ID & village verification. Our Operations team will vet your details and contact you once approved.`
         );
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Could not submit application.');
@@ -214,7 +214,7 @@ export default function SignUpPage() {
             Join KISAHOMI
           </h1>
           <p className="mt-1 text-xs text-kisahomi-muted">
-            Buyers welcome from all 47 Counties of Kenya &bull; Outgrower farmers geo-locked to
+            Buyers welcome from all 47 Counties of Kenya &bull; Member Farmers geo-locked to
             Siaya, Kisumu, Homa Bay &amp; Migori.
           </p>
         </div>
@@ -242,7 +242,7 @@ export default function SignUpPage() {
                   { id: 'consumer', label: 'Consumer' },
                   { id: 'retailer', label: 'Retailer' },
                   { id: 'wholesaler', label: 'Wholesaler' },
-                  { id: 'outgrower', label: 'Outgrower Farmer' },
+                  { id: 'outgrower', label: 'Member Farmer' },
                 ] as { id: AccountMode; label: string }[]
               ).map((m) => (
                 <button
@@ -307,12 +307,12 @@ export default function SignUpPage() {
                 <div className="rounded-2xl border border-kisahomi-gold/40 bg-kisahomi-sand/60 p-4 text-xs text-kisahomi-forest">
                   <p className="flex items-center gap-1.5 font-bold">
                     <ShieldCheck className="h-4 w-4 text-kisahomi-leaf" />
-                    Geo-Locked Four-County Outgrower Vetting
+                    KISAHOMI Member Farmer Application (4-County Vetting)
                   </p>
                   <p className="mt-1 text-kisahomi-muted">
                     Only farms located in <strong>Siaya, Kisumu, Homa Bay, or Migori</strong>{' '}
                     qualify. Our Operations team verifies your National ID / Passport, village, and
-                    farm GPS before approval.
+                    farm GPS before approval. Note: KISAHOMI Outgrower supply accounts cannot self-register — their logins are pre-created by KISAHOMI Admin.
                   </p>
                 </div>
               )}
@@ -528,7 +528,7 @@ export default function SignUpPage() {
                 {loading
                   ? 'Submitting...'
                   : accountMode === 'outgrower'
-                  ? 'Submit Outgrower Application for Vetting'
+                  ? 'Submit Member Farmer Application'
                   : `Create ${accountMode.charAt(0).toUpperCase() + accountMode.slice(1)} Account`}
               </button>
             </form>
