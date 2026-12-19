@@ -13,11 +13,11 @@ export function proxiedImage(url?: string | null): string {
 
 export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
   "KSH-PRD-HIB-500": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Hibiscus_sabdariffa_dried.jpg/960px-Hibiscus_sabdariffa_dried.jpg",
+    "url": "/shop/organic-dried-hibiscus.webp",
     "credit": "KISAHOMI Organic Botanicals"
   },
   "KSH-PRD-MOR-500": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Moringa_leaves_powder.jpg/960px-Moringa_leaves_powder.jpg",
+    "url": "/shop/moringa-leaf-powder.webp",
     "credit": "KISAHOMI Organic Superfoods"
   },
   "KSH-PRD-LEM-250": {
@@ -29,7 +29,7 @@ export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-CAS": {
-    "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Cassava_flour_-_making_dough_in_mortar.jpg",
+    "url": "/shop/organic-cassava-flour.webp",
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-SWP": {
@@ -49,7 +49,7 @@ export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
     "credit": "KISAHOMI Organic Greens"
   },
   "KSH-INP-FERT-25": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sifted_vermicompost_vermicast.png/960px-Sifted_vermicompost_vermicast.png",
+    "url": "/shop/vermicompost-organic-fertilizer.webp",
     "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-INP-FOL-1L": {

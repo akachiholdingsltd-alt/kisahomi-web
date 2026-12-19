@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogProduct } from '@/lib/fallback-data';
 import { SHOP_PRODUCT_MEDIA, proxiedImage } from '@/lib/shop-media';
+import { SEEDLING_AGRONOMY, SEEDLING_AGRONOMY_LIST } from '@/lib/seedling-agronomy';
 import { KENYA_47_COUNTIES } from '@/lib/kenya-counties';
 import SafeMediaImage from '@/components/SafeMediaImage';
 import HumanCheck, { type HumanCheckValue } from '@/components/HumanCheck';
@@ -16,6 +17,8 @@ import {
   Trash2,
   CheckCircle2,
   X,
+  Sprout,
+  BookOpen,
 } from 'lucide-react';
 
 type BuyerTier = 'consumer' | 'retailer' | 'wholesaler';
@@ -33,6 +36,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [calcAcres, setCalcAcres] = useState(0.5);
+  const [selectedSeedlingSku, setSelectedSeedlingSku] = useState<string>('KSH-SDL-HIB');
   const [memberDiscount, setMemberDiscount] = useState<{
     isInternalMember: boolean;
     memberLabel?: string;
@@ -196,10 +200,65 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
     }
   }
 
-  const calcVermicompostBags = Math.ceil(calcAcres * 8);
-  const calcFoliarLitres = +(calcAcres * 2).toFixed(1);
-  const calcNeemLitres = +(calcAcres * 1.5).toFixed(1);
-  const calcHibiscusSeedlings = Math.round(calcAcres * 4000);
+  const activeSeedlingSpec =
+    SEEDLING_AGRONOMY[selectedSeedlingSku] || SEEDLING_AGRONOMY['KSH-SDL-HIB'];
+  const calcSeedlingCount = Math.max(1, Math.round(calcAcres * activeSeedlingSpec.perAcre));
+  const calcVermicompostBags = Math.max(
+    1,
+    Math.ceil(calcAcres * activeSeedlingSpec.vermicompostBagsPerAcre)
+  );
+  const calcFoliarLitres = Math.max(
+    0.5,
+    +(calcAcres * activeSeedlingSpec.foliarLitresPerAcre).toFixed(1)
+  );
+  const calcNeemLitres = Math.max(
+    0.5,
+    +(calcAcres * activeSeedlingSpec.neemLitresPerAcre).toFixed(1)
+  );
+  const calcFoliarBottles = Math.max(1, Math.ceil(calcFoliarLitres));
+  const calcNeemBottles = Math.max(1, Math.ceil(calcNeemLitres));
+
+  const matchedSeedlingProduct = products.find((p) => p.sku === activeSeedlingSpec.sku);
+  const matchedVermiProduct = products.find((p) => p.sku === 'KSH-INP-FERT-25');
+  const matchedFoliarProduct = products.find((p) => p.sku === 'KSH-INP-FOL-1L');
+  const matchedNeemProduct = products.find((p) => p.sku === 'KSH-INP-BIO-1L');
+
+  const kitSeedlingCost = matchedSeedlingProduct
+    ? getTierPrice(matchedSeedlingProduct, tier).price * calcSeedlingCount
+    : 0;
+  const kitVermiCost = matchedVermiProduct
+    ? getTierPrice(matchedVermiProduct, tier).price * calcVermicompostBags
+    : 0;
+  const kitFoliarCost = matchedFoliarProduct
+    ? getTierPrice(matchedFoliarProduct, tier).price * calcFoliarBottles
+    : 0;
+  const kitNeemCost = matchedNeemProduct
+    ? getTierPrice(matchedNeemProduct, tier).price * calcNeemBottles
+    : 0;
+  const kitTotalEstimatedKes = kitSeedlingCost + kitVermiCost + kitFoliarCost + kitNeemCost;
+
+  function addFullKitToCart() {
+    const itemsToAdd: Array<{ product: CatalogProduct | undefined; qty: number }> = [
+      { product: matchedSeedlingProduct, qty: calcSeedlingCount },
+      { product: matchedVermiProduct, qty: calcVermicompostBags },
+      { product: matchedFoliarProduct, qty: calcFoliarBottles },
+      { product: matchedNeemProduct, qty: calcNeemBottles },
+    ];
+    setCart((prev) => {
+      let next = [...prev];
+      for (const entry of itemsToAdd) {
+        if (!entry.product || entry.qty <= 0) continue;
+        const idx = next.findIndex((l) => l.product.id === entry.product!.id);
+        if (idx >= 0) {
+          next[idx] = { ...next[idx], qty: next[idx].qty + entry.qty };
+        } else {
+          next.push({ product: entry.product, qty: entry.qty });
+        }
+      }
+      return next;
+    });
+    setDrawerOpen(true);
+  }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
@@ -414,58 +473,233 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
 
       {/* Farm Kit Acreage Calculator */}
       <section className="mt-14 rounded-3xl border border-kisahomi-forest/15 bg-kisahomi-sand/60 p-6 sm:p-8">
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
               <Calculator className="h-4 w-4" />
-              Farm Input &amp; Seedling Estimator
+              All-Seedling Farm Input &amp; Planting Estimator
             </div>
             <h2 className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
               Plan Your Regenerative Farm Kit
             </h2>
+            <p className="mt-1 text-xs text-kisahomi-muted">
+              Choose any KISAHOMI seedling and set your acreage to calculate exact plant population,
+              organic fertilizer, foliar &amp; neem inputs, and a field planting guide.
+            </p>
           </div>
-          <div className="flex items-center gap-3">
-            <label htmlFor="acre-slider" className="text-sm font-semibold text-kisahomi-forest">
-              Acreage: {calcAcres} ac
-            </label>
-            <input
-              id="acre-slider"
-              type="range"
-              min="0.125"
-              max="5"
-              step="0.125"
-              value={calcAcres}
-              onChange={(e) => setCalcAcres(Number(e.target.value))}
-              className="w-40 accent-kisahomi-forest"
-            />
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div>
+              <label
+                htmlFor="kit-seedling-select"
+                className="block text-[11px] font-bold uppercase tracking-wider text-kisahomi-forest"
+              >
+                Select Seedling Crop
+              </label>
+              <select
+                id="kit-seedling-select"
+                value={selectedSeedlingSku}
+                onChange={(e) => setSelectedSeedlingSku(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-xs font-semibold text-kisahomi-forest sm:w-64"
+              >
+                {SEEDLING_AGRONOMY_LIST.map((spec) => (
+                  <option key={spec.sku} value={spec.sku}>
+                    {spec.name} ({spec.perAcre.toLocaleString()}/ac)
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <label htmlFor="acre-slider" className="text-xs font-bold text-kisahomi-forest">
+                  Acreage: {calcAcres} ac
+                </label>
+                <div className="flex gap-1">
+                  {[0.125, 0.25, 0.5, 1, 2].map((val) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setCalcAcres(val)}
+                      className={`rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                        calcAcres === val
+                          ? 'bg-kisahomi-forest text-white'
+                          : 'bg-white text-kisahomi-forest hover:bg-kisahomi-cream'
+                      }`}
+                    >
+                      {val === 0.125 ? '⅛' : val === 0.25 ? '¼' : val === 0.5 ? '½' : val} ac
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <input
+                id="acre-slider"
+                type="range"
+                min="0.125"
+                max="5"
+                step="0.125"
+                value={calcAcres}
+                onChange={(e) => setCalcAcres(Number(e.target.value))}
+                className="mt-1.5 w-full accent-kisahomi-forest sm:w-48"
+              />
+            </div>
           </div>
         </div>
 
+        {/* Calculated Kit Quantities */}
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-2xl border border-kisahomi-leaf/25 bg-white p-4 shadow-sm">
+            <p className="text-xs font-semibold text-kisahomi-leaf">
+              {activeSeedlingSpec.name}
+            </p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcSeedlingCount.toLocaleString()}{' '}
+              <span className="text-sm font-normal text-kisahomi-muted">
+                {activeSeedlingSpec.unitLabel}
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] text-kisahomi-muted">
+              {activeSeedlingSpec.perAcre.toLocaleString()}/ac &bull; {activeSeedlingSpec.spacing}
+            </p>
+            {kitSeedlingCost > 0 && (
+              <p className="mt-1 text-xs font-bold text-kisahomi-forest">
+                Est. KES {kitSeedlingCost.toLocaleString()}
+              </p>
+            )}
+          </div>
+
           <div className="rounded-2xl bg-white p-4 shadow-sm">
             <p className="text-xs text-kisahomi-muted">Vermicompost Fertilizer (25 kg)</p>
             <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
               {calcVermicompostBags} bags
             </p>
-          </div>
-          <div className="rounded-2xl bg-white p-4 shadow-sm">
-            <p className="text-xs text-kisahomi-muted">Botanical Foliar Spray</p>
-            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
-              {calcFoliarLitres} L
+            <p className="mt-1 text-[11px] text-kisahomi-muted">
+              {activeSeedlingSpec.vermicompostBagsPerAcre} bags/ac recommended
             </p>
+            {kitVermiCost > 0 && (
+              <p className="mt-1 text-xs font-bold text-kisahomi-forest">
+                Est. KES {kitVermiCost.toLocaleString()}
+              </p>
+            )}
           </div>
+
+          <div className="rounded-2xl bg-white p-4 shadow-sm">
+            <p className="text-xs text-kisahomi-muted">Botanical Mineral Foliar Spray</p>
+            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
+              {calcFoliarLitres} L{' '}
+              <span className="text-xs font-normal text-kisahomi-muted">
+                ({calcFoliarBottles} × 1L)
+              </span>
+            </p>
+            <p className="mt-1 text-[11px] text-kisahomi-muted">
+              {activeSeedlingSpec.foliarLitresPerAcre} L/ac Brix &amp; immunity feed
+            </p>
+            {kitFoliarCost > 0 && (
+              <p className="mt-1 text-xs font-bold text-kisahomi-forest">
+                Est. KES {kitFoliarCost.toLocaleString()}
+              </p>
+            )}
+          </div>
+
           <div className="rounded-2xl bg-white p-4 shadow-sm">
             <p className="text-xs text-kisahomi-muted">Cold-Pressed Neem Biopesticide</p>
             <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
-              {calcNeemLitres} L
+              {calcNeemLitres} L{' '}
+              <span className="text-xs font-normal text-kisahomi-muted">
+                ({calcNeemBottles} × 1L)
+              </span>
             </p>
-          </div>
-          <div className="rounded-2xl bg-white p-4 shadow-sm">
-            <p className="text-xs text-kisahomi-muted">Hibiscus Seedlings (4,000/ac)</p>
-            <p className="mt-1 font-serif text-2xl font-bold text-kisahomi-forest">
-              {calcHibiscusSeedlings.toLocaleString()}
+            <p className="mt-1 text-[11px] text-kisahomi-muted">
+              {activeSeedlingSpec.neemLitresPerAcre} L/ac pollinator-safe protection
             </p>
+            {kitNeemCost > 0 && (
+              <p className="mt-1 text-xs font-bold text-kisahomi-forest">
+                Est. KES {kitNeemCost.toLocaleString()}
+              </p>
+            )}
           </div>
+        </div>
+
+        {/* Brief Planting Guide & One-Click Add Kit */}
+        <div className="mt-5 rounded-2xl border border-kisahomi-forest/15 bg-white p-5 shadow-xs">
+          <div className="flex flex-col justify-between gap-3 border-b border-kisahomi-forest/10 pb-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kisahomi-leaf">
+                <BookOpen className="h-3.5 w-3.5" /> Brief Regenerative Planting Guide
+              </p>
+              <h3 className="mt-0.5 font-serif text-lg font-bold text-kisahomi-forest">
+                {activeSeedlingSpec.name}{' '}
+                <span className="text-sm font-normal italic text-kisahomi-muted">
+                  ({activeSeedlingSpec.botanicalName})
+                </span>
+              </h3>
+            </div>
+            <div className="flex flex-wrap items-center gap-3">
+              {kitTotalEstimatedKes > 0 && (
+                <div className="text-right">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-kisahomi-muted">
+                    Estimated Kit Total ({tier})
+                  </p>
+                  <p className="font-serif text-lg font-bold text-kisahomi-forest">
+                    KES {kitTotalEstimatedKes.toLocaleString()}
+                  </p>
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={addFullKitToCart}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2.5 text-xs font-bold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+              >
+                <Sprout className="h-4 w-4" /> Add Full Kit to Cart
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="rounded-xl bg-kisahomi-cream/70 px-3 py-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-muted">
+                Recommended Spacing
+              </p>
+              <p className="mt-0.5 text-xs font-semibold text-kisahomi-forest">
+                {activeSeedlingSpec.spacing}
+              </p>
+            </div>
+            <div className="rounded-xl bg-kisahomi-cream/70 px-3 py-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-muted">
+                Ideal Soil pH
+              </p>
+              <p className="mt-0.5 text-xs font-semibold text-kisahomi-forest">
+                {activeSeedlingSpec.soilPh}
+              </p>
+            </div>
+            <div className="rounded-xl bg-kisahomi-cream/70 px-3 py-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-muted">
+                Time to First Harvest
+              </p>
+              <p className="mt-0.5 text-xs font-semibold text-kisahomi-forest">
+                {activeSeedlingSpec.maturity}
+              </p>
+            </div>
+            <div className="rounded-xl bg-kisahomi-cream/70 px-3 py-2">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-kisahomi-muted">
+                Expected Yield / Acre
+              </p>
+              <p className="mt-0.5 text-xs font-semibold text-kisahomi-forest">
+                {activeSeedlingSpec.expectedYieldPerAcre}
+              </p>
+            </div>
+          </div>
+
+          <ol className="mt-4 grid gap-2.5 text-xs text-kisahomi-ink sm:grid-cols-2">
+            {activeSeedlingSpec.plantingSteps.map((step, i) => (
+              <li key={i} className="flex items-start gap-2 rounded-xl bg-kisahomi-sand/35 p-3">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-kisahomi-forest text-[10px] font-bold text-white">
+                  {i + 1}
+                </span>
+                <span className="leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
