@@ -11,7 +11,7 @@ const CheckoutSchema = z.object({
   delivery_county: z.string().min(2),
   delivery_address: z.string().min(2),
   buyer_tier: z.enum(['consumer', 'retailer', 'wholesaler']),
-  payment_method: z.enum(['mpesa_stk', 'mpesa_paybill', 'bank_transfer', 'credit_invoice']),
+  payment_method: z.enum(['mpesa_stk', 'card']).default('mpesa_stk'),
   notes: z.string().optional(),
   idempotency_key: z.string().uuid(),
   items: z
@@ -47,6 +47,7 @@ export async function POST(request: Request) {
         ok: true,
         order_number: orderNumber,
         total_kes: subtotal,
+        payment_method: input.payment_method,
       });
     }
 
@@ -124,7 +125,7 @@ export async function POST(request: Request) {
       customerId = customer.id;
     }
 
-    const { data: order, error: orderErr } = await admin
+    let { data: order, error: orderErr } = await admin
       .from('orders')
       .insert({
         order_number: orderNumber,
@@ -140,6 +141,31 @@ export async function POST(request: Request) {
       })
       .select('id, order_number')
       .single();
+
+    // Graceful fallback if migration 016 hasn't been applied to Postgres yet for 'card'
+    if (orderErr && input.payment_method === 'card' && orderErr.code === '23514') {
+      const taggedNotes = input.notes
+        ? `[Card Payment] ${input.notes}`
+        : '[Card Payment] Customer selected Card at checkout';
+      const retry = await admin
+        .from('orders')
+        .insert({
+          order_number: orderNumber,
+          customer_id: customerId,
+          buyer_tier_snapshot: input.buyer_tier,
+          status: 'pending_payment',
+          subtotal_kes: subtotal,
+          delivery_fee_kes: 0,
+          total_kes: subtotal,
+          payment_method: 'mpesa_stk',
+          notes: taggedNotes,
+          idempotency_key: input.idempotency_key,
+        })
+        .select('id, order_number')
+        .single();
+      order = retry.data;
+      orderErr = retry.error;
+    }
 
     if (orderErr || !order) {
       return NextResponse.json(
@@ -171,6 +197,7 @@ export async function POST(request: Request) {
       order_id: order.id,
       order_number: order.order_number,
       total_kes: subtotal,
+      payment_method: input.payment_method,
     });
   } catch (err) {
     return NextResponse.json(

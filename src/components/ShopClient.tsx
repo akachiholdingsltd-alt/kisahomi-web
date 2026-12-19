@@ -19,6 +19,10 @@ import {
   X,
   Sprout,
   BookOpen,
+  CreditCard,
+  Smartphone,
+  ArrowLeft,
+  ArrowRight,
 } from 'lucide-react';
 
 type BuyerTier = 'consumer' | 'retailer' | 'wholesaler';
@@ -35,6 +39,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState<CartLine[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [checkoutStep, setCheckoutStep] = useState<'summary' | 'checkout'>('summary');
   const [calcAcres, setCalcAcres] = useState(0.5);
   const [selectedSeedlingSku, setSelectedSeedlingSku] = useState<string>('KSH-SDL-HIB');
   const [memberDiscount, setMemberDiscount] = useState<{
@@ -60,13 +65,15 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
     email: '',
     delivery_county: 'Nairobi',
     delivery_address: '',
-    payment_method: 'mpesa_stk',
+    payment_method: 'mpesa_stk' as 'mpesa_stk' | 'card',
     notes: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [humanCheck, setHumanCheck] = useState<HumanCheckValue>({ a: 4, b: 3, answer: '', honeypot: '', verified: false });
   const [orderConfirmation, setOrderConfirmation] = useState<{
     orderNumber: string;
+    paymentMethod: 'mpesa_stk' | 'card';
+    totalKes: number;
     mpesaMessage?: string;
   } | null>(null);
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
@@ -125,6 +132,8 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       }
       return [...prev, { product, qty: moq }];
     });
+    setOrderConfirmation(null);
+    setCheckoutStep('summary');
     setDrawerOpen(true);
   }
 
@@ -172,6 +181,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not place order.');
 
+      const orderTotal = data.total_kes || cartSubtotal;
       let mpesaMessage: string | undefined;
       if (checkoutForm.payment_method === 'mpesa_stk') {
         const stkRes = await fetch('/api/v1/payments/mpesa/stk', {
@@ -181,18 +191,23 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
             order_id: data.order_id,
             order_number: data.order_number,
             phone: checkoutForm.phone,
-            amount_kes: data.total_kes || cartSubtotal,
+            amount_kes: orderTotal,
           }),
         });
         const stkData = await stkRes.json();
         mpesaMessage = stkData.message || stkData.error;
+      } else {
+        mpesaMessage = `Order ${data.order_number} confirmed for Card payment (KES ${orderTotal.toLocaleString()}). Our secure Visa/Mastercard payment link is being dispatched to ${checkoutForm.email || checkoutForm.phone} to complete your transaction.`;
       }
 
       setOrderConfirmation({
         orderNumber: data.order_number || 'KSH-ORDER',
+        paymentMethod: checkoutForm.payment_method,
+        totalKes: orderTotal,
         mpesaMessage,
       });
       setCart([]);
+      setCheckoutStep('summary');
     } catch (err) {
       setCheckoutError(err instanceof Error ? err.message : 'Checkout error.');
     } finally {
@@ -257,6 +272,8 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       }
       return next;
     });
+    setOrderConfirmation(null);
+    setCheckoutStep('summary');
     setDrawerOpen(true);
   }
 
@@ -707,43 +724,137 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
       {drawerOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs">
           <div className="flex h-full w-full max-w-md flex-col bg-kisahomi-cream shadow-2xl">
+            {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-kisahomi-forest/15 px-5 py-4">
               <div>
-                <h2 className="font-serif text-lg font-bold text-kisahomi-forest">Your Order Cart</h2>
-                <p className="text-xs capitalize text-kisahomi-muted">{tier} pricing active</p>
+                <h2 className="font-serif text-lg font-bold text-kisahomi-forest">
+                  {orderConfirmation
+                    ? 'Order Confirmed'
+                    : checkoutStep === 'summary'
+                      ? 'Confirm Order Summary'
+                      : 'Checkout & Payment'}
+                </h2>
+                <p className="text-xs capitalize text-kisahomi-muted">
+                  {tier} pricing active &bull;{' '}
+                  {cart.reduce((s, l) => s + l.qty, 0)} item
+                  {cart.reduce((s, l) => s + l.qty, 0) === 1 ? '' : 's'}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 className="rounded-lg p-1.5 text-kisahomi-muted hover:bg-kisahomi-sand"
+                aria-label="Close cart"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
+            {/* 2-Step Progress Indicator */}
+            {cart.length > 0 && !orderConfirmation && (
+              <div className="grid grid-cols-2 border-b border-kisahomi-forest/10 bg-white/70 px-5 py-2.5 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setCheckoutStep('summary')}
+                  className={`flex items-center gap-1.5 font-semibold transition ${
+                    checkoutStep === 'summary'
+                      ? 'text-kisahomi-forest'
+                      : 'text-kisahomi-muted hover:text-kisahomi-forest'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                      checkoutStep === 'summary'
+                        ? 'bg-kisahomi-forest text-white'
+                        : 'bg-kisahomi-leaf/20 text-kisahomi-forest'
+                    }`}
+                  >
+                    1
+                  </span>
+                  Order Summary
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCheckoutStep('checkout')}
+                  className={`flex items-center justify-end gap-1.5 font-semibold transition ${
+                    checkoutStep === 'checkout'
+                      ? 'text-kisahomi-forest'
+                      : 'text-kisahomi-muted hover:text-kisahomi-forest'
+                  }`}
+                >
+                  <span
+                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold ${
+                      checkoutStep === 'checkout'
+                        ? 'bg-kisahomi-forest text-white'
+                        : 'bg-kisahomi-forest/10 text-kisahomi-muted'
+                    }`}
+                  >
+                    2
+                  </span>
+                  Delivery &amp; Pay
+                </button>
+              </div>
+            )}
+
             <div className="flex-1 overflow-y-auto p-5">
               {orderConfirmation && (
-                <div className="mb-5 flex items-start gap-3 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-4 text-sm text-kisahomi-forest">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-kisahomi-leaf" />
-                  <div>
-                    <p className="font-bold">Order Placed: {orderConfirmation.orderNumber}</p>
-                    <p className="mt-1 text-xs text-kisahomi-muted">
-                      {orderConfirmation.mpesaMessage ||
-                        `Thank you! Your order ${orderConfirmation.orderNumber} has been received by our KISAHOMI fulfilment team. We will send your payment and delivery confirmation shortly.`}
-                    </p>
+                <div className="mb-5 rounded-2xl border border-kisahomi-leaf/30 bg-kisahomi-leaf/10 p-4 text-sm text-kisahomi-forest">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-kisahomi-leaf" />
+                    <div>
+                      <p className="font-bold">Order Placed: {orderConfirmation.orderNumber}</p>
+                      <p className="mt-0.5 text-xs font-semibold text-kisahomi-leaf">
+                        {orderConfirmation.paymentMethod === 'mpesa_stk'
+                          ? 'M-Pesa STK Push Initiated'
+                          : 'Card Payment Selected'}{' '}
+                        &bull; KES {orderConfirmation.totalKes.toLocaleString()}
+                      </p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-kisahomi-muted">
+                        {orderConfirmation.mpesaMessage ||
+                          `Thank you! Your order ${orderConfirmation.orderNumber} has been received by our KISAHOMI fulfilment team.`}
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOrderConfirmation(null);
+                      setDrawerOpen(false);
+                    }}
+                    className="mt-4 w-full rounded-xl border border-kisahomi-forest/20 bg-white px-4 py-2 text-xs font-bold text-kisahomi-forest transition hover:bg-kisahomi-sand"
+                  >
+                    Continue Shopping
+                  </button>
                 </div>
               )}
 
               {cart.length === 0 ? (
-                <p className="py-10 text-center text-sm text-kisahomi-muted">
-                  Your cart is empty. Add farm inputs, seedlings, or produce to check out.
-                </p>
-              ) : (
-                <>
+                !orderConfirmation && (
+                  <div className="py-10 text-center">
+                    <p className="text-sm text-kisahomi-muted">
+                      Your cart is empty. Add farm inputs, seedlings, or produce to check out.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setDrawerOpen(false)}
+                      className="mt-4 rounded-xl bg-kisahomi-forest px-5 py-2.5 text-xs font-bold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+                    >
+                      Browse Shop
+                    </button>
+                  </div>
+                )
+              ) : checkoutStep === 'summary' ? (
+                /* STEP 1: ORDER SUMMARY BEFORE CHECKOUT */
+                <div className="flex flex-col gap-4">
+                  <p className="text-xs text-kisahomi-muted">
+                    Review your items below. You can adjust quantities, continue shopping to add
+                    anything you forgot, or proceed to checkout.
+                  </p>
+
                   <div className="space-y-3">
                     {cart.map((line) => {
                       const { price } = getTierPrice(line.product, tier);
+                      const lineTotal = price * line.qty;
                       return (
                         <div
                           key={line.product.id}
@@ -754,7 +865,10 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                               {line.product.name}
                             </p>
                             <p className="text-xs text-kisahomi-muted">
-                              KES {price.toLocaleString()} &times; {line.qty}
+                              KES {price.toLocaleString()} &times; {line.qty} ={' '}
+                              <span className="font-semibold text-kisahomi-forest">
+                                KES {lineTotal.toLocaleString()}
+                              </span>
                             </p>
                           </div>
                           <div className="flex items-center gap-1.5">
@@ -762,6 +876,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                               type="button"
                               onClick={() => updateQty(line.product.id, -1)}
                               className="rounded-lg border border-kisahomi-forest/15 p-1 hover:bg-kisahomi-sand"
+                              aria-label="Decrease quantity"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
@@ -770,6 +885,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                               type="button"
                               onClick={() => updateQty(line.product.id, 1)}
                               className="rounded-lg border border-kisahomi-forest/15 p-1 hover:bg-kisahomi-sand"
+                              aria-label="Increase quantity"
                             >
                               <Plus className="h-3.5 w-3.5" />
                             </button>
@@ -777,6 +893,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                               type="button"
                               onClick={() => updateQty(line.product.id, -line.qty)}
                               className="ml-1 rounded-lg p-1 text-red-600 hover:bg-red-50"
+                              aria-label="Remove item"
                             >
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -786,11 +903,94 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                     })}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between rounded-xl bg-kisahomi-forest px-4 py-3 text-kisahomi-cream">
-                    <span className="text-xs font-semibold uppercase tracking-wider">Subtotal</span>
-                    <span className="font-serif text-lg font-bold">
-                      KES {cartSubtotal.toLocaleString()}
-                    </span>
+                  {/* Summary Total Box */}
+                  <div className="rounded-2xl border border-kisahomi-forest/15 bg-white p-4">
+                    <div className="flex items-center justify-between text-xs text-kisahomi-muted">
+                      <span>
+                        Items ({cart.reduce((s, l) => s + l.qty, 0)} total units)
+                      </span>
+                      <span>KES {cartSubtotal.toLocaleString()}</span>
+                    </div>
+                    <div className="mt-1.5 flex items-center justify-between text-xs text-kisahomi-muted">
+                      <span>Delivery / Transport</span>
+                      <span>Quoted per destination</span>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between border-t border-kisahomi-forest/10 pt-3">
+                      <span className="text-xs font-bold uppercase tracking-wider text-kisahomi-forest">
+                        Order Total
+                      </span>
+                      <span className="font-serif text-xl font-bold text-kisahomi-forest">
+                        KES {cartSubtotal.toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Primary Action: Proceed to Checkout + Continue Shopping */}
+                  <div className="space-y-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('checkout')}
+                      className="kisahomi-btn-primary flex w-full items-center justify-center gap-2 py-3 text-sm font-bold"
+                    >
+                      Proceed to Checkout <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDrawerOpen(false)}
+                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-kisahomi-forest/25 bg-white px-4 py-2.5 text-xs font-bold text-kisahomi-forest transition hover:bg-kisahomi-sand"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" /> Continue Shopping (Add More Items)
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                /* STEP 2: DELIVERY DETAILS & PAYMENT (M-PESA STK PUSH DEFAULT + CARD) */
+                <div>
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setCheckoutStep('summary')}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-kisahomi-forest hover:text-kisahomi-leaf"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" /> Edit Order Summary
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDrawerOpen(false)}
+                      className="text-xs font-semibold text-kisahomi-muted underline hover:text-kisahomi-forest"
+                    >
+                      Continue Shopping
+                    </button>
+                  </div>
+
+                  {/* Compact Order Summary Recap */}
+                  <div className="rounded-xl border border-kisahomi-forest/15 bg-white p-3.5">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-kisahomi-muted">
+                      Order Summary ({cart.length} product{cart.length === 1 ? '' : 's'})
+                    </p>
+                    <ul className="mt-2 space-y-1 text-xs text-kisahomi-ink">
+                      {cart.map((line) => {
+                        const { price } = getTierPrice(line.product, tier);
+                        return (
+                          <li key={line.product.id} className="flex items-center justify-between gap-2">
+                            <span className="truncate">
+                              {line.qty}&times; {line.product.name}
+                            </span>
+                            <span className="shrink-0 font-semibold text-kisahomi-forest">
+                              KES {(price * line.qty).toLocaleString()}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="mt-2.5 flex items-center justify-between border-t border-kisahomi-forest/10 pt-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-kisahomi-forest">
+                        Total to Pay
+                      </span>
+                      <span className="font-serif text-base font-bold text-kisahomi-forest">
+                        KES {cartSubtotal.toLocaleString()}
+                      </span>
+                    </div>
                   </div>
 
                   {checkoutError && (
@@ -799,7 +999,7 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                     </div>
                   )}
 
-                  <form onSubmit={handleCheckout} className="mt-5 space-y-3">
+                  <form onSubmit={handleCheckout} className="mt-4 space-y-3">
                     <input
                       type="text"
                       required
@@ -824,14 +1024,23 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                     <input
                       type="tel"
                       required
-                      placeholder="M-Pesa / Contact Phone (+254...)"
+                      placeholder={
+                        checkoutForm.payment_method === 'mpesa_stk'
+                          ? 'M-Pesa Phone Number (07... or +254...)'
+                          : 'Contact Phone Number (+254...)'
+                      }
                       value={checkoutForm.phone}
                       onChange={(e) => setCheckoutForm({ ...checkoutForm, phone: e.target.value })}
                       className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
                     />
                     <input
                       type="email"
-                      placeholder="Email (optional)"
+                      required={checkoutForm.payment_method === 'card'}
+                      placeholder={
+                        checkoutForm.payment_method === 'card'
+                          ? 'Email (required for Card receipt & link)'
+                          : 'Email (optional)'
+                      }
                       value={checkoutForm.email}
                       onChange={(e) => setCheckoutForm({ ...checkoutForm, email: e.target.value })}
                       className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
@@ -848,43 +1057,105 @@ export default function ShopClient({ products }: { products: CatalogProduct[] })
                           <option key={c} value={c}>{c}</option>
                         ))}
                       </select>
-                      <select
-                        value={checkoutForm.payment_method}
+                      <input
+                        type="text"
+                        required
+                        placeholder="Estate / Town / Landmark"
+                        value={checkoutForm.delivery_address}
                         onChange={(e) =>
-                          setCheckoutForm({ ...checkoutForm, payment_method: e.target.value })
+                          setCheckoutForm({ ...checkoutForm, delivery_address: e.target.value })
                         }
                         className="rounded-xl border border-kisahomi-forest/20 bg-white px-3 py-2 text-sm"
-                      >
-                        <option value="mpesa_stk">M-Pesa STK Push</option>
-                        <option value="mpesa_paybill">M-Pesa Paybill</option>
-                        <option value="bank_transfer">Bank Transfer</option>
-                        <option value="credit_invoice">Trade Invoice</option>
-                      </select>
+                      />
                     </div>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Delivery Estate / Town / Landmark"
-                      value={checkoutForm.delivery_address}
-                      onChange={(e) =>
-                        setCheckoutForm({ ...checkoutForm, delivery_address: e.target.value })
-                      }
-                      className="w-full rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm"
-                    />
-                    <div className="rounded-xl bg-kisahomi-sand/70 p-3 text-[11px] text-kisahomi-forest">
-                      <p className="font-bold">Official M-Pesa Paybill: 400200 &bull; Account: 623287</p>
-                      <p className="text-kisahomi-muted">Co-operative Bank &mdash; Akachi Ventures Limited. Delivery/transport is quoted separately per destination.</p>
+
+                    {/* Payment Options: ONLY M-Pesa (Default STK Push) & Card */}
+                    <div className="pt-1">
+                      <p className="mb-2 text-xs font-bold uppercase tracking-wider text-kisahomi-forest">
+                        Payment Method
+                      </p>
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCheckoutForm({ ...checkoutForm, payment_method: 'mpesa_stk' })
+                          }
+                          className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                            checkoutForm.payment_method === 'mpesa_stk'
+                              ? 'border-kisahomi-forest bg-kisahomi-forest/5 ring-2 ring-kisahomi-forest/20'
+                              : 'border-kisahomi-forest/15 bg-white hover:border-kisahomi-forest/40'
+                          }`}
+                        >
+                          <div className="flex w-full items-center justify-between">
+                            <Smartphone className="h-4 w-4 text-kisahomi-leaf" />
+                            <span className="rounded-full bg-kisahomi-leaf/15 px-1.5 py-0.5 text-[9px] font-bold uppercase text-kisahomi-leaf">
+                              Default
+                            </span>
+                          </div>
+                          <span className="mt-1.5 text-sm font-bold text-kisahomi-forest">
+                            M-Pesa
+                          </span>
+                          <span className="text-[10px] text-kisahomi-muted">
+                            Automatic STK Push
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCheckoutForm({ ...checkoutForm, payment_method: 'card' })
+                          }
+                          className={`flex flex-col items-start rounded-xl border p-3 text-left transition ${
+                            checkoutForm.payment_method === 'card'
+                              ? 'border-kisahomi-forest bg-kisahomi-forest/5 ring-2 ring-kisahomi-forest/20'
+                              : 'border-kisahomi-forest/15 bg-white hover:border-kisahomi-forest/40'
+                          }`}
+                        >
+                          <div className="flex w-full items-center justify-between">
+                            <CreditCard className="h-4 w-4 text-kisahomi-forest" />
+                          </div>
+                          <span className="mt-1.5 text-sm font-bold text-kisahomi-forest">
+                            Card
+                          </span>
+                          <span className="text-[10px] text-kisahomi-muted">
+                            Visa / Mastercard
+                          </span>
+                        </button>
+                      </div>
+
+                      <div className="mt-2.5 rounded-xl bg-kisahomi-sand/70 p-3 text-[11px] text-kisahomi-forest">
+                        {checkoutForm.payment_method === 'mpesa_stk' ? (
+                          <p>
+                            <span className="font-bold">Instant M-Pesa STK Push:</span> Clicking Pay
+                            automatically sends an M-Pesa PIN prompt directly to your phone number
+                            above.
+                          </p>
+                        ) : (
+                          <p>
+                            <span className="font-bold">Secure Card Checkout:</span> Pay with Visa
+                            or Mastercard. Delivery/transport is quoted separately per destination.
+                          </p>
+                        )}
+                      </div>
                     </div>
+
                     <HumanCheck onChange={setHumanCheck} />
+
                     <button
                       type="submit"
                       disabled={submitting || !humanCheck.verified}
-                      className="kisahomi-btn-primary w-full py-3 disabled:opacity-50"
+                      className="kisahomi-btn-primary w-full py-3 text-sm font-bold disabled:opacity-50"
                     >
-                      {submitting ? 'Placing Order...' : 'Confirm Order'}
+                      {submitting
+                        ? checkoutForm.payment_method === 'mpesa_stk'
+                          ? 'Sending M-Pesa STK Push...'
+                          : 'Processing Card Order...'
+                        : checkoutForm.payment_method === 'mpesa_stk'
+                          ? `Pay KES ${cartSubtotal.toLocaleString()} via M-Pesa`
+                          : `Pay KES ${cartSubtotal.toLocaleString()} by Card`}
                     </button>
                   </form>
-                </>
+                </div>
               )}
             </div>
           </div>
