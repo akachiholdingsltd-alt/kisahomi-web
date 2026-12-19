@@ -6,58 +6,58 @@ export interface MediaAsset {
 export type ProductMedia = MediaAsset;
 
 export function proxiedImage(url?: string | null): string {
-  if (!url) return '/brand/kisahomi-logo.webp';
+  if (!url) return '/brand/kisahomi-logo.webp?v=19';
   if (url.startsWith('/')) return url;
   return `/api/v1/media/proxy?url=${encodeURIComponent(url)}`;
 }
 
 export const SHOP_PRODUCT_MEDIA: Record<string, MediaAsset> = {
   "KSH-PRD-HIB-500": {
-    "url": "/shop/organic-dried-hibiscus.webp",
+    "url": "/shop/organic-dried-hibiscus.webp?v=19",
     "credit": "KISAHOMI Organic Botanicals"
   },
   "KSH-PRD-MOR-500": {
-    "url": "/shop/moringa-leaf-powder.webp",
+    "url": "/shop/moringa-leaf-powder.webp?v=19",
     "credit": "KISAHOMI Organic Superfoods"
   },
   "KSH-PRD-LEM-250": {
-    "url": "/shop/aromatic-dried-lemongrass.webp",
+    "url": "/shop/aromatic-dried-lemongrass.webp?v=19",
     "credit": "KISAHOMI Organic Botanicals"
   },
   "KSH-PRD-FLR-BAN": {
-    "url": "/shop/regenerative-green-banana-flour.webp",
+    "url": "/shop/regenerative-green-banana-flour.webp?v=19",
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-CAS": {
-    "url": "/shop/organic-cassava-flour.webp",
+    "url": "/shop/organic-cassava-flour.webp?v=19",
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-FLR-SWP": {
-    "url": "/shop/organic-sweet-potatoes.webp",
+    "url": "/shop/organic-sweet-potatoes.webp?v=19",
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-SWP": {
-    "url": "/shop/organic-sweet-potatoes.webp",
+    "url": "/shop/organic-sweet-potatoes.webp?v=19",
     "credit": "KISAHOMI Organic Harvest"
   },
   "KSH-PRD-HON-500": {
-    "url": "/shop/raw-apiary-wildflower-honey.webp",
+    "url": "/shop/raw-apiary-wildflower-honey.webp?v=19",
     "credit": "KISAHOMI Regenerative Apiary"
   },
   "KSH-PRD-IVG-BNDL": {
-    "url": "/shop/fresh-indigenous-vegetables.webp",
+    "url": "/shop/fresh-indigenous-vegetables.webp?v=19",
     "credit": "KISAHOMI Organic Greens"
   },
   "KSH-INP-FERT-25": {
-    "url": "/shop/vermicompost-organic-fertilizer.webp",
+    "url": "/shop/vermicompost-organic-fertilizer.webp?v=19",
     "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-INP-FOL-1L": {
-    "url": "/shop/botanical-mineral-foliar-spray.webp",
+    "url": "/shop/botanical-mineral-foliar-spray.webp?v=19",
     "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-INP-BIO-1L": {
-    "url": "/shop/cold-pressed-neem-biopesticide.webp",
+    "url": "/shop/cold-pressed-neem-biopesticide.webp?v=19",
     "credit": "KISAHOMI Organic Bio-Inputs"
   },
   "KSH-SDL-HIB": {
