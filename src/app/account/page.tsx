@@ -1,5 +1,7 @@
 'use client';
 
+import FarmHandOversightPanel from '@/components/FarmHandOversightPanel';
+
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -844,6 +846,10 @@ export default function BuyerAccountPage() {
         </div>
       </section>
       <DocumentViewerModal doc={activeDoc} onClose={() => setActiveDoc(null)} />
+
+      <div className="mt-8">
+        <FarmHandOversightPanel />
+      </div>
     </div>
   );
 }

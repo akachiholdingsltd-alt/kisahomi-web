@@ -1,5 +1,7 @@
 'use client';
 
+import FarmHandOversightPanel from '@/components/FarmHandOversightPanel';
+
 import { useEffect, useState } from 'react';
 import {
   Sprout,
@@ -1624,6 +1626,10 @@ export default function OpsSitesPage() {
           </div>
         </div>
       )}
+
+      <div className="mt-8">
+        <FarmHandOversightPanel />
+      </div>
     </div>
   );
 }

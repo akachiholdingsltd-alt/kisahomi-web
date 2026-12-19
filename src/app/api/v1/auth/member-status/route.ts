@@ -50,11 +50,16 @@ export async function GET() {
       .maybeSingle();
 
     if (profile?.is_active && profile?.app_role) {
-      isInternalMember = true;
       appRole = profile.app_role;
       department = profile.department || null;
       displayName = profile.display_name || user.email || null;
-      memberRole = 'KISAHOMI Network Member';
+      if (profile.app_role === 'farm_hand') {
+        isInternalMember = false;
+        memberRole = 'Farm Hand';
+      } else {
+        isInternalMember = true;
+        memberRole = 'KISAHOMI Network Member';
+      }
     }
 
     // Check 2: Verified outgrower farmer in outgrowers or user_metadata
@@ -96,6 +101,7 @@ export async function GET() {
       isInternalMember,
       memberLabel: memberRole,
       appRole,
+      isFarmHand: appRole === 'farm_hand',
       department,
       displayName,
       canSeePrivateFarms: canSeePrivateFarmDetails(appRole),

@@ -11,7 +11,8 @@ export type AppRole =
   | 'livestock_officer'
   | 'finance_reviewer'
   | 'auditor'
-  | 'read_only';
+  | 'read_only'
+  | 'farm_hand';
 
 export const EXECUTIVE_PRIVACY_ROLES: readonly string[] = [
   'super_admin',
@@ -22,7 +23,7 @@ export const EXECUTIVE_PRIVACY_ROLES: readonly string[] = [
 ];
 
 export function canSeePrivateFarmDetails(role?: string | null): boolean {
-  if (!role) return false;
+  if (!role || role === 'farm_hand') return false;
   return EXECUTIVE_PRIVACY_ROLES.includes(role);
 }
 
@@ -101,6 +102,7 @@ export const ROLE_NAV_ACCESS: Record<string, string[]> = {
   finance_reviewer: ['/ops', '/ops/notices', '/ops/finance', '/ops/payouts', '/ops/governance', '/ops/orders'],
   auditor: ['/ops', '/ops/notices', '/ops/audit', '/ops/finance', '/ops/governance', '/ops/inventory', '/ops/payouts'],
   read_only: ['/ops', '/ops/notices', '/ops/sites'],
+  farm_hand: [],
 };
 
 export function canAccessOpsRoute(role: string | null | undefined, href: string): boolean {

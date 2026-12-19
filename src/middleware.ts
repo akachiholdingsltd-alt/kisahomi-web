@@ -40,9 +40,10 @@ export async function middleware(request: NextRequest) {
   const isOpsRoute = pathname.startsWith('/ops');
   const isAccountRoute = pathname.startsWith('/account');
   const isPartnerRoute = pathname.startsWith('/partner');
+  const isFarmHandRoute = pathname.startsWith('/farm-hand');
   const isChangePasswordRoute = pathname.startsWith('/auth/change-password');
 
-  if ((isOpsRoute || isAccountRoute || isPartnerRoute) && !user) {
+  if ((isOpsRoute || isAccountRoute || isPartnerRoute || isFarmHandRoute) && !user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     loginUrl.searchParams.set('next', pathname);
@@ -54,7 +55,7 @@ export async function middleware(request: NextRequest) {
   if (user && isOpsRoute) {
     const { data: profile } = await supabase
       .from('profiles')
-      .select('must_change_password, app_role')
+      .select('must_change_password, app_role, is_active')
       .eq('id', user.id)
       .maybeSingle();
 
@@ -62,6 +63,19 @@ export async function middleware(request: NextRequest) {
       const resetUrl = request.nextUrl.clone();
       resetUrl.pathname = '/auth/change-password';
       return NextResponse.redirect(resetUrl);
+    }
+
+    if (profile?.is_active === false) {
+      const loginUrl = request.nextUrl.clone();
+      loginUrl.pathname = '/login';
+      loginUrl.searchParams.set('suspended', '1');
+      return NextResponse.redirect(loginUrl);
+    }
+
+    if (profile?.app_role === 'farm_hand') {
+      const handUrl = request.nextUrl.clone();
+      handUrl.pathname = '/farm-hand';
+      return NextResponse.redirect(handUrl);
     }
 
     if (!profile?.app_role) {
@@ -87,5 +101,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/ops/:path*', '/account/:path*', '/partner/:path*', '/auth/change-password'],
+  matcher: ['/ops/:path*', '/account/:path*', '/partner/:path*', '/farm-hand/:path*', '/auth/change-password'],
 };

@@ -1,11 +1,13 @@
 /**
- * Compresses any browser File (smartphone photo, PNG, JPEG, WebP) into a
- * lightweight WebP data URL so uploads stay small and the app stays fast.
+ * Compresses any browser File (smartphone photo, PNG, JPEG, WebP) into an
+ * ultra-lightweight WebP data URL (< 120 KB target) so uploads stay fast on
+ * mobile connections and never cause site lag.
  */
 export async function compressImageToWebP(
   file: File,
-  maxDimension = 1200,
-  quality = 0.76
+  maxDimension = 960,
+  initialQuality = 0.72,
+  targetMaxKb = 120
 ): Promise<{ dataUrl: string; sizeKb: number }> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -33,12 +35,25 @@ export async function compressImageToWebP(
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
-        let dataUrl = canvas.toDataURL('image/webp', quality);
-        if (!dataUrl.startsWith('data:image/webp')) {
-          dataUrl = canvas.toDataURL('image/jpeg', quality);
+
+        const encode = (q: number) => {
+          let url = canvas.toDataURL('image/webp', q);
+          if (!url.startsWith('data:image/webp')) {
+            url = canvas.toDataURL('image/jpeg', q);
+          }
+          const kb = Math.max(1, Math.round(((url.length * 3) / 4) / 1024));
+          return { url, kb };
+        };
+
+        let q = initialQuality;
+        let result = encode(q);
+        // Step down quality automatically until lightweight (< targetMaxKb)
+        while (result.kb > targetMaxKb && q > 0.35) {
+          q = Math.max(0.35, +(q - 0.1).toFixed(2));
+          result = encode(q);
         }
-        const approxBytes = Math.round((dataUrl.length * 3) / 4);
-        resolve({ dataUrl, sizeKb: Math.max(1, Math.round(approxBytes / 1024)) });
+
+        resolve({ dataUrl: result.url, sizeKb: result.kb });
       };
       img.src = String(reader.result);
     };

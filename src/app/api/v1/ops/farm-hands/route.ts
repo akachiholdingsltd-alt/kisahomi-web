@@ -10,7 +10,7 @@ const SITE_OWNERS: Record<string, string | null> = {
   'KSH-OUT-REGINA': 'ojalare063@gmail.com',
   'KSH-OUT-DOROTHY': 'dorothy.adega@gmail.com',
   'KSH-OUT-DORCAS': null,
-  'KSH-AK-WPF': 'akachiholdingsltd@gmail.com',
+  'KSH-AK-WPF': 'ywalgwe@gmail.com',
   'KSH-AK-ORANGO': 'akachiholdingsltd@gmail.com',
   'KSH-AGG-SYA': 'akachiholdingsltd@gmail.com',
   'KSH-HQ-OGERO': 'akachiholdingsltd@gmail.com',
@@ -159,7 +159,7 @@ export async function POST(request: Request) {
             display_name: fullName,
             phone,
             org_entity: 'joint',
-            app_role: 'site_supervisor',
+            app_role: 'farm_hand',
             department: 'production',
             is_active: true,
             must_change_password: true,
@@ -235,12 +235,17 @@ export async function PATCH(request: Request) {
 
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-    // Sync login active status immediately if the farm hand has an app login
+    // Sync login active status immediately & ban/unban at Supabase Auth level
     if (existing.user_id) {
       await gate.admin
         .from('profiles')
         .update({ is_active: status === 'active' })
         .eq('id', existing.user_id);
+      await gate.admin.auth.admin
+        .updateUserById(existing.user_id, {
+          ban_duration: status === 'active' ? 'none' : '876000h',
+        })
+        .catch(() => {});
     }
 
     await logAuditEvent({

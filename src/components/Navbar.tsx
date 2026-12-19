@@ -21,6 +21,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [signedIn, setSignedIn] = useState(false);
   const [isStaff, setIsStaff] = useState(false);
+  const [isFarmHand, setIsFarmHand] = useState(false);
 
   useEffect(() => {
     setOpen(false);
@@ -36,7 +37,14 @@ export default function Navbar() {
         fetch('/api/v1/auth/member-status')
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
-            if (d?.appRole) setIsStaff(true);
+            if (d?.appRole === 'farm_hand' || d?.isFarmHand) {
+              setIsFarmHand(true);
+              setIsStaff(false);
+        setIsFarmHand(false);
+            } else if (d?.appRole) {
+              setIsStaff(true);
+              setIsFarmHand(false);
+            }
           })
           .catch(() => {});
       } else {
@@ -45,7 +53,7 @@ export default function Navbar() {
     });
   }, [pathname]);
 
-  if (pathname?.startsWith('/ops')) {
+  if (pathname?.startsWith('/ops') || pathname?.startsWith('/farm-hand')) {
     return null;
   }
 
@@ -91,23 +99,35 @@ export default function Navbar() {
 
             {signedIn ? (
               <div className="ml-2 flex items-center gap-2">
-                <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />
-                {isStaff && (
+                {isFarmHand ? (
                   <Link
-                    href="/ops"
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm font-semibold text-kisahomi-forest transition hover:bg-kisahomi-sand/60"
+                    href="/farm-hand"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2 text-sm font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
                   >
-                    <LayoutDashboard className="h-3.5 w-3.5" />
-                    Ops Hub
+                    <User className="h-3.5 w-3.5" />
+                    My Farm Portal
                   </Link>
+                ) : (
+                  <>
+                    {!isFarmHand && <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />}
+                    {isStaff && (
+                      <Link
+                        href="/ops"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/20 bg-white px-3.5 py-2 text-sm font-semibold text-kisahomi-forest transition hover:bg-kisahomi-sand/60"
+                      >
+                        <LayoutDashboard className="h-3.5 w-3.5" />
+                        Ops Hub
+                      </Link>
+                    )}
+                    <Link
+                      href="/account"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2 text-sm font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
+                    >
+                      <User className="h-3.5 w-3.5" />
+                      My Account
+                    </Link>
+                  </>
                 )}
-                <Link
-                  href="/account"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-4 py-2 text-sm font-semibold text-kisahomi-cream transition hover:bg-kisahomi-leaf"
-                >
-                  <User className="h-3.5 w-3.5" />
-                  My Account
-                </Link>
               </div>
             ) : (
               <div className="ml-2 flex items-center gap-2">
@@ -131,7 +151,7 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2 md:hidden">
             {signedIn && (
-              <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />
+              {!isFarmHand && <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />}
             )}
             <button
               type="button"

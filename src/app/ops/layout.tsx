@@ -106,6 +106,10 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
     fetch('/api/v1/auth/member-status')
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
+        if (d?.appRole === 'farm_hand' || d?.isFarmHand) {
+          window.location.href = '/farm-hand';
+          return;
+        }
         if (d?.appRole) setAppRole(d.appRole);
         if (d?.displayName) setDisplayName(d.displayName);
       })

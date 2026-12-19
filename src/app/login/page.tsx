@@ -68,12 +68,22 @@ export default function LoginPage() {
       if (data.user) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('must_change_password, app_role')
+          .select('must_change_password, app_role, is_active')
           .eq('id', data.user.id)
           .maybeSingle();
 
+        if (profile && profile.is_active === false) {
+          await supabase.auth.signOut({ scope: 'local' }).catch(() => {});
+          throw new Error('Your account has been suspended. Please contact your farm owner or KISAHOMI management.');
+        }
+
         if (profile?.must_change_password) {
           window.location.href = '/auth/change-password';
+          return;
+        }
+
+        if (profile?.app_role === 'farm_hand') {
+          window.location.href = '/farm-hand';
           return;
         }
 
