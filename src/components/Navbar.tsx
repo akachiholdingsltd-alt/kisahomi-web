@@ -150,8 +150,8 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2 md:hidden">
-            {signedIn && (
-              {!isFarmHand && <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />}
+            {signedIn && !isFarmHand && (
+              <NotificationBell theme="light" noticeHref={isStaff ? '/ops/notices' : '/account#notice-board'} />
             )}
             <button
               type="button"
@@ -234,26 +234,37 @@ export default function Navbar() {
 
             <div className="mt-6 space-y-2 border-t border-white/15 pt-4">
               {signedIn ? (
-                <>
+                isFarmHand ? (
                   <Link
-                    href="/account"
+                    href="/farm-hand"
                     onClick={() => setOpen(false)}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-kisahomi-gold px-4 py-3 text-sm font-bold text-kisahomi-ink"
                   >
                     <User className="h-4 w-4" />
-                    My Account
+                    My Farm Portal
                   </Link>
-                  {isStaff && (
+                ) : (
+                  <>
                     <Link
-                      href="/ops"
+                      href="/account"
                       onClick={() => setOpen(false)}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-kisahomi-gold px-4 py-3 text-sm font-bold text-kisahomi-ink"
                     >
-                      <LayoutDashboard className="h-4 w-4" />
-                      Open Operations Hub
+                      <User className="h-4 w-4" />
+                      My Account
                     </Link>
-                  )}
-                </>
+                    {isStaff && (
+                      <Link
+                        href="/ops"
+                        onClick={() => setOpen(false)}
+                        className="flex w-full items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white"
+                      >
+                        <LayoutDashboard className="h-4 w-4" />
+                        Open Operations Hub
+                      </Link>
+                    )}
+                  </>
+                )
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   <Link
