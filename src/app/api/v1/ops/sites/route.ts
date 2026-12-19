@@ -206,7 +206,7 @@ export async function GET() {
           phone: null,
           email: null,
           sites: Array.isArray(o.sites)
-            ? o.sites.map((item) => ({ ...item, name: 'KISAHOMI OUTGROWER' }))
+            ? o.sites.map((item: Record<string, unknown>) => ({ ...item, name: 'KISAHOMI OUTGROWER' }))
             : o.sites && typeof o.sites === 'object'
               ? { ...(o.sites as unknown as Record<string, unknown>), name: 'KISAHOMI OUTGROWER' }
               : null,
