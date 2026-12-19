@@ -5,6 +5,7 @@ import { createAdminClient, isAdminSupabaseConfigured } from '@/lib/supabase/adm
 import { canSeePrivateFarmDetails } from '@/lib/rbac';
 import { logAuditEvent } from '@/lib/audit';
 import { getClientIp } from '@/lib/rate-limit';
+import { isCustomPlanEligible } from '@/lib/farmer-journey';
 
 const CreateExpenseSchema = z.object({
   expense_date: z.string().min(8).max(20).optional(),
@@ -14,6 +15,13 @@ const CreateExpenseSchema = z.object({
   amount_kes: z.number().min(0),
   paid_to: z.string().max(120).optional(),
   payment_status: z.enum(['paid', 'pending', 'partial']).default('paid'),
+});
+
+const CustomPlanSubmissionSchema = z.object({
+  long_term_goal: z.string().min(4).max(600),
+  crop_wishlist: z.array(z.string().min(1).max(80)).max(40),
+  outside_scope_crops: z.array(z.string().min(1).max(80)).max(40),
+  custom_wants: z.string().max(1000).optional(),
 });
 
 export async function GET(request: Request) {
@@ -51,7 +59,7 @@ export async function GET(request: Request) {
         journey: null,
         expenditures: [],
         benchmark: null,
-        notice: 'Run Migration 012 in Supabase to activate Farmer Journey & Expenditure tracking.',
+        notice: 'Run Migration 012 & 013 in Supabase to activate Farmer Journey & Custom Plans.',
       });
     }
 
@@ -181,6 +189,93 @@ export async function POST(request: Request) {
     });
 
     return NextResponse.json({ ok: true, expenditure: inserted });
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : 'Server error' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const supabase = await createServerSupabaseClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    if (!isAdminSupabaseConfigured()) return NextResponse.json({ ok: true });
+    const admin = createAdminClient();
+    const userEmail = (user.email || '').toLowerCase();
+
+    const { data: myJourney } = await admin
+      .from('farmer_journey_stages')
+      .select('id, site_code, farmer_name, acreage, program_track')
+      .ilike('farmer_email', userEmail)
+      .maybeSingle();
+
+    if (!myJourney) {
+      return NextResponse.json({ error: 'No outgrower farm profile linked to this account.' }, { status: 403 });
+    }
+
+    if (!isCustomPlanEligible(Number(myJourney.acreage || 0), myJourney.program_track)) {
+      return NextResponse.json(
+        { error: 'Farms 2 acres and below follow the Standard KISAHOMI Program.' },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
+    const parsed = CustomPlanSubmissionSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Please enter your long-term farm goal and crop wishlist.' },
+        { status: 400 }
+      );
+    }
+
+    const d = parsed.data;
+    const { error } = await admin
+      .from('farmer_journey_stages')
+      .update({
+        program_track: 'custom_plan',
+        long_term_goal: d.long_term_goal.trim(),
+        crop_wishlist: d.crop_wishlist,
+        outside_scope_crops: d.outside_scope_crops,
+        custom_wants: (d.custom_wants || '').trim() || null,
+        wishlist_submitted_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', myJourney.id);
+
+    if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+    // Notify KISAHOMI Management to review wishlist & set custom fee quote
+    await admin.from('notifications').insert({
+      title: `Custom Farm Plan & Crop Wishlist Submitted — ${myJourney.farmer_name}`,
+      body: `${myJourney.farmer_name} (${myJourney.site_code}, ${Number(myJourney.acreage).toFixed(2)} ac) updated their farm goals & crop wishlist. Review in Ops Hub → Farmer Stages & Spend to set their custom fee quote.`,
+      kind: 'alert',
+      link_href: '/ops/farmer-journey',
+      target_audience: 'management',
+    });
+
+    await logAuditEvent({
+      actorId: user.id,
+      actorEmail: userEmail,
+      actorRole: 'outgrower',
+      action: 'farmer_submit_custom_plan_wishlist',
+      resourceType: 'farmer_journey_stages',
+      resourceId: myJourney.site_code,
+      severity: 'info',
+      ipAddress: getClientIp(request),
+      metadata: {
+        crop_wishlist: d.crop_wishlist,
+        outside_scope_crops: d.outside_scope_crops,
+      },
+    });
+
+    return NextResponse.json({ ok: true });
   } catch (err) {
     return NextResponse.json(
       { error: err instanceof Error ? err.message : 'Server error' },

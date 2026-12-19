@@ -9,12 +9,15 @@ import {
   AlertCircle,
   ArrowRight,
   Receipt,
+  Compass,
+  Edit3,
 } from 'lucide-react';
 import {
   FARMER_STAGES,
   EXPENSE_CATEGORIES,
   getStageServiceFee,
   getCategoryLabel,
+  isCustomPlanEligible,
 } from '@/lib/farmer-journey';
 
 interface FarmJourneyRow {
@@ -24,6 +27,15 @@ interface FarmJourneyRow {
   farmer_email: string | null;
   acreage: number;
   current_stage: number;
+  program_track?: 'standard_program' | 'custom_plan';
+  starting_point?: string | null;
+  long_term_goal?: string | null;
+  crop_wishlist?: string[] | null;
+  outside_scope_crops?: string[] | null;
+  custom_wants?: string | null;
+  custom_quote_kes?: number | null;
+  custom_quote_notes?: string | null;
+  wishlist_submitted_at?: string | null;
   stage_1_completed_at: string | null;
   stage_2_completed_at: string | null;
   notes: string | null;
@@ -49,10 +61,22 @@ export default function OpsFarmerJourneyPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [editingPlanId, setEditingPlanId] = useState<string | null>(null);
 
   const [transportInputs, setTransportInputs] = useState<Record<string, string>>({});
   const [stageSelects, setStageSelects] = useState<Record<string, number>>({});
   const [emailInputs, setEmailInputs] = useState<Record<string, string>>({});
+
+  const [planForm, setPlanForm] = useState({
+    program_track: 'standard_program',
+    starting_point: '',
+    long_term_goal: '',
+    crop_wishlist: '',
+    outside_scope_crops: '',
+    custom_wants: '',
+    custom_quote_kes: '',
+    custom_quote_notes: '',
+  });
 
   const [expForm, setExpForm] = useState({
     site_code: 'KSH-OUT-REGINA',
@@ -96,6 +120,66 @@ export default function OpsFarmerJourneyPage() {
   useEffect(() => {
     refresh();
   }, []);
+
+  function openPlanEditor(farm: FarmJourneyRow) {
+    if (editingPlanId === farm.id) {
+      setEditingPlanId(null);
+      return;
+    }
+    setEditingPlanId(farm.id);
+    setPlanForm({
+      program_track: isCustomPlanEligible(farm.acreage, farm.program_track)
+        ? 'custom_plan'
+        : 'standard_program',
+      starting_point: farm.starting_point || '',
+      long_term_goal: farm.long_term_goal || '',
+      crop_wishlist: (farm.crop_wishlist || []).join(', '),
+      outside_scope_crops: (farm.outside_scope_crops || []).join(', '),
+      custom_wants: farm.custom_wants || '',
+      custom_quote_kes:
+        farm.custom_quote_kes !== null && farm.custom_quote_kes !== undefined
+          ? String(farm.custom_quote_kes)
+          : '',
+      custom_quote_notes: farm.custom_quote_notes || '',
+    });
+  }
+
+  async function handleSavePlan(farm: FarmJourneyRow) {
+    setSavingId(farm.id);
+    setNotice(null);
+    setErrorMsg(null);
+    const res = await fetch('/api/v1/ops/farmer-journey', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: farm.id,
+        current_stage: stageSelects[farm.id] ?? farm.current_stage,
+        program_track: planForm.program_track,
+        starting_point: planForm.starting_point.trim() || null,
+        long_term_goal: planForm.long_term_goal.trim() || null,
+        crop_wishlist: planForm.crop_wishlist
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean),
+        outside_scope_crops: planForm.outside_scope_crops
+          .split(',')
+          .map((c) => c.trim())
+          .filter(Boolean),
+        custom_wants: planForm.custom_wants.trim() || null,
+        custom_quote_kes: planForm.custom_quote_kes !== '' ? Number(planForm.custom_quote_kes) : null,
+        custom_quote_notes: planForm.custom_quote_notes.trim() || null,
+      }),
+    });
+    const d = await res.json().catch(() => ({}));
+    setSavingId(null);
+    if (!res.ok) {
+      setErrorMsg(d.error || 'Could not save farm plan & quote.');
+      return;
+    }
+    setNotice(`Saved customized farm plan & quote for ${farm.farmer_name}.`);
+    setEditingPlanId(null);
+    refresh();
+  }
 
   async function handleUpdateStage(farm: FarmJourneyRow, targetStage: number, autoLogFee: boolean) {
     setSavingId(farm.id);
@@ -173,20 +257,21 @@ export default function OpsFarmerJourneyPage() {
   }
 
   const stage2DoneCount = farms.filter((f) => f.current_stage >= 2).length;
+  const customPlanCount = farms.filter((f) => isCustomPlanEligible(f.acreage, f.program_track)).length;
   const totalNetworkSpend = expenditures.reduce((sum, e) => sum + Number(e.amount_kes || 0), 0);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <p className="text-xs font-bold uppercase tracking-widest text-kisahomi-leaf">
-          Outgrower Onboarding &amp; Day-1 Expenditure Ledger
+          Outgrower Onboarding, Custom Farm Plans &amp; Day-1 Expenditure Ledger
         </p>
         <h1 className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-          Farmer Stages &amp; Expenditure Tracking
+          Farmer Stages, Custom Plans &amp; Spend
         </h1>
         <p className="mt-1 text-sm text-kisahomi-muted">
-          Track every farmer from Stage 1 (Soil &amp; Leaf Test: KES 10,000 ≤1 ac / KES 15,000 &gt;1 ac) to
-          Stage 2 (Site Design, Mapping &amp; Pegging: KES 5,000 ≤1 ac / KES 7,500 &gt;1 ac excl. transport) and beyond.
+          Farms <strong>≤ 2 acres</strong> follow the Standard KISAHOMI Program (Stage 2: KES 5,000 ≤1 ac / KES 7,500 &gt;1 ac excl. transport).
+          Farms <strong>&gt; 2 acres</strong> submit custom goals &amp; crop wishlists (including outside-scope crops marketed via KISAHOMI) for custom-calculated fees.
         </p>
       </div>
 
@@ -194,18 +279,18 @@ export default function OpsFarmerJourneyPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="kisahomi-card p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            Stage 1 Completed (Soil &amp; Leaf Test)
+            Stage 2 Done (Design, Mapping &amp; Pegging)
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-            {farms.filter((f) => f.current_stage >= 1).length} / {farms.length}
+            {stage2DoneCount} / {farms.length}
           </p>
         </div>
         <div className="kisahomi-card p-5">
           <p className="text-xs font-semibold uppercase tracking-wider text-kisahomi-muted">
-            Stage 2 Completed (Design, Mapping &amp; Pegging)
+            Custom Farm Plans (&gt; 2 Acres)
           </p>
           <p className="mt-1 font-serif text-3xl font-bold text-kisahomi-forest">
-            {stage2DoneCount} / {farms.length}
+            {customPlanCount}
           </p>
         </div>
         <div className="rounded-2xl border border-kisahomi-leaf/40 bg-kisahomi-forest p-5 text-white shadow-md">
@@ -237,8 +322,10 @@ export default function OpsFarmerJourneyPage() {
         {farms.map((f) => {
           const farmExpenses = expenditures.filter((e) => e.site_code === f.site_code);
           const farmTotal = farmExpenses.reduce((s, e) => s + Number(e.amount_kes || 0), 0);
-          const stage2Fee = getStageServiceFee(2, f.acreage);
+          const isCustom = isCustomPlanEligible(f.acreage, f.program_track);
+          const stage2Fee = getStageServiceFee(2, f.acreage, f.program_track, f.custom_quote_kes ?? null);
           const currentStageInfo = FARMER_STAGES.find((s) => s.stage === f.current_stage);
+          const isEditingThisPlan = editingPlanId === f.id;
 
           return (
             <div key={f.id} className="kisahomi-card p-5 space-y-4">
@@ -254,25 +341,207 @@ export default function OpsFarmerJourneyPage() {
                     <span className="rounded-full bg-kisahomi-leaf/15 px-2.5 py-0.5 text-xs font-bold text-kisahomi-forest">
                       Stage {f.current_stage}: {currentStageInfo?.shortTitle}
                     </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        isCustom
+                          ? 'bg-amber-100 text-amber-900'
+                          : 'bg-slate-100 text-slate-700'
+                      }`}
+                    >
+                      {isCustom ? 'Custom Plan (> 2 ac)' : 'Standard Program (≤ 2 ac)'}
+                    </span>
                   </div>
                   <p className="mt-1 text-xs text-kisahomi-muted">
                     Acreage: <strong>{Number(f.acreage).toFixed(2)} ac</strong> &bull; Total Spend:{' '}
                     <strong>KES {farmTotal.toLocaleString()}</strong> ({farmExpenses.length} entries)
+                    {isCustom && (
+                      <>
+                        {' '}
+                        &bull; Custom Quote:{' '}
+                        <strong>
+                          {f.custom_quote_kes
+                            ? `KES ${Number(f.custom_quote_kes).toLocaleString()}`
+                            : 'Not set yet'}
+                        </strong>
+                      </>
+                    )}
                   </p>
                 </div>
 
-                {f.current_stage === 1 && stage2Fee && (
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
-                    disabled={savingId === f.id}
-                    onClick={() => handleUpdateStage(f, 2, true)}
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-3.5 py-2 text-xs font-bold text-white hover:bg-kisahomi-leaf disabled:opacity-50"
+                    onClick={() => openPlanEditor(f)}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-kisahomi-forest/25 bg-white px-3 py-2 text-xs font-bold text-kisahomi-forest hover:bg-kisahomi-cream"
                   >
-                    <TrendingUp className="h-3.5 w-3.5" />
-                    Mark Design, Mapping &amp; Pegging Done (+KES {stage2Fee.amountKes.toLocaleString()})
+                    <Edit3 className="h-3.5 w-3.5" />
+                    {isEditingThisPlan ? 'Close Plan Editor' : 'Goals & Custom Quote'}
                   </button>
-                )}
+
+                  {f.current_stage === 1 && stage2Fee && (
+                    <button
+                      type="button"
+                      disabled={savingId === f.id}
+                      onClick={() => handleUpdateStage(f, 2, true)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-kisahomi-forest px-3.5 py-2 text-xs font-bold text-white hover:bg-kisahomi-leaf disabled:opacity-50"
+                    >
+                      <TrendingUp className="h-3.5 w-3.5" />
+                      {stage2Fee.amountKes !== null
+                        ? `Mark Stage 2 Done (+KES ${stage2Fee.amountKes.toLocaleString()})`
+                        : 'Mark Stage 2 Done (Custom Quote)'}
+                    </button>
+                  )}
+                </div>
               </div>
+
+              {/* Roadmap & Submitted Wishlist Preview */}
+              {(f.starting_point ||
+                f.long_term_goal ||
+                (f.crop_wishlist && f.crop_wishlist.length > 0) ||
+                (f.outside_scope_crops && f.outside_scope_crops.length > 0)) && (
+                <div className="grid gap-2 rounded-xl border border-kisahomi-forest/10 bg-kisahomi-cream/40 p-3 text-xs sm:grid-cols-2">
+                  <div>
+                    <p className="flex items-center gap-1 font-bold text-kisahomi-forest">
+                      <Compass className="h-3.5 w-3.5 text-kisahomi-leaf" /> Starting Point → Long-Term Goal
+                    </p>
+                    {f.starting_point && (
+                      <p className="mt-1 text-kisahomi-muted">
+                        <strong>Start:</strong> {f.starting_point}
+                      </p>
+                    )}
+                    {f.long_term_goal && (
+                      <p className="mt-0.5 text-kisahomi-ink">
+                        <strong>Goal:</strong> {f.long_term_goal}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-bold text-kisahomi-forest">Crop Wishlist &amp; Outside-Scope Crops</p>
+                    <p className="mt-1 text-kisahomi-muted">
+                      <strong>Core Wishlist:</strong>{' '}
+                      {f.crop_wishlist && f.crop_wishlist.length > 0
+                        ? f.crop_wishlist.join(', ')
+                        : 'Not submitted yet'}
+                    </p>
+                    {f.outside_scope_crops && f.outside_scope_crops.length > 0 && (
+                      <p className="mt-0.5 text-amber-900">
+                        <strong>Outside KISAHOMI Scope (Platform Marketed):</strong>{' '}
+                        {f.outside_scope_crops.join(', ')}
+                      </p>
+                    )}
+                    {f.custom_wants && (
+                      <p className="mt-0.5 text-kisahomi-muted">
+                        <strong>Wants:</strong> {f.custom_wants}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Expandable Goals & Custom Quote Editor */}
+              {isEditingThisPlan && (
+                <div className="space-y-3 rounded-xl border-2 border-kisahomi-leaf/40 bg-white p-4 text-xs">
+                  <div className="grid gap-3 sm:grid-cols-3">
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">Program Track</label>
+                      <select
+                        value={planForm.program_track}
+                        onChange={(e) => setPlanForm({ ...planForm, program_track: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 bg-white px-2.5 py-1.5"
+                      >
+                        <option value="standard_program">Standard Program (≤ 2 ac)</option>
+                        <option value="custom_plan">Custom Farm Masterplan (&gt; 2 ac)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">
+                        Custom Plan Fee Quote (KES)
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        placeholder="e.g. 12500"
+                        value={planForm.custom_quote_kes}
+                        onChange={(e) => setPlanForm({ ...planForm, custom_quote_kes: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">Quote Breakdown / Notes</label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Covers 2.87 ac custom orchard + botanicals design"
+                        value={planForm.custom_quote_notes}
+                        onChange={(e) => setPlanForm({ ...planForm, custom_quote_notes: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">Starting Point</label>
+                      <input
+                        type="text"
+                        value={planForm.starting_point}
+                        onChange={(e) => setPlanForm({ ...planForm, starting_point: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">Long-Term Goal</label>
+                      <input
+                        type="text"
+                        value={planForm.long_term_goal}
+                        onChange={(e) => setPlanForm({ ...planForm, long_term_goal: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                  </div>
+                  <div className="grid gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="block font-bold text-kisahomi-forest">
+                        Core Crop Wishlist (comma separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={planForm.crop_wishlist}
+                        onChange={(e) => setPlanForm({ ...planForm, crop_wishlist: e.target.value })}
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                    <div>
+                      <label className="block font-bold text-amber-900">
+                        Outside-Scope Crops (Platform Marketed)
+                      </label>
+                      <input
+                        type="text"
+                        value={planForm.outside_scope_crops}
+                        onChange={(e) =>
+                          setPlanForm({ ...planForm, outside_scope_crops: e.target.value })
+                        }
+                        className="mt-1 w-full rounded-lg border border-kisahomi-forest/20 px-2.5 py-1.5"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex justify-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setEditingPlanId(null)}
+                      className="rounded-lg border border-kisahomi-forest/20 px-3 py-1.5 font-bold text-kisahomi-forest"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      disabled={savingId === f.id}
+                      onClick={() => handleSavePlan(f)}
+                      className="rounded-lg bg-kisahomi-forest px-4 py-1.5 font-bold text-white hover:bg-kisahomi-leaf"
+                    >
+                      Save Farm Plan &amp; Quote
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Controls: Stage selector, Email link, Optional Transport */}
               <div className="grid gap-2.5 rounded-xl bg-kisahomi-cream/70 p-3 sm:grid-cols-12">

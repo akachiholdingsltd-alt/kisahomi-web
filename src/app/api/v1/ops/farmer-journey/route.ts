@@ -5,7 +5,7 @@ import { createAdminClient, isAdminSupabaseConfigured } from '@/lib/supabase/adm
 import { canSeePrivateFarmDetails } from '@/lib/rbac';
 import { logAuditEvent } from '@/lib/audit';
 import { getClientIp } from '@/lib/rate-limit';
-import { getStageServiceFee } from '@/lib/farmer-journey';
+import { getStageServiceFee, isCustomPlanEligible } from '@/lib/farmer-journey';
 
 const StageUpdateSchema = z.object({
   id: z.string().min(1),
@@ -13,6 +13,14 @@ const StageUpdateSchema = z.object({
   acreage: z.number().min(0).optional(),
   farmer_email: z.string().email().nullable().optional(),
   notes: z.string().max(400).nullable().optional(),
+  program_track: z.enum(['standard_program', 'custom_plan']).optional(),
+  starting_point: z.string().max(500).nullable().optional(),
+  long_term_goal: z.string().max(600).nullable().optional(),
+  crop_wishlist: z.array(z.string()).optional(),
+  outside_scope_crops: z.array(z.string()).optional(),
+  custom_wants: z.string().max(1000).nullable().optional(),
+  custom_quote_kes: z.number().min(0).nullable().optional(),
+  custom_quote_notes: z.string().max(500).nullable().optional(),
   auto_log_service_fee: z.boolean().optional(),
   transport_kes: z.number().min(0).optional(),
 });
@@ -69,15 +77,24 @@ export async function GET() {
     }
 
     const [farmsRes, expRes] = await Promise.all([
-      admin.from('farmer_journey_stages').select('*').order('current_stage', { ascending: false }).order('farmer_name', { ascending: true }),
-      admin.from('farmer_expenditures').select('*').order('expense_date', { ascending: false }).order('created_at', { ascending: false }).limit(250),
+      admin
+        .from('farmer_journey_stages')
+        .select('*')
+        .order('current_stage', { ascending: false })
+        .order('farmer_name', { ascending: true }),
+      admin
+        .from('farmer_expenditures')
+        .select('*')
+        .order('expense_date', { ascending: false })
+        .order('created_at', { ascending: false })
+        .limit(250),
     ]);
 
     if (farmsRes.error) {
       return NextResponse.json({
         farms: [],
         expenditures: [],
-        notice: 'Run Migration 012 in Supabase SQL Editor to activate Farmer Stages & Expenditures.',
+        notice: 'Run Migration 012 & 013 in Supabase SQL Editor to activate Farmer Stages & Custom Plans.',
       });
     }
 
@@ -119,11 +136,20 @@ export async function PATCH(request: Request) {
       ...body,
       current_stage: Number(body.current_stage),
       acreage: body.acreage !== undefined && body.acreage !== '' ? Number(body.acreage) : undefined,
-      transport_kes: body.transport_kes !== undefined && body.transport_kes !== '' ? Number(body.transport_kes) : undefined,
+      custom_quote_kes:
+        body.custom_quote_kes === null || body.custom_quote_kes === ''
+          ? null
+          : body.custom_quote_kes !== undefined
+            ? Number(body.custom_quote_kes)
+            : undefined,
+      transport_kes:
+        body.transport_kes !== undefined && body.transport_kes !== ''
+          ? Number(body.transport_kes)
+          : undefined,
     });
 
     if (!parsed.success) {
-      return NextResponse.json({ error: 'Invalid stage update payload.' }, { status: 400 });
+      return NextResponse.json({ error: 'Invalid stage or custom plan update payload.' }, { status: 400 });
     }
 
     const d = parsed.data;
@@ -136,13 +162,28 @@ export async function PATCH(request: Request) {
     if (!existing) return NextResponse.json({ error: 'Farmer record not found.' }, { status: 404 });
 
     const today = new Date().toISOString().slice(0, 10);
+    const effectiveAcreage = d.acreage !== undefined ? d.acreage : Number(existing.acreage || 1);
+    const effectiveTrack =
+      d.program_track ||
+      (isCustomPlanEligible(effectiveAcreage, existing.program_track) ? 'custom_plan' : 'standard_program');
+    const effectiveCustomQuote =
+      d.custom_quote_kes !== undefined ? d.custom_quote_kes : existing.custom_quote_kes;
+
     const updatePayload: Record<string, unknown> = {
       current_stage: d.current_stage,
+      program_track: effectiveTrack,
       updated_at: new Date().toISOString(),
     };
     if (d.acreage !== undefined) updatePayload.acreage = d.acreage;
     if (d.farmer_email !== undefined) updatePayload.farmer_email = d.farmer_email;
     if (d.notes !== undefined) updatePayload.notes = d.notes;
+    if (d.starting_point !== undefined) updatePayload.starting_point = d.starting_point;
+    if (d.long_term_goal !== undefined) updatePayload.long_term_goal = d.long_term_goal;
+    if (d.crop_wishlist !== undefined) updatePayload.crop_wishlist = d.crop_wishlist;
+    if (d.outside_scope_crops !== undefined) updatePayload.outside_scope_crops = d.outside_scope_crops;
+    if (d.custom_wants !== undefined) updatePayload.custom_wants = d.custom_wants;
+    if (d.custom_quote_kes !== undefined) updatePayload.custom_quote_kes = d.custom_quote_kes;
+    if (d.custom_quote_notes !== undefined) updatePayload.custom_quote_notes = d.custom_quote_notes;
 
     const stageCol = `stage_${d.current_stage}_completed_at`;
     if (!existing[stageCol]) {
@@ -152,7 +193,6 @@ export async function PATCH(request: Request) {
     const { error } = await admin.from('farmer_journey_stages').update(updatePayload).eq('id', d.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 
-    // Sync email onto existing expenditures if email was newly linked
     if (d.farmer_email && d.farmer_email !== existing.farmer_email) {
       await admin
         .from('farmer_expenditures')
@@ -160,13 +200,18 @@ export async function PATCH(request: Request) {
         .eq('site_code', existing.site_code);
     }
 
-    // Optionally auto-log standard KISAHOMI service fee for Stage 1 or Stage 2
-    const effectiveAcreage = d.acreage !== undefined ? d.acreage : Number(existing.acreage || 1);
     const effectiveEmail = d.farmer_email !== undefined ? d.farmer_email : existing.farmer_email;
 
     if (d.auto_log_service_fee && (d.current_stage === 1 || d.current_stage === 2)) {
-      const fee = getStageServiceFee(d.current_stage, effectiveAcreage);
-      if (fee) {
+      const fee = getStageServiceFee(
+        d.current_stage,
+        effectiveAcreage,
+        effectiveTrack,
+        effectiveCustomQuote !== null && effectiveCustomQuote !== undefined
+          ? Number(effectiveCustomQuote)
+          : null
+      );
+      if (fee && fee.amountKes !== null && fee.amountKes > 0) {
         const category = d.current_stage === 1 ? 'site_visit_soil_leaf' : 'design_mapping_pegging';
         const description =
           d.current_stage === 1
@@ -225,7 +270,11 @@ export async function PATCH(request: Request) {
       resourceId: existing.site_code,
       severity: 'info',
       ipAddress: getClientIp(request),
-      metadata: { current_stage: d.current_stage, auto_log_service_fee: Boolean(d.auto_log_service_fee) },
+      metadata: {
+        current_stage: d.current_stage,
+        program_track: effectiveTrack,
+        custom_quote_kes: effectiveCustomQuote,
+      },
     });
 
     return NextResponse.json({ ok: true });
@@ -271,11 +320,13 @@ export async function POST(request: Request) {
       }
       const d = parsed.data;
       const today = new Date().toISOString().slice(0, 10);
+      const track = d.acreage > 2 ? 'custom_plan' : 'standard_program';
       const { error } = await admin.from('farmer_journey_stages').insert({
         site_code: d.site_code.trim().toUpperCase(),
         farmer_name: d.farmer_name.trim(),
         farmer_email: d.farmer_email || null,
         acreage: d.acreage,
+        program_track: track,
         current_stage: d.current_stage,
         stage_1_completed_at: d.current_stage >= 1 ? today : null,
         stage_2_completed_at: d.current_stage >= 2 ? today : null,
