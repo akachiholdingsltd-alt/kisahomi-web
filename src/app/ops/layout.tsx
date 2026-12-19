@@ -159,7 +159,7 @@ export default function OpsLayout({ children }: { children: React.ReactNode }) {
           </Link>
 
           <div className="hidden md:block">
-            <NotificationBell theme="dark" noticeHref="/ops/notices" />
+            <NotificationBell theme="dark" noticeHref="/ops/notices" placement="sidebar" />
           </div>
           <button
             type="button"
