@@ -8,6 +8,7 @@ import { performFullSignOut } from '@/lib/signout';
 import { ShoppingBag, LogOut, LayoutDashboard, Printer, User, FileText, Eye, Download } from 'lucide-react';
 import DocumentViewerModal from '@/components/DocumentViewerModal';
 import NoticeBoardCalendar from '@/components/NoticeBoardCalendar';
+import FarmerJourneyExpenseSection from '@/components/FarmerJourneyExpenseSection';
 
 interface BuyerOrder {
   id: string;
@@ -556,6 +557,9 @@ export default function BuyerAccountPage() {
           </div>
         </section>
       )}
+
+      {/* Farm Readiness Stage & Day-1 Expenditure Tracker */}
+      <FarmerJourneyExpenseSection />
 
       {/* Order History */}
       <section className="mt-10">

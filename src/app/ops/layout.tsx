@@ -33,6 +33,7 @@ import {
   Eye,
   ChevronDown,
   ChevronRight,
+  TrendingUp,
 } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 
@@ -52,6 +53,7 @@ const OPS_NAV_GROUPS = [
     label: 'Farms & Production',
     items: [
       { href: '/ops/sites', label: 'Sites, Outgrowers & Hands', icon: MapPin },
+      { href: '/ops/farmer-journey', label: 'Farmer Stages & Spend', icon: TrendingUp },
       { href: '/ops/inventory', label: 'Inventory & Daily Log', icon: Boxes },
       { href: '/ops/field', label: 'Field & Soil Lab', icon: FlaskConical },
       { href: '/ops/livestock', label: 'Livestock & Circular', icon: Bug },
